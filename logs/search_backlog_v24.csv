@@ -1,232 +1,34 @@
 raw_institution,country,learners,canonical_name,org_type,rule,evidence
 Graphic designers affiliate marketing group,KE,1,Graphic designers affiliate marketing group,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Myanmar Environment Innovation Foundation(MEIF),MM,1,Myanmar Environment Innovation Foundation(MEIF),COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Al-Barakah Charity Trust,MW,1,Al-Barakah Charity Trust,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-BAPTIST CONVENTION OF MALAWI,MW,1,Baptist Convention of Malawi,,UNC-NOTFOUND,no match
-Community Energy Malawi,MW,1,Community Energy Malawi,,UNC-NOTFOUND,no match
-Credit Data,MW,1,Credit Data,,UNC-NOTFOUND,no match
-First Capital Bank,MW,1,First Capital Bank,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Fresh Fields,MW,1,Fresh Fields,,UNC-NOTFOUND,no match
-Intellect Consultancy,MW,1,Intellect Consultancy,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Malawi Scotland Partnership,MW,1,Malawi Scotland Partnership,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Malawi sexual reproductive health rights alliance,MW,1,Malawi sexual reproductive health rights alliance,,UNC-NOTFOUND,no match
-Mbalame CDSS,MW,1,Mbalame CDSS,,UNC-NOTFOUND,no match
-Morning star,MW,1,Morning star,,UNC-NOTFOUND,no match
-NanoHealth Synergy and Engineering Limited,MW,1,NanoHealth Synergy and Engineering Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-National Economic Empowerment Fund Limited,MW,1,National Economic Empowerment Fund Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-One Step Foundation,MW,1,One Step Foundation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Orant Charities Africa,MW,1,Orant Charities Africa,,UNC-NOTFOUND,no match
-UROMED private Limited,MW,1,UROMED private Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Young Women Rise,MW,1,Young Women Rise,,UNC-NOTFOUND,no match
-united civil servants savings and credit cooperative society,MW,1,United Civil Servants Savings and Credit Cooperative Society,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Centro Conjunto de Investigacion en Quimica sustentable,MX,1,Centro Conjunto de Investigacion en Quimica sustentable,,UNC-NOTFOUND,no match
-Justa Paz,MZ,1,Justa Paz,,UNC-NOTFOUND,no match
-Global Peace Developmet,NG,1,Global Peace Developmet,,UNC-NOTFOUND,no match
-Green Worka,NG,1,Green Worka,,UNC-NOTFOUND,no match
-Kano State School of Health Sciences and Technology,NG,2,Kano State School of Health Sciences and Technology,EDUCATION,UNC-NOTFOUND,"searched, not identified -> uncoded"
-Medget,NG,1,Medget,,UNC-NOTFOUND,no match
-Pharmacy education and research hub,NG,2,Pharmacy Education and Research Hub,RESEARCH,UNC-NOTFOUND,"searched, not identified -> uncoded"
-TripleM Holdings,NG,1,TripleM Holdings,,UNC-NOTFOUND,no match
-Youth Awareness and Literacy For Self-relience,NG,1,Youth Awareness and Literacy for Self-relience,,UNC-NOTFOUND,no match
-Amar Shahid Multiple Campus,NP,1,Amar Shahid Multiple Campus,,UNC-NOTFOUND,no match
-BEM_initiative,NP,1,BEM_initiative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-D Axis Nepal,NP,1,D Axis Nepal,,UNC-NOTFOUND,no match
-GIFT Nepal,NP,1,GIFT Nepal,,UNC-NOTFOUND,no match
-GRINARI,NP,1,Grinari,,UNC-NOTFOUND,no match
-"Kashyap Vidyapeeth Inaruwa, Inaruwa-4, Sunsari, Nepal",NP,1,"Kashyap Vidyapeeth Inaruwa, Inaruwa-4, Sunsari, Nepal",,UNC-NOTFOUND,no match
-NIC Nepal,NP,1,NIC Nepal,,UNC-NOTFOUND,no match
-Naxa,NP,1,Naxa,,UNC-NOTFOUND,no match
-Pahal Foundation,NP,1,Pahal Foundation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-REAR Econ,NP,1,REAR Econ,,UNC-NOTFOUND,no match
-SAHARA Nepal,NP,1,SAHARA Nepal,,UNC-NOTFOUND,no match
-SMCRF,NP,1,SMCRF,,UNC-NOTFOUND,no match
-Sajeevan International Nepal,NP,1,Sajeevan International Nepal,,UNC-NOTFOUND,no match
-Saptagandaki Multiple Campus,NP,1,Saptagandaki Multiple Campus,,UNC-NOTFOUND,no match
-Sarbodaya Nepal,NP,1,Sarbodaya Nepal,,UNC-NOTFOUND,no match
-Social Change Makers For Determinants of Health,NP,1,Social Change Makers for Determinants of Health,,UNC-NOTFOUND,no match
-Social Changemakers And Innovators (SOCHAI),NP,1,Social Changemakers and Innovators (SOCHAI),,UNC-NOTFOUND,no match
-Society of Life Sciences Nepal,NP,1,Society of Life Sciences Nepal,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Swastha naari,NP,1,Swastha naari,,UNC-NOTFOUND,no match
-The Algorithm,NP,1,The Algorithm,,UNC-NOTFOUND,no match
-"Youth in Federal Discourse, Prerana Mahila Samuha",NP,1,"Youth in Federal Discourse, Prerana Mahila Samuha",,UNC-NOTFOUND,no match
-iiNepal,NP,1,iiNepal,,UNC-NOTFOUND,no match
-Asociacion Pro Fauna Silvestre Ayacucho,PE,1,Asociacion Pro Fauna Silvestre Ayacucho,,UNC-NOTFOUND,no match
-Alkhidmat foundation Faisalabad,PK,1,Alkhidmat foundation Faisalabad,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Associate Development Consultants,PK,1,Associate Development Consultants,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Child Life Foundation,PK,1,Child Life Foundation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Pakistan Medical and Dental Counsil,PK,1,Pakistan Medical and Dental Counsil,,UNC-NOTFOUND,no match
-vhir,PT,1,VHIR,,UNC-NOTFOUND,no match
-Geolog,RO,1,Geolog,,UNC-NOTFOUND,no match
-SMATSA,RS,1,SMATSA,,UNC-NOTFOUND,no match
-Young Chemists of Serbia,RS,1,Young Chemists of Serbia,,UNC-NOTFOUND,no match
-BRAC Microfinance,RW,1,BRAC Microfinance,,UNC-NOTFOUND,no match
-Forwad Foundation,RW,1,Forwad Foundation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-GanzAfrica,RW,1,GanzAfrica,,UNC-NOTFOUND,no match
-Global Harmonization Initiative,RW,1,Global Harmonization Initiative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-HTRC,RW,1,HTRC,,UNC-NOTFOUND,no match
-Her next step social enterprise,RW,1,Her next step social enterprise,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Hope of family,RW,1,Hope of family,,UNC-NOTFOUND,no match
-Kinazi Dairy cooperative,RW,1,Kinazi Dairy cooperative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-MUKAMIRA Diart LTD,RW,1,MUKAMIRA Diart LTD,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Move market ltd,RW,1,Move market ltd,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-ONE PURPOSE ENTERPRISES,RW,1,One Purpose Enterprises,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-REinforcement of Developing Initiatives in Rural Environment(REDIRE),RW,1,REinforcement of Developing Initiatives in Rural Environment(REDIRE),COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Rinda UBUZIMA,RW,1,Rinda UBUZIMA,,UNC-NOTFOUND,no match (needs online search)
-Saint Jean Baptiste Cyahinda,RW,1,Saint Jean Baptiste Cyahinda,,UNC-NOTFOUND,no match
-International Society Physical Rehabilitation Medicine,SD,1,International Society Physical Rehabilitation Medicine,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-United Methodist Church Sierra Leone,SL,1,United Methodist Church Sierra Leone,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Ablaal foundation,SO,1,Ablaal foundation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Al-hayat,SO,1,Al-hayat,EDUCATION,UNC-NOTFOUND,"not decided by the rules; candidate for review: Al Hayat Medical University (Mogadishu, SO) [02skf9496] (all words of the ROR name in the answer)"
-Biyo dhacay,SO,1,Biyo dhacay,,UNC-NOTFOUND,no match
-Diyaar architects and planners,SO,1,Diyaar architects and planners,,UNC-NOTFOUND,no match
-Gargaar organization,SO,1,Gargaar organization,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Goobjoog,SO,1,Goobjoog,,UNC-NOTFOUND,no match
 H C group,SO,1,H C group,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-SAFO,SO,1,SAFO,,UNC-NOTFOUND,no match
-SOSTA LNGO,SO,1,SOSTA LNGO,COMPANY_OR_NGO,UNC-NOTFOUND,no match
-SomHealth,SO,1,SomHealth,,UNC-NOTFOUND,no match
-Somaliland Awareness Farmer's organization,SO,1,Somaliland Awareness Farmer's organization,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-"Somaliland community action network, SCAN",SO,1,"Somaliland community action network, SCAN",COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-URRO,SO,1,URRO,,UNC-NOTFOUND,no match
-United Youth for Peace &amp; Human Rights,SO,1,United Youth for Peace & Human Rights,,UNC-NOTFOUND,no match
-WARDI Relief and Development Initiatives,SO,1,WARDI Relief and Development Initiatives,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 Apuktong Veterinary,SS,1,Apuktong Veterinary,,UNC-NOTFOUND,no match
-Help Restore Youth (HeRY),SS,1,Help Restore Youth (HeRY),,UNC-NOTFOUND,no match
-Sudan Youth Organization on Climate Change,SS,1,Sudan Youth Organization on Climate Change,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Fundación Pro-Educación de El Salvador,SV,1,Fundación Pro-Educación de El Salvador,,UNC-NOTFOUND,no match
-CERVIDA_ Dounédon,TG,1,CERVIDA_ Dounédon,,UNC-NOTFOUND,no match
 orchan,TH,1,ORCHAN,,UNC-NOTFOUND,no match
-SINTWARE,TN,1,Sintware,,UNC-NOTFOUND,no match
 ATAA,TR,1,ATAA,,UNC-NOTFOUND,no match
-Africa Public Health Student Network Initiative,TZ,1,Africa Public Health Student Network Initiative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Axis Tech Hub,TZ,1,Axis Tech Hub,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-BRAIN POWER,TZ,1,Brain Power,,UNC-NOTFOUND,no match
-Bitlynx Controls Limited,TZ,1,Bitlynx Controls Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Brain power consultant,TZ,1,Brain power consultant,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-CARLINDA AFRICA CONSULTING LIMITED,TZ,1,Carlinda Africa Consulting Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Coca-Cola company limited,TZ,1,Coca-Cola company limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-DIALLO MOVIES INDUSTRY,TZ,1,Diallo Movies Industry,,UNC-NOTFOUND,no match
-ECIO,TZ,1,ECIO,,UNC-NOTFOUND,no match
-FEMA nad malihai club,TZ,1,FEMA nad malihai club,,UNC-NOTFOUND,no match
-Hawi Development,TZ,1,Hawi Development,,UNC-NOTFOUND,no match
-IHE Delft graduate,TZ,1,IHE Delft graduate,,UNC-NOTFOUND,no match
-MAISHA COMMUNITY INITIATIVE,TZ,1,Maisha Community Initiative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-MTANDAONI COMPANY LIMITED,TZ,1,Mtandaoni Company Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Mega we care,TZ,1,Mega we care,,UNC-NOTFOUND,no match
-Menstrual Health Tanzania,TZ,1,Menstrual Health Tanzania,,UNC-NOTFOUND,no match
-Morovian,TZ,1,Morovian,,UNC-NOTFOUND,no match
-Naju,TZ,1,Naju,,UNC-NOTFOUND,no match
-National housing corporation,TZ,1,National housing corporation,COMPANY_OR_NGO,UNC-NOTFOUND,no match
-Nazarene,TZ,1,Nazarene,,UNC-NOTFOUND,no match
-"Onco Intelligence, Foundation for upholding agricultural practices",TZ,1,"Onco Intelligence, Foundation for upholding agricultural practices",COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Pan African legal Empowerment Initiatives,TZ,1,Pan African legal Empowerment Initiatives,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-SPARCO- TANZANIA,TZ,1,Sparco- Tanzania,,UNC-NOTFOUND,no match
-Samsung group,TZ,1,Samsung group,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Singurality microfinance,TZ,1,Singurality microfinance,,UNC-NOTFOUND,no match
-Sustainable Horizon Initiative,TZ,1,Sustainable Horizon Initiative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Talanta International,TZ,1,Talanta International,,UNC-NOTFOUND,no match
-Tanzania nutrition care organization,TZ,1,Tanzania nutrition care organization,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-The Business Assessors,TZ,1,The Business Assessors,,UNC-NOTFOUND,no match
-The light for domestic workers organization,TZ,1,The light for domestic workers organization,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Youth Health  Action Network (YOHAN),TZ,1,Youth Health Action Network (YOHAN),COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Zanzibar Social Security Fund,TZ,1,Zanzibar Social Security Fund,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-aifrruislabs,TZ,1,Aifrruislabs,,UNC-NOTFOUND,no match
-kyela corporation union limited,TZ,1,Kyela Corporation Union Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-proactive society and subsistence initiative,TZ,1,Proactive Society and Subsistence Initiative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-projekt inspire,TZ,1,Projekt Inspire,,UNC-NOTFOUND,no match
-youth empowerment network,TZ,1,Youth Empowerment Network,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 ACTS101,UG,1,Acts101,,UNC-NOTFOUND,no match
-AMEDO Consultants Ltd,UG,1,AMEDO Consultants Ltd,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Adapt Believe Lead and Empower Initiative,UG,1,Adapt Believe Lead and Empower Initiative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-African Journal of Rural Development,UG,1,African Journal of Rural Development,,UNC-NOTFOUND,no match
-Afrihaki,UG,1,Afrihaki,,UNC-NOTFOUND,no match
 Afro-Mother's Africa origination,UG,1,Afro-Mother's Africa origination,,UNC-NOTFOUND,no match
 Aiveen Uganda limited,UG,1,Aiveen Uganda limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 All in Trade Foundation organisation,UG,1,All in Trade Foundation organisation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Alliance Forum for Development,UG,1,Alliance Forum for Development,,UNC-NOTFOUND,no match
-BRIGHTER MONDAY UGANDA,UG,1,Brighter Monday Uganda,,UNC-NOTFOUND,no match
 Benoz CraftLab,UG,1,Benoz CraftLab,,UNC-NOTFOUND,no match
-Brac Social Enterprise,UG,1,Brac Social Enterprise,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Bronkar Limited Uganda,UG,1,Bronkar Limited Uganda,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Bronkar development consultant (U),UG,1,Bronkar development consultant (U),COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 BugSee,UG,1,BugSee,,UNC-NOTFOUND,no match
-CARITAS KOTIOD DIOCESE,UG,1,Caritas Kotiod Diocese,,UNC-NOTFOUND,no match
-CERFODES,UG,1,Cerfodes,,UNC-NOTFOUND,no match
-CNOOC ENERTECH TECHNOLOGIES LIMITED,UG,1,CNOOC Enertech Technologies Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-CORIN LIFECARE FOUNDATION,UG,1,Corin Lifecare Foundation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Computer Revolution Africa (U) Limited,UG,1,Computer Revolution Africa (U) Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Empower South Sudan,UG,1,Empower South Sudan,,UNC-NOTFOUND,no match
-Eric Cancer Initiative Uganda,UG,1,Eric Cancer Initiative Uganda,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Everyone is Creative Foundation Uganda,UG,1,Everyone is Creative Foundation Uganda,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Human Diagnostics Uganda,UG,1,Human Diagnostics Uganda,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Igara Tea Factory Ltd,UG,1,Igara Tea Factory Ltd,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-KHA Foundation Africa,UG,1,KHA Foundation Africa,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Kuelimika kwa Africa,UG,1,Kuelimika kwa Africa,,UNC-NOTFOUND,no match
 MTA COMPUTERS LTD,UG,1,MTA Computers Ltd,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 MUB - Home Foundation,UG,1,MUB - Home Foundation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-MUDEX,UG,1,MUDEX,,UNC-NOTFOUND,no match
-"Mobile Health Nursing Solutions, Uganda",UG,1,"Mobile Health Nursing Solutions, Uganda",COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Most at risk population initiative,UG,1,Most at risk population initiative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Musana Community Development Organisation,UG,1,Musana Community Development Organisation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-NTC Kaliro,UG,1,NTC Kaliro,,UNC-NOTFOUND,no match
-Norwegian Church Aid,UG,1,Norwegian Church Aid,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 Omia agribusiness development group limited,UG,1,Omia agribusiness development group limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 Pawas continental consults,UG,1,Pawas continental consults,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-READ for life,UG,1,READ for life,,UNC-NOTFOUND,no match
 Rinecynth Advisory Limited.,UG,1,Rinecynth Advisory Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match (needs online search) | type COMPANY_OR_NGO from the name
 Scholarly Script Solutions,UG,1,Scholarly Script Solutions,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Selah Christian Fellowship,UG,1,Selah Christian Fellowship,,UNC-NOTFOUND,no match
 Shanom Office Solutions,UG,1,Shanom Office Solutions,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Support moms,UG,1,Support moms,,UNC-NOTFOUND,no match
-The Hope for Rural Persons community based Organisation,UG,1,The Hope for Rural Persons community based Organisation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Trend Systems East Africa Limited,UG,1,Trend Systems East Africa Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Uganda Health Activity,UG,1,Uganda Health Activity,,UNC-NOTFOUND,no match
-WALIMU (WORLD ALLIANCE FOR LUNG AND INTENSIVE CARE MEDICINE IN UGANDA),UG,1,Walimu (World Alliance for Lung and Intensive Care Medicine in Uganda),,UNC-NOTFOUND,no match
-Wezesha Impact,UG,1,Wezesha Impact,,UNC-NOTFOUND,no match
-World wide smiles,UG,1,World wide smiles,,UNC-NOTFOUND,no match
 YOUTH SOCIAL ADVOCACY TEAM,UG,1,Youth Social Advocacy Team,,UNC-NOTFOUND,no match
-Zuid Oost Azie,UG,1,Zuid Oost Azie,,UNC-NOTFOUND,no match
-youth livelihood company,UG,1,Youth Livelihood Company,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-American Journal of Public Health,US,1,American Journal of Public Health,,UNC-NOTFOUND,no match
-Chicago Project on Security and Threats,US,1,Chicago Project on Security and Threats,,UNC-NOTFOUND,no match
-Elijeko Foundation,US,1,Elijeko Foundation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 Guinea Gulf Strategy Firm,US,1,Guinea Gulf Strategy Firm,,UNC-NOTFOUND,no match
 Medlabconvo,US,1,Medlabconvo,,UNC-NOTFOUND,no match
-Medline Ambulance,US,1,Medline Ambulance,,UNC-NOTFOUND,no match
-Medline EMS,US,1,Medline EMS,,UNC-NOTFOUND,no match
-National Organisation of Nurses and Midwives of Malawi,US,1,National Organisation of Nurses and Midwives of Malawi,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Sherman Park Community Association,US,1,Sherman Park Community Association,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 Valley community consulting,US,1,Valley community consulting,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Venezuelan Science Incubator,VE,1,Venezuelan Science Incubator,,UNC-NOTFOUND,no match
 Ayo Biomass Limited Company,VN,1,Ayo Biomass Limited Company,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 Công ty TNHH Khoa học và Công nghệ Đồng Tiến,VN,1,Công ty TNHH Khoa học và Công nghệ Đồng Tiến,,UNC-NOTFOUND,no match
-ECHO project,VN,1,ECHO project,,UNC-NOTFOUND,no match
 "IELTS Power Up, SLC Education and Training Company",VN,1,"IELTS Power Up, SLC Education and Training Company",COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Nhi dong 315,VN,1,Nhi dong 315,,UNC-NOTFOUND,no match
 Retaq,VN,1,Retaq,,UNC-NOTFOUND,no match (needs online search)
 TOP BASE,VN,1,Top Base,,UNC-NOTFOUND,no match
 TOP IELTS LEADERS,VN,1,Top IELTS Leaders,,UNC-NOTFOUND,no match
-Tiktok Technologies Vietnam Company Limited,VN,1,Tiktok Technologies Vietnam Company Limited,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-USSH,VN,1,USSH,,UNC-NOTFOUND,no match
 Viet Nam Republic Biscuit Corporation,VN,1,Viet Nam Republic Biscuit Corporation,COMPANY_OR_NGO,UNC-NOTFOUND,no match
-World Wide Fund For Nature - WWF,VN,1,World Wide Fund for Nature - WWF,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 YCT,VN,1,YCT,,UNC-NOTFOUND,no match
-Vanuatu Seventh Day Adventist Mission,VU,1,Vanuatu Seventh Day Adventist Mission,,UNC-NOTFOUND,no match
-Shabwah Cancer Control Foundation,YE,1,Shabwah Cancer Control Foundation,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 Ditsibi Consulting,ZA,1,Ditsibi Consulting,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Foundation for Womens Health Promotion and Welfare Initiatives,ZA,1,Foundation for Womens Health Promotion and Welfare Initiatives,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Fruit South Africa,ZA,1,Fruit South Africa,,UNC-NOTFOUND,no match
-Land of Goshen,ZA,1,Land of Goshen,,UNC-NOTFOUND,no match
-"Pearl bioconservation, Uganda",ZA,1,"Pearl bioconservation, Uganda",,UNC-NOTFOUND,no match
-SPHER3 non profit,ZA,1,SPHER3 non profit,,UNC-NOTFOUND,no match
-The Apostolic Faith Mission of SA - Retired,ZA,1,The Apostolic Faith Mission of SA - Retired,,UNC-NOTFOUND,no match
-Wellbeing Economy Alliance- Afrikan Liberation Hub,ZA,1,Wellbeing Economy Alliance- Afrikan Liberation Hub,,UNC-NOTFOUND,no match
-Association of Future African Neurosurgeons,ZM,1,Association of Future African Neurosurgeons,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Local developer groups,ZM,1,Local developer groups,COMPANY_OR_NGO,UNC-NOTFOUND,no match
-Peace and conflict transformation initiative,ZM,1,Peace and conflict transformation initiative,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Scientific initiatives zambia,ZM,1,Scientific initiatives zambia,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
 WestMac,ZM,1,WestMac,,UNC-NOTFOUND,no match
-Youth Projects Development Platform (YPDP),ZM,1,Youth Projects Development Platform (YPDP),,UNC-NOTFOUND,no match
-Climate Ledger Africa,ZW,1,Climate Ledger Africa,,UNC-NOTFOUND,no match
 Hanyani and Hanisani Consulting Group,ZW,1,Hanyani and Hanisani Consulting Group,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name
-Sexual Reproductive Health Rights African Trust,ZW,1,Sexual Reproductive Health Rights African Trust,COMPANY_OR_NGO,UNC-NOTFOUND,no match | type COMPANY_OR_NGO from the name

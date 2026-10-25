@@ -21,15 +21,15 @@ v24 (25 Oct 2026): every answer from all free-text sources, and the answers on t
 
 | Outcome | Rows | Learners |
 | --- | ---: | ---: |
-| Coded with a ROR ID | 6,766 | 16,647 |
-| Coded with a LOCAL ID | 1,614 | 2,003 |
+| Coded with a ROR ID | 6,784 | 16,665 |
+| Coded with a LOCAL ID | 1,686 | 2,075 |
 | NOT_APPLICABLE (the person has no organisation) | 475 | 920 |
-| NOT_SPECIFIED (an organisation is implied but not named) | 486 | 548 |
+| NOT_SPECIFIED (an organisation is implied but not named) | 487 | 549 |
 | Type only (a kind of organisation, no name) | 81 | 97 |
-| Not identified (an organisation is named but could not be identified safely) | 1,741 | 1,871 |
+| Not identified (an organisation is named but could not be identified safely) | 1,650 | 1,780 |
 | **Total** | **11,163** | **22,086** |
 
-The coded rows use 2,499 ROR IDs and 1,203 LOCAL IDs. The reason a row is not identified is recorded in the `evidence` column. All 11,041 v23 rows are in v24; 147 changed ID or status (`tests/changes_log_v24.csv`; most of them are answers decided by the web searches of 25 Oct). Of the pipeline's 922 answers, 122 are new texts (rows of v24) and 800 are other spellings of answers in the exports, which the pipeline finds under its key; 888 of the 922 are coding complete and 34 not identified (`logs/pipeline_unmapped_2026-10-22_outcome.csv`).
+The coded rows use 2,512 ROR IDs and 1,274 LOCAL IDs. The reason a row is not identified is recorded in the `evidence` column. All 11,041 v23 rows are in v24; 238 changed ID or status (`tests/changes_log_v24.csv`; most of them are answers decided by the web searches of 25 Oct). Of the pipeline's 922 answers, 122 are new texts (rows of v24) and 800 are other spellings of answers in the exports, which the pipeline finds under its key; 888 of the 922 are coding complete and 34 not identified (`logs/pipeline_unmapped_2026-10-22_outcome.csv`).
 
 Principle: a wrong ID is worse than no ID. When a rule cannot decide safely, the row stays uncoded.
 
@@ -79,7 +79,7 @@ The pipeline reads this sheet directly (pipeline note of 22 Oct 2026). Column na
 | `institution_id` | P | ROR ID (9 characters, e.g. `01r22mr83`) or LOCAL ID (`LOCAL-nnnn`). Empty for not identified, NOT_APPLICABLE, NOT_SPECIFIED and type-only rows. |
 | `id_kind` | | `ROR`, `LOCAL`, or empty. |
 | `ror_url` | | `https://ror.org/<ROR ID>` for ROR IDs, otherwise empty. |
-| `ror_parent_ids` | P | Every ROR parent of the row's ROR record, as recorded in ROR, followed upwards (ADR institution_coding, decision 4): each chain from the nearest parent to the top, IDs separated by `/` (`0abc12345/0def67890`); IF the record has two or more parents THEN one chain per parent, chains separated by `|`. Empty IF the row has no ID, OR ROR lists the record without a parent, OR the row has a LOCAL ID (exception: 6.7). Only ROR's own links are used: no parent is added here (decided 22 Oct 2026), also not for international organisations (6.4); the one exception is 6.7 (decided 25 Oct 2026). Most universities are top-level records in ROR, so the column is mostly empty: in v24, 218 of 2,499 ROR IDs (467 rows) have a parent, and 4 LOCAL IDs (7 rows) carry their NGO's ID (6.7). The pipeline uses it, with `institution_id`, to set the NORHED flag. |
+| `ror_parent_ids` | P | Every ROR parent of the row's ROR record, as recorded in ROR, followed upwards (ADR institution_coding, decision 4): each chain from the nearest parent to the top, IDs separated by `/` (`0abc12345/0def67890`); IF the record has two or more parents THEN one chain per parent, chains separated by `|`. Empty IF the row has no ID, OR ROR lists the record without a parent, OR the row has a LOCAL ID (exception: 6.7). Only ROR's own links are used: no parent is added here (decided 22 Oct 2026), also not for international organisations (6.4); the one exception is 6.7 (decided 25 Oct 2026). Most universities are top-level records in ROR, so the column is mostly empty: in v24, 219 of 2,512 ROR IDs (468 rows) have a parent, and 4 LOCAL IDs (7 rows) carry their NGO's ID (6.7). The pipeline uses it, with `institution_id`, to set the NORHED flag. |
 | `org_type` | P | Kind of organisation (3.3). |
 | `status` | P | `coding complete` or `not identified` (3.4). No other value. |
 | `rule` | | Code of the rule that decided the row (3.5). |
@@ -345,7 +345,7 @@ These are applied by code: decisions for named user-entered names are recorded i
   - "USAID Quality Healthcare Activity" (Ethiopia) → JSI, the organisation that runs it.
   - "National school of commerce and management" (Morocco, no city given; 3 answers) → one LOCAL ID "Écoles Nationales de Commerce et de Gestion (ENCG), Morocco", EDUCATION: a deliberate exception to rule 7.1, because the ENCGs are 12 separate schools of different universities, not one organisation (the two in ROR, Settat and Tanger, keep their own records when the city is named).
   - Duplicate IDs merged: DI Skin Health and Referral Centre (NP) → LOCAL-0264; Asia Pacific Institute of Information Technology (LK) → LOCAL-0061; KAAF University (GH) → `03ykqg675`.
-- Decisions of 25 Oct 2026 (v24; ledger `D05005`–`D05401`, each with its rationale; `documents/QA/QA_REPORT_v24.md`):
+- Decisions of 25 Oct 2026 (v24; ledger `D05005`–`D05603`, each with its rationale; `documents/QA/QA_REPORT_v24.md`):
   - The pipeline's unmapped list of 22 Oct 2026 (922 answers) is part of the input. 800 of them are other spellings of answers already coded and follow them (3.6); the new texts were decided by the rules or by recorded decisions. Most of the new texts are faculty, department or subject names without a university (often without a country): NOT_SPECIFIED (4.2). Units that name their university roll up (6.1), also for learners without a country (5.1).
   - The four clashes the pipeline reported (rule 3.6 widened): "St Anne's Community Hospital" (MW) is St. Anne's Community Hospital, Chilumba (LOCAL-0876; v23 had LOCAL-0238, St Anne's Hospital, Nkhotakota, which is another hospital); "Bharatpur Eye Hospital" (NP) keeps its own LOCAL-0833, as Mechi Eye Hospital (no roll-up to Nepal Netra Jyoti Sangh; Himalaya Eye Hospital now the same, 6.7); "St. Xavier's College" (NP) and "Geospatial Research Forum (GRF)" (UG) follow their decided spellings.
   - Rule 5.2 applied to v23 rows that broke it: acronyms, short and generic names coded to an unrelated NGO or company record abroad (CHAM, TRA, IMDC, iDE, CARE, MIT …) are recoded to the organisation in the learner's country or left uncoded; national ministries and agencies named without a country, which v23 left as "abroad", get the learner's own country's body (6.5).
@@ -354,5 +354,5 @@ These are applied by code: decisions for named user-entered names are recorded i
   - Organisations run by an NGO (6.7, client decision): Himalaya Eye Hospital (NP) gets its own LOCAL ID, like Bharatpur and Mechi Eye Hospitals; Mildmay Uganda Hospital (UG) gets its own LOCAL ID instead of Mildmay Uganda's record; in both cases the NGO's ROR ID is in `ror_parent_ids`.
   - "Jimma" (ET and no country) → NOT_SPECIFIED (4.2, a bare town name, as "Jigjiga"; the 14 Oct decision is replaced). A church ministry typed GOVERNMENT by the word "ministries" → COMPANY_OR_NGO (6.5).
   - Departments named without a university stay NOT_SPECIFIED (client, 25 Oct 2026: they are merged with the NORHED row after the mapping).
-  - Search backlog: 229 answers decided (228 by web search, ledger `D05166`–`D05393`, and COMSATS (PK) from its ROR record, `D05398`): 74 LOCAL IDs, 14 ROR IDs, 2 NOT_SPECIFIED and 139 not identified with the search result as evidence. 231 rows (233 learners) still wait for a search (`logs/search_backlog_v24.csv`).
+  - Search backlog: 431 answers decided (ledger `D05166`–`D05393`, `D05398` and `D05402`–`D05603`): 146 LOCAL IDs, 32 ROR IDs, 3 NOT_SPECIFIED and 250 not identified with the search result (or the reason) as evidence. Programmes, journals, centres and hubs are coded to the organisation that runs them (6.1); company groups and international churches and NGOs without an in-country record get the whole organisation's record (6.4: Samsung, Coca-Cola, BRAC, ByteDance for TikTok, CNOOC, the United Methodist Church). 33 rows (33 learners) still wait for a search (`logs/search_backlog_v24.csv`).
   - From the search backlog: RP-Gishari (RW) → Rwanda Polytechnic – Gishari College; MoH Somaliland → one LOCAL ID (6.5, Somaliland like a state); Ligula Regional Referral Hospital (TZ) → LOCAL ID; "federal Teaching Hospital" (NG) → uncoded (several).

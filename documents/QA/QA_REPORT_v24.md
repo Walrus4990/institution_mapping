@@ -16,8 +16,8 @@ Everything below was checked by running the code in a clean container; numbers a
 | Tests | T1 (vs reference) fixed so that row order does not matter; T3 (personal data) passes; `test_apply_decisions.py` passes; new T4 (rule 3.6 key) passes. |
 | Pipeline feedback | All 922 unmapped answers are covered: 122 new texts are rows of v24, and 800 other spellings are found by the pipeline under its key. 888 are coding complete and 34 not identified (25 of them follow a spelling that was already not identified). The 4 clashes the pipeline found are resolved; rule 3.6 now uses the pipeline's key, and the final check stops the run on any clash. |
 | Rules | Mostly clear and followed. Found 8 places where the code or the v23 output does not do what the rulebook says (§3.2). The largest is the NGO/company exception, which coded acronyms to unrelated records abroad. Found 5 places where the rulebook is unclear or silent (§3.1). |
-| Mapping | No technical errors: no inactive or unknown IDs, one org_type per ID, every decided row has evidence. 147 v23 rows changed (QA corrections, the code fixes and the web searches); all are in `tests/changes_log_v24.csv`. |
-| Open | Your answers to §5 are carried out (§6). 231 of the 474 never-searched rows are still to be searched (`logs/search_backlog_v24.csv`); the web-search limit stopped the work after 228 searches had been decided. Judgement calls for you to check: `documents/QA/codes_to_check_v24.csv`. |
+| Mapping | No technical errors: no inactive or unknown IDs, one org_type per ID, every decided row has evidence. 238 v23 rows changed (QA corrections, the code fixes and the web searches); all are in `tests/changes_log_v24.csv`. |
+| Open | Your answers to §5 are carried out (§6). 33 of the 474 never-searched rows are still to be searched (`logs/search_backlog_v24.csv`); the web-search limit (200 per turn) stopped the second round. Judgement calls for you to check: `documents/QA/codes_to_check_v24.csv`. |
 
 ---
 
@@ -131,7 +131,7 @@ Only its output and its note are in the repository, not its code, so this is wha
 | Not identified, but equal to exactly one in-country ROR name | 0 | 0 |
 | Decided rows without evidence | 0 | 0 |
 | Uncoded names with HTML entities ("&amp;") | 1 | 0 |
-| Not identified with no recorded search (step 7) | about 470 | 231 rows, 233 learners after 229 decisions (`logs/search_backlog_v24.csv`) |
+| Not identified with no recorded search (step 7) | about 470 | 33 rows, 33 learners after 431 decisions (`logs/search_backlog_v24.csv`) |
 
 Outcome of v24: see `RULEBOOK_v24.md` section 1 and the workbook's read-me sheet. Every v23 row whose ID or status
 changed is in `tests/changes_log_v24.csv` with its rule and evidence.
@@ -171,7 +171,10 @@ changed is in `tests/changes_log_v24.csv` with its rule and evidence.
 | Q3 | An NGO-run hospital gets its own ID; if the NGO has a ROR record, it goes in the parent column. | New **rule 6.7** and `scripts/local_parents.csv`. Himalaya Eye Hospital gets its own LOCAL ID (LOCAL-1162), as Bharatpur and Mechi did. Mildmay Uganda Hospital gets LOCAL-1163 instead of Mildmay Uganda's record. All four have the NGO's ROR ID in `ror_parent_ids` (step 30). |
 | Q4 | (Not answered separately.) | Rule 4.2 applied: "Jimma" (ET and no country) is now NOT_SPECIFIED, as "Jigjiga" is (listed in `codes_to_check_v24.csv`). |
 | Q5 | Yes, fix the code. | F1: `step7_rules.py` + `common.specific()` + `settings.json` `abroad_checked`. F3: `step3.py` (no country, unique name) and `apply_decisions.py` (6.4 without a country). F4: `step2.py` (per country, review flag). Effect on the mapping: 5 v24 rows lost their code abroad; 4 of them are unique, specific names and are kept by recorded decisions; "CSRS" (SN) is now uncoded. UNDP was added to the international list (like WHO and UNICEF). |
-| Q6/Q7 | Yes, search the backlog. | 229 answers decided (228 by web search, ledger D05166–D05393; COMSATS from its ROR record): 74 LOCAL IDs, 14 ROR IDs, 2 NOT_SPECIFIED and 139 not identified with the search result as evidence. The searches stopped at this session's web-search limit (200 per turn). The remaining 231 rows (233 learners) are in `logs/search_backlog_v24.csv`. |
+| Q6/Q7 | Yes, search the backlog. | 431 of 474 answers decided in two rounds of web searches (ledger D05166–D05393, D05398, D05402–D05603): 146 LOCAL IDs, 32 ROR IDs, 3 NOT_SPECIFIED and 250 not identified with the search result as evidence. 33 rows (33 learners) remain in `logs/search_backlog_v24.csv`. |
 | Q9 | Delete the personal-data rows. | The 7 rows are deleted from `documents/source files from client/moodle curstom field with NORHED.csv`. A scan of the whole repository finds no other copy. **They remain in the git history** (initial commit 9cb70ca on `main`). Removing them from the history needs a history rewrite and a force-push by the repository owner (e.g. `git filter-repo`). |
 | Tidy | Move old files to the archive; keep only v23; ignore older ones; remove code zips; give the final mapping a standard folder. | `archive/v23/` holds the v23 files. `archive/old/` (v22 and earlier) is git-ignored and no longer tracked. The code zip and the v23 draft duplicate are removed. The final mapping is in `output/`. This report is in `documents/QA/`. |
 | Codes to check | – | `documents/QA/codes_to_check_v24.csv`: 29 judgement calls (acronyms read in-country, journals rolled up to their publisher, programmes rolled up to a ministry, records abroad kept by hand, org_type GOVERNMENT for St John Ambulance Ghana, the 6.7 hospitals). |
+
+### ROR snapshot (your question of 25 Oct)
+`ROR/ror_small.zip` is not a regional subset: it holds the whole ROR v2.14 dump (6 Oct 2026), 141,387 active records in 232 countries (Norway 2,030, Sweden 1,753, United Kingdom 8,341, United States 35,585), plus the inactive and withdrawn records that name a successor. Only inactive records without a successor are left out (`ROR/ror_asia_africa.py`, `KEEP_COUNTRIES = None`). All 2,512 ROR IDs in v24 are in the snapshot; none is missing. Pulling the full dump would therefore add no northern institutions.

@@ -20,8 +20,8 @@ What changed from v23 (details in the rulebook, QA in `documents/QA/QA_REPORT_v2
   (step 2); a unique contained ROR name codes learners without a country (step 3).
 - Rule 6.7: an organisation run by an NGO keeps its own LOCAL ID; the NGO's ROR ID goes in `ror_parent_ids`
   (`scripts/local_parents.csv`, step 30).
-- Decisions of 25 Oct (ledger `D05005`-`D05401`): the 4 clashes the pipeline reported, the pipeline's new answers, QA
-  corrections and 228 web searches of the search backlog (see the rulebook, section 10).
+- Decisions of 25 Oct (ledger `D05005`-`D05603`): the 4 clashes the pipeline reported, the pipeline's new answers, QA
+  corrections and about 430 web searches of the search backlog (see the rulebook, section 10).
 
 What changed from v22 to v23:
 - Input: all free-text sources in one `raw.csv` (column `source`; learners summed per name and country).
@@ -123,7 +123,7 @@ Coverage report: `python3 -I tools/report_coverage.py OUT_DIR institution_mappin
 Personal data in stored files (step 0 clean-up): `python3 -I tools/purge_personal.py scripts/settings.json FOLDER...`.
 
 After a run that issued new LOCAL IDs, copy `OUT_DIR/work/rules/local_ids.csv` back to `scripts/local_ids.csv` (the run
-never writes next to the scripts, so the permanent register is updated by hand at each release; v24: LOCAL-1147–1227).
+never writes next to the scripts, so the permanent register is updated by hand at each release; v24: LOCAL-1147–1298).
 The delivered workbook is `OUT_DIR/institution_mapping_final.xlsx`; v24's copy is `output/institution_mapping_2026-10-25.xlsx`.
 
 ## Logs for review
