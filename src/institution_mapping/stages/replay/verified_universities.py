@@ -1,5 +1,5 @@
 """Replay of the 16 Oct client rule: a university or college confirmed by its website gets a LOCAL ID, also with one
-learner (rule 7 otherwise needs 2+ learners).
+learner (rule 7.1; the rules engine issues LOCAL IDs only with 2+ learners).
 
 Applies to the NAME rows of the client review and the web search with org_type EDUCATION (not secondary schools:
 ledger batch not_a_university_16oct), the earlier research (verified_unis_extra_16oct) and the websites the client

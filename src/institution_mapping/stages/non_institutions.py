@@ -16,25 +16,28 @@ from ..core import ror as ror_snapshot
 from ..core.text import ARABIC_CYRILLIC, compact, words
 
 NA_EXACT = set(
-    """n/a|na|n a|not applicable|non applicable|no applicable|not ap|none|nil|nill|nilnil|no|non|nope|null|yes
-|nothing|not|not any|not now|not available|no one|no organization|no organisation|no affiliation|don't have
-|i don't have|i dont have|unsure|confidential|other|others|self|myself|me|self employed|self-employed
-|self employment|student|students|independent|independent researcher|independent research
-|independet researcher|independent consultant|independent learner|individual|private individual|freelance
-|freelancer|freelance consultant|consultant|retired|unemployed|personal|private|priv|home|scholar|academic
-|test|x|xxx|yy|bbb|gg|ninguna|ninguno|independiente|travailleur independant|khong co|tidak ad|لا يوجد|ні
-|my organization|organization|institution|institutions|n/b|n/1|nose|he|se|private practice|petty business
-|home tution|research|public|academia|none at the moment|not employed|not working|job seeker|nothing yet|nan
+    """n/a|na|n a|not applicable|non applicable|no applicable|not ap|none|nil|nill|nilnil|no|non|nope|null|nothing
+|not|not any|not now|no one|no organization|no organisation|no affiliation|don't have|i don't have
+|i dont have|self|myself|me|self employed|self-employed|self employment|independent|independent researcher
+|independent research|independet researcher|independent consultant|independent learner|individual
+|private individual|freelance|freelancer|freelance consultant|consultant|retired|unemployed|personal|home
+|ninguna|ninguno|independiente|travailleur independant|khong co|tidak ad|لا يوجد|ні|private practice
+|petty business|home tution|none at the moment|not employed|not working|job seeker|nothing yet
 |no institution|not affiliated|unaffiliated""".replace("\n", "").split("|")
 )
+# rule 4.2: the answer implies an organisation but does not name it (a role, a kind, junk, "other", "yes")
+NS_EXACT = set(
+    """yes|not available|unsure|confidential|other|others|student|students|private|priv|scholar|academic|test|x|xxx
+|yy|bbb|gg|my organization|organization|institution|institutions|n/b|n/1|nose|he|se|research|public|academia
+|nan""".replace("\n", "").split("|")
+)
+NS_PATTERNS = [r"^\W*$", r"^[\d\W]+$", r"^not available"]  # junk, numbers only, "not available"
 NA_PATTERNS = [
-    r"^\W*$",
-    r"^[\d\W]+$",
     r"self[ -]?employ",
     r"^independent ",
     r"freelanc",
     r"unemploy",
-    r"^not (applicable|available)",
+    r"^not applicable",
     r"^no(t)? (affiliation|institution|organi[sz]ation|company|employer)",
     r"@[a-z0-9-]+\.(com|org|net)$",
 ]
@@ -115,9 +118,11 @@ def countries(active_orgs):
 
 
 def classify(c, na_judged, country_names, guard):
-    """'NOT_APPLICABLE', a keyword org_type, or None."""
+    """'NOT_SPECIFIED' (rule 4.2), 'NOT_APPLICABLE' (4.1), a keyword org_type (4.3), or None."""
     k = c.strip()
-    if k in NA_EXACT or k in na_judged or k in country_names or any(re.search(p, k) for p in NA_PATTERNS):
+    if k in NS_EXACT or k in country_names or any(re.search(p, k) for p in NS_PATTERNS):
+        return "NOT_SPECIFIED"
+    if k in NA_EXACT or k in na_judged or any(re.search(p, k) for p in NA_PATTERNS):
         return "NOT_APPLICABLE"
     if re.search(EDU, k):
         return None

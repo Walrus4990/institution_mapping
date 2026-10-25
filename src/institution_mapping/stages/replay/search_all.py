@@ -2,7 +2,7 @@
 search_all_16oct).
 
 target: LOCAL (confirmed, not in ROR: LOCAL ID; the same name gets the same ID, also across countries for a network),
-ROR:<id> (in ROR, or rolls up to it), TH:<id> (teaching hospital of that university or college, rule 5), NS / NA (type
+ROR:<id> (in ROR, or rolls up to it), TH:<id> (teaching hospital of that university or college, rule 6.3), NS / NA (type
 only / not an organisation), UNC (not found or not confirmed: stays uncoded, the reason recorded).
 """
 

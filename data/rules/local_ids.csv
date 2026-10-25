@@ -492,7 +492,7 @@ LOCAL-0490,FunStation,funstation,,TT,active,,,web search trinidadexpress.com (Tr
 LOCAL-0491,Campaign for Female Education,campaign for female education,,TZ,active,,,web search camfed.org; thecitizen.co.tz (CAMFED Tanzania)
 LOCAL-0492,Environmental Management and Economic Development Organization,environmental management and economic development organization,,TZ,active,,,web search panorama.solutions; worldfishcenter.org (EMEDO)
 LOCAL-0493,Femme International,femme international,,TZ,active,,,web search mabumbe.com (Tanzania)
-LOCAL-0494,ActionAid International,actionaid international,,TZ,active,,,web search ajiriwa.net: Global Platform Tanzania is run by ActionAid Tanzania (group rule)
+LOCAL-0494,ActionAid International,actionaid international,,,active,,,"web search ajiriwa.net: Global Platform Tanzania is run by ActionAid Tanzania (group rule) | international organisation (rule 6.4: no ActionAid record in ROR for Kenya or Tanzania, nor for ActionAid International): one ID in every country (client review 25 Oct 2026)"
 LOCAL-0495,Mihande Secondary School,mihande secondary school,,TZ,active,,,web search mabumbe.com (NECTA S4151)
 LOCAL-0496,Kulika Uganda,kulika uganda,,UG,active,,,web search refugeeinvestments.org; charitycommission.gov.uk (Kulika Trust)
 LOCAL-0497,Prevention Access Campaign,prevention access campaign,,UG,active,,,web search preventionaccess.org
@@ -1303,3 +1303,4 @@ LOCAL-1301,Omia Agribusiness Development Group Ltd,omia agribusiness development
 LOCAL-1302,Youth Social Advocacy Team (YSAT),youth social advocacy team ysat,,UG,active,,,https://d-lab.mit.edu/innovation-practice/design-second-life-innovations/d4sli-youth-social-advocacy-team
 LOCAL-1303,"Ayo Biomass Co., Ltd.",ayo biomass co ltd,,VN,active,,,https://vietnamworks.com/nha-tuyen-dung/cong-ty-tnhh-ayo-biomass-c357140
 LOCAL-1304,Republic Biscuit Corporation Viet Nam (Rebisco Viet Nam),republic biscuit corporation viet nam rebisco viet nam,,VN,active,,,https://www.tratencongty.com/company/115cccdcb-cong-ty-tnhh-republic-biscuit-corporation-viet-nam/
+LOCAL-1305,United Methodist Church Sierra Leone Annual Conference,united methodist church sierra leone annual conference,,SL,active,,,https://www.umnews.org

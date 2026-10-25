@@ -22,7 +22,7 @@ SOURCE_FIXES = {
 
 
 def acronym_case(raw):
-    """Rule 6a: a one-word answer in lower case is an acronym, written in capitals."""
+    """Rule 8.3: a one-word answer in lower case is an acronym, written in capitals."""
     raw = raw.strip()
     return raw.upper() if len(raw.split()) == 1 and raw.islower() else raw
 

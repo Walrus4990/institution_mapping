@@ -4,7 +4,31 @@ What changed between versions of the mapping and of the code. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): newest first; each version says what was added, changed or
 removed. Rule numbers refer to `RULEBOOK.md`; ledger IDs (`Dnnnnn`) to `data/rules/ledger.csv`.
 
-## Unreleased – repository restructure (25 Oct 2026)
+## v24.1 – client review and rulebook (25 Oct 2026)
+
+Changed
+- `RULEBOOK.md` holds the rules only, each with the code that applies it (**Code:** lines; `tests/test_rulebook.py`
+  checks the references both ways). The dated notes, version figures and the list of decisions it held are below,
+  under the version they belong to.
+- "United Methodist Church Sierra Leone" (SL): its own LOCAL ID instead of the US denomination's ROR record
+  (client, ledger `D05637`).
+- LOCAL-0494 ActionAid International is listed without a country in the register (an international organisation,
+  rule 6.4); its rows are unchanged.
+
+Fixed: the code now follows rules 4.1-4.2 itself, as the rulebook says
+- Stage 4 typed roles, kinds and junk ("student", "other", "yes", "institution", "-", "test" …) NOT_APPLICABLE; the
+  16 Oct re-check then made them NOT_SPECIFIED. Stage 4 now types them NOT_SPECIFIED (rule 4.2); bare country names
+  too ("Cambodia" (KH) was NOT_APPLICABLE).
+- A no-organisation sentence with a keyword ("I have no organization") was typed COMPANY_OR_NGO from the keyword;
+  it is NOT_APPLICABLE (rule 4.1; 3 rows).
+- "College of agriculture" is NOT_SPECIFIED by rule (4.2) instead of being left uncoded for a decision
+  (`settings.json` `uncoded_no_search` removed).
+
+Confirmed, unchanged: Caritas Kotido stays on the Catholic Diocese of Kotido (Caritas is a confederation; a
+diocese's Caritas office is part of the diocese, 6.1); programmes run by a university or contractor abroad (e.g. the
+Stellenbosch student network) stay on its record (6.1).
+
+## Repository restructure (25 Oct 2026)
 
 The code was reorganised to be easier to read and navigate. **The mapping is unchanged**: a run of the new code on
 the v24 input reproduces every intermediate file and the delivered workbook of the old code cell for cell (the
@@ -60,7 +84,7 @@ Added
 - Rule 6.7: an organisation run by an NGO keeps its own LOCAL ID; the NGO's ROR ID goes in `ror_parent_ids`
   (`data/rules/local_parents.csv`).
 - Decisions of 25 Oct (ledger `D05005`-`D05636`): the 4 clashes the pipeline reported, the pipeline's new answers,
-  QA corrections and the web searches of the whole search backlog (rulebook section 10).
+  QA corrections and the web searches of the whole search backlog (listed under v24 below).
 
 Changed
 - Rule 3.6 widened: answers are the same answer if they clean alike (step 1) OR have the same pipeline key
@@ -71,6 +95,40 @@ Changed
 - Rules 5.1/5.2: one-word and generic NGO/company names are not coded abroad unless the record is in
   `settings.json` `abroad_checked`; a spelling with learners in several countries is coded per country; a unique
   contained ROR name codes learners without a country.
+
+Rulebook notes of v24 (moved from the rulebook)
+- Figures: 11,163 rows (one per user-entered name and learner country), 22,086 learners, 167 learner countries;
+  7 answers (7 learners) removed as personal data. Coded with a ROR ID 6,784 rows (16,665 learners), with a LOCAL ID
+  1,692 (2,081), NOT_APPLICABLE 475 (920), NOT_SPECIFIED 487 (549), type only 81 (97), not identified 1,644
+  (1,774). 2,512 ROR IDs and 1,280 LOCAL IDs in use; 219 ROR IDs (468 rows) have a parent, 4 LOCAL IDs (7 rows) carry
+  their NGO's ID (6.7). All 11,041 v23 rows are in v24; 244 changed ID or status (`reports/changes_log_v24.csv`). Of
+  the pipeline's 922 answers, 122 are new texts and 800 other spellings of answers in the exports; 888 are coding
+  complete and 34 not identified (`reports/pipeline_unmapped_2026-10-22_outcome.csv`).
+- `raw_institution`: spaces at the start and end are trimmed (the pipeline's lookup). The input adds only the
+  pipeline answers that are new under the pipeline key (client, 25 Oct 2026).
+- The rules engine checks rule 5.2: v23 had coded acronyms such as CHAM, TRA and IMDC to unrelated records abroad;
+  they are recoded to the organisation in the learner's country or left uncoded. National ministries and agencies
+  named without a country, which v23 left as "abroad", get the learner's own country's body (6.5). Four rows that
+  the stricter check uncodes are kept by hand decision (EngenderHealth (ET), University of Medical Sciences and
+  Technology (SA), International University of Africa (YE), University for Development Studies (GB)); "CSRS" (SN)
+  is now uncoded. UNDP is an international organisation, like WHO and UNICEF.
+- Rule 6.7 (client): Bharatpur, Mechi and Himalaya Eye Hospitals (Nepal Netra Jyoti Sangh, `00ck9qk95`) and
+  Mildmay Uganda Hospital (Mildmay Uganda, `00xas1432`) keep their own LOCAL IDs, with the NGO in `ror_parent_ids`.
+- The four clashes the pipeline reported: "St Anne's Community Hospital" (MW) is St. Anne's Community Hospital,
+  Chilumba (LOCAL-0876; v23 had LOCAL-0238, another hospital); "Bharatpur Eye Hospital" (NP) keeps LOCAL-0833;
+  "St. Xavier's College" (NP) and "Geospatial Research Forum (GRF)" (UG) follow their decided spellings.
+- Other corrections: Bowen University Teaching Hospital has its own ROR record (6.3); SIDRA Institute is in ROR
+  (`04trsx227`, LOCAL-1022 retired); TVET → NOT_SPECIFIED; Independent Electoral and Boundaries Commission (KE) →
+  LOCAL ID; African Institute for Mathematical Sciences (GH) → AIMS Ghana; IITA without a country → the
+  headquarters record; "Jimma" → NOT_SPECIFIED (a bare town name, as "Jigjiga"); a church ministry typed GOVERNMENT
+  → COMPANY_OR_NGO. Departments named without a university stay NOT_SPECIFIED (client: merged with the NORHED row
+  after the mapping).
+- Search backlog: all 464 answers decided (ledger `D05166`–`D05393`, `D05398`, `D05402`–`D05636`): 152 LOCAL IDs,
+  32 ROR IDs, 3 NOT_SPECIFIED, 277 not identified with the search result as evidence. Company groups and
+  international churches and NGOs without an in-country record got the whole organisation's record (Samsung,
+  Coca-Cola, BRAC, ByteDance for TikTok, CNOOC, the United Methodist Church). RP-Gishari (RW) → Rwanda Polytechnic –
+  Gishari College; MoH Somaliland → one LOCAL ID (Somaliland like a state); Ligula Regional Referral Hospital (TZ)
+  → LOCAL ID; "federal Teaching Hospital" (NG) → uncoded.
 
 ## v23 – 22 Oct 2026
 
@@ -87,8 +145,50 @@ Changed
   `coding complete` / `not identified`.
 - Final check: the run stops if two answers with the same cleaned text and country have different codes.
 
-## v22 and earlier (14-21 Oct 2026)
+Rulebook notes of v23 (moved from the rulebook)
+- Step 0 (22 Oct 2026): on the exports of 21 Oct the three patterns caught exactly 7 answers (3 e-mails, 4 numbers),
+  all in the custom profile field, and no organisation name. In v22 two of the e-mails had been coded from their
+  domain (Universidad Nacional de Loja; an autism organisation in Nepal), 1 learner each; these codes were given up
+  (removing is simpler and safer than keeping part of the address). The 7 answers were deleted from the mapping,
+  `ledger.csv` (12 decision rows), the research log and every log, archive and test file. The pipeline applies the
+  same patterns before it matches answers and before it writes its unmapped list (ADR institution_coding,
+  decision 9).
+- Status labels `coding complete` / `not identified` replace the v22 labels `final` / `uncoded` (pipeline note of
+  22 Oct 2026); the code keeps the old labels inside. The column `norhed_partner` was dropped (ADR decision 3): the
+  pipeline sets the NORHED flag from `institution_id` and `ror_parent_ids` (ADR decision 4); no parent is added to
+  `ror_parent_ids` (decided 22 Oct 2026).
+- Rule 6.4 rewritten (client, 22 Oct 2026): in-country record, else the record for the whole organisation, no added
+  parents; CGIAR centres and company groups included; FAO is a UN body. National Red Cross and Red Crescent societies
+  are independent organisations.
+- Decisions of 21-22 Oct 2026: GIZ → GOVERNMENT, like USAID and Enabel; Consortium for Economic and Social Research,
+  Museum and Institute of Zoology, KIT Royal Tropical Institute → RESEARCH; British Red Cross, Rotary International,
+  Aga Khan Development Network → COMPANY_OR_NGO. Eight LOCAL IDs that had two org_types follow rule 3.3 point 4
+  (`archive/v23/org_type_conflicts_v23.csv`); LOCAL-0207, LOCAL-0579 and LOCAL-0585 changed from RESEARCH to
+  COMPANY_OR_NGO. Rows with only a fuzzy candidate on which a decision was recorded are left for client review
+  (`archive/v23/review_suggested_rows_v23.csv`). "USAID Quality Healthcare Activity" (ET) → JSI. "National school of
+  commerce and management" (MA, no city) → one LOCAL ID "Écoles Nationales de Commerce et de Gestion (ENCG),
+  Morocco", a deliberate exception to rule 7.1 (12 separate schools; Settat and Tanger keep their own records when
+  the city is named). Duplicate IDs merged: DI Skin Health and Referral Centre (NP) → LOCAL-0264; Asia Pacific
+  Institute of Information Technology (LK) → LOCAL-0061; KAAF University (GH) → `03ykqg675`.
+
+## v22 and earlier (13-21 Oct 2026)
 
 The rules engine (13-15 Oct), the typo pass and the decision passes of 16-17 Oct, rule 3a (17 Oct) and the
 decision applier (18 Oct). Their files are in the git history (initial commit `9cb70ca`); the v23 files are in
 `archive/v23/`.
+
+Rulebook notes (moved from the rulebook)
+- Rule 3a (owner, not organisation) and the present rule 5.5 (two organisations named) were added on 17 Oct 2026 and
+  apply from v21; 5.5 replaced the earlier employer and ministry exceptions. "MINISTRY OF HEALTH- Addis Ababa
+  University" (ET), earlier coded to the Federal Ministry of Health, follows rules 3a and 5.5 → Addis Ababa
+  University `038b8e254`.
+- Human-review case decisions of 17 Oct 2026: "Broward County" (US) → NOT_SPECIFIED; "Mechi Eye Hospital" (NP) → its
+  own LOCAL ID; "Northeastern University" (CA) → Northeastern University in the United States (`04t5xt781`).
+- Client decisions for named organisations (14-19 Oct 2026; ledger, or `settings.json` where they apply to a whole
+  country or everywhere): UNISA also for learners in Eswatini; USIU-Africa (RW) → `05qj64q37`; Vietnam National
+  University (VN) → `02jmfj006`; Aga Khan University: Uganda → uncoded, Kenya → "Aga Khan University Nairobi";
+  Jhpiego (NG) → `038wq4t12`; HealthNet TPO (AF) → `0088fqs38`, COMPANY_OR_NGO; Ministry of Health Sri Lanka →
+  `054pkye94`; Colegio Médico de Honduras → LOCAL ID, COMPANY_OR_NGO; WorldQuant University → WorldQuant
+  Foundation's `057ftxp55`, named "WorldQuant University"; NHS bodies (GB) → National Health Service `02wnqcb97`;
+  APHRC (KE) `032ztsj35` → RESEARCH (19 Oct; its ROR type healthcare would give HOSPITAL).
+- A close spelling on which a decision was recorded is left for client review (decided 21 Oct 2026).

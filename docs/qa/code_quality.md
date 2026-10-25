@@ -13,7 +13,7 @@ The restructure is checked against the old code, not only by tests:
   spellings, matches, engine output, every stage's mapping, the LOCAL register, the decisions report) is identical
   cell for cell. The workbook is identical on all six sheets, except the title, which now reads v24 as in the
   delivered copy.
-- `pytest` (45 tests): personal-data patterns, same-answer grouping, 12 made-up ledger decisions through the
+- `pytest` (194 tests): personal-data patterns, same-answer grouping, the rulebook's references to the code and back, 12 made-up ledger decisions through the
   decision applier, and the run against the reference workbook.
 
 ## Measures

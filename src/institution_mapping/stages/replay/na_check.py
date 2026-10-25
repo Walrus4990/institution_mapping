@@ -21,8 +21,10 @@ def run(ctx):
     to_org = {k: v for k, v in to_org.items() if k in in_input}
     to_ns &= set(key)
     na = m.org_type == "NOT_APPLICABLE"
+    # stage 4 types listed unnamed answers NOT_SPECIFIED itself (rule 4.2); the decision still gives the evidence
+    stage4_ns = (m.org_type == "NOT_SPECIFIED") & m.rule.str.startswith("step 4")
     m["na_check_16_oct"] = ""
-    ns_idx = m[na & key.isin(to_ns)].index
+    ns_idx = m[(na | stage4_ns) & key.isin(to_ns)].index
     m.loc[ns_idx, "org_type"] = "NOT_SPECIFIED"
     m.loc[ns_idx, "rule"] = "16 Oct NA check: no organisation not stated -> NOT_SPECIFIED"
     m.loc[ns_idx, "na_check_16_oct"] = "NS"

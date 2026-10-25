@@ -1,5 +1,5 @@
 {
- "_about": "Rule settings read by the scripts (rules engine step7_rules.py, step 0, typo pass, apply_decisions.py). R0-R9 are the 13-15 Oct rule names; the rulebook (RULEBOOK_v24.md) gives the current rules. Change a rule here, then re-run.",
+ "_about": "Rule settings read by the code (src/institution_mapping). RULEBOOK.md names the rule each setting belongs to. Change a rule here, then re-run.",
  "generic_exact": {
   "_rule": "R4 - exact cleaned spellings, nothing else",
   "NOT_SPECIFIED": [
@@ -17,7 +17,8 @@
    "academic",
    "public",
    "private",
-   "organization"
+   "organization",
+   "college of agriculture"
   ],
   "NOT_APPLICABLE": [
    "ليس لدي منظمة اعمل على نفسي"
@@ -131,9 +132,6 @@
   "consultancy",
   "ngo",
   "pharmacy"
- ],
- "uncoded_no_search": [
-  "college of agriculture"
  ],
  "unit_keep_name_words": [
   "college",

@@ -240,10 +240,6 @@ class Engine:
             return outcome(typ=self.kw.type(case.clean), rule="R4 generic, type kept")
         if any(re.search(p, case.k) for p in S["not_applicable_patterns"]):
             return outcome(typ="NOT_APPLICABLE", rule="R4 no-affiliation phrase")
-        if case.clean in S["uncoded_no_search"]:
-            return outcome(
-                name=self.tidy(case.clean), typ=self.kw.type(case.clean), rule="R4 unnamed but specific -> uncoded"
-            )
         return None
 
     def name_cluster(self, case):
@@ -372,8 +368,8 @@ class Engine:
         return self.uncoded(case, "R2 research match in other country -> uncoded")
 
     def research_not_in_ror(self, case, r, verified, searched):
-        """The research confirmed an organisation that is not in ROR: a LOCAL ID under rule 7, else uncoded with the
-        name."""
+        """The research confirmed an organisation that is not in ROR: a LOCAL ID when confirmed with 2+ learners
+        (one learner: stage replay.known_organisations, rule 7.1), else uncoded with the name."""
         typ = case.force or r.org_type or self.kw.type(r["name"])
         if case.cc and r.country and case.cc != r.country:
             return outcome(name=r["name"], typ=typ, rule="R2 not-in-ROR org in other country -> uncoded")
@@ -571,7 +567,14 @@ class Engine:
             for cc in [x for x in dict.fromkeys(self.ucs.get(c, [""])) if x not in self.done_cc.get(c, set())]:
                 r_ = self.decide(c, cc)
                 ft = force_of.get(c, "")
-                if ft and r_["id_kind"] != "ROR" and r_["org_type"] != "TEACHING_HOSPITAL" and not r_["suggestion_id"]:
+                no_org = r_["org_type"] in ("NOT_APPLICABLE", "NOT_SPECIFIED")  # rule 4.1-4.2 wins over a keyword
+                if (
+                    ft
+                    and not no_org
+                    and r_["id_kind"] != "ROR"
+                    and r_["org_type"] != "TEACHING_HOSPITAL"
+                    and not r_["suggestion_id"]
+                ):
                     kt = self.kw.type(r_["canonical_name"] or c)
                     r_["org_type"] = kt if kt in ("HOSPITAL", "GOVERNMENT", "EDUCATION", "RESEARCH") else ft
                     r_["rule"] += f" | step-4 type {ft}" + (f" -> name says {kt}" if r_["org_type"] != ft else "")

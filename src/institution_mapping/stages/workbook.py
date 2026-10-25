@@ -2,7 +2,7 @@
 
 Sheets: read me (counts as live formulas over the mapping sheet, and what every column and code means), mapping,
 organisations (one row per ID), local IDs (in use), retired local IDs, research log (every decision in ledger.csv).
-The run stops before saving if any sheet holds personal data (rulebook 8.8).
+The run stops before saving if any sheet holds personal data (rulebook step 8, point 6).
 """
 
 import re
@@ -270,7 +270,7 @@ def run(ctx):
         add_sheet(wb, name, df)
     patterns = ctx.settings["personal_data"]
     hits = sum((personal_data_in_table(df, patterns, name) for name, df in sheets.items()), [])
-    assert not hits, f"personal data in the workbook (rulebook 8.8): {hits[:20]}"
+    assert not hits, f"personal data in the workbook (rulebook step 8, point 6): {hits[:20]}"
     wb.save(ctx.o("institution_mapping_final.xlsx"))
     counts = " | ".join(f"{name} {len(df)}" for name, df in sheets.items() if name != "research log")
     print(f"saved | {counts}")

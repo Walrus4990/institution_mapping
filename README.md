@@ -52,7 +52,7 @@ src/institution_mapping/      the code (a Python package)
     register.py               local_ids.csv: issuing, finding and retiring LOCAL IDs (7.5)
     table.py                  the mapping table: ID columns, row lookup, shared-name suffixes
     org_types.py              org_type from a ROR record or from a name (3.3)
-    personal_data.py          step 0 patterns (8.8)
+    personal_data.py          step 0 patterns (step 0, step 8)
     fuzzy.py                  the fuzzy spelling score
     norhed.py                 the NORHED partner list
   stages/                     one module per stage, run in the order of pipeline.STAGES
@@ -90,7 +90,7 @@ archive/                      the previous version (v23)
 | 26 | `apply_decisions` | every decision since 18 Oct (ledger batch `decisions`); same answer, same code (3.6); international organisations (6.4) |
 | 27-28 | `finalise`, `workbook` | one org_type per ID, coded-name conventions, rule codes (`rule_codes.py`), ROR parents, the checks that stop the run; the workbook |
 
-The run stops, and lists the rows, if the output breaks a consistency rule (3.4-3.6) or holds personal data (8.8).
+The run stops, and lists the rows, if the output breaks a consistency rule or holds personal data (rulebook step 8).
 `python -m institution_mapping run IN ROR OUT --from-stage apply_decisions` re-runs the last stages on an earlier
 run's `OUT/work`, which is quicker when only decisions changed.
 

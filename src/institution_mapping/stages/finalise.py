@@ -203,7 +203,7 @@ def run(ctx):
     assert set(m.status) <= set(STATUS_OUT), set(m.status) - set(STATUS_OUT)
     m["status"] = m.status.map(STATUS_OUT)
     hits = personal_data_in_table(m[COLUMNS], ctx.settings["personal_data"], "mapping")
-    assert not hits, f"personal data in the mapping (rulebook 8.8): {hits[:20]}"
+    assert not hits, f"personal data in the mapping (rulebook step 8, point 6): {hits[:20]}"
     ctx.write(__name__, m[COLUMNS])
     m[COLUMNS].to_csv(ctx.o("mapping_final.csv"), index=False)
     print(m.rule.value_counts().to_dict())
