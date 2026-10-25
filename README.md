@@ -1,19 +1,27 @@
 # Institution mapping – code (v24, 25 Oct 2026)
 
 Maps user-entered institution names (one row per name and learner country) to a ROR ID or a LOCAL ID, a coded name
-and an org_type, following the rulebook (`RULEBOOK_v24.md`; v23 in `archive/`). Output: `institution_mapping_YYYY-MM-DD.xlsx`, read directly by
+and an org_type, following the rulebook (`RULEBOOK_v24.md`; v23 in `archive/v23/`). Output: `output/institution_mapping_YYYY-MM-DD.xlsx`, read directly by
 the pipeline (its `mapping` sheet).
 
-What changed from v23 (details in the rulebook, QA in `QA_REPORT_v24.md`):
+What changed from v23 (details in the rulebook, QA in `documents/QA/QA_REPORT_v24.md`):
 - Input: `tools/build_raw.py` builds `raw.csv` from the three client exports, every pipeline unmapped list
-  (`pipeline output/`) and `inputs/extra_rows_v23.csv` (the input of v23 was not in the repository).
+  (`pipeline output/`) and `inputs/extra_rows_v23.csv` (the input of v23 was not in the repository). From the
+  pipeline's lists only the answers that are new under the pipeline key are added: the pipeline normalises
+  spellings when it looks them up, so other spellings need no row (and would count learners twice).
 - Rule 3.6 widened: answers are the same answer if they clean alike (step 1) OR have the same pipeline key (the
   pipeline's normalisation of 23 Oct: capitals, accents and punctuation ignored; `common.pipeline_key`). The open
   spelling takes the code of its decided twin; the final check stops the run on a clash and lists the rows.
 - A recorded decision for an answer that is not in the input is skipped and counted (`common.present`); v23 stopped
   the run (e.g. when one earlier answer was missing from a new export).
-- Decisions of 25 Oct (ledger `D05005`-`D05161`): the 4 clashes the pipeline reported, the pipeline's new answers, and QA
-  corrections (see the rulebook, section 10).
+- A decision recorded on a spelling that is not in the input applies to the same answer under the pipeline key.
+- Rules 5.1/5.2 in the code: one-word and generic NGO/company names are not coded abroad unless the record is in
+  `settings.json` `abroad_checked` (step 7); a spelling with learners in several countries is coded per country
+  (step 2); a unique contained ROR name codes learners without a country (step 3).
+- Rule 6.7: an organisation run by an NGO keeps its own LOCAL ID; the NGO's ROR ID goes in `ror_parent_ids`
+  (`scripts/local_parents.csv`, step 30).
+- Decisions of 25 Oct (ledger `D05005`-`D05401`): the 4 clashes the pipeline reported, the pipeline's new answers, QA
+  corrections and 228 web searches of the search backlog (see the rulebook, section 10).
 
 What changed from v22 to v23:
 - Input: all free-text sources in one `raw.csv` (column `source`; learners summed per name and country).
@@ -43,6 +51,7 @@ sh scripts/run_all.sh IN_DIR ROR_DIR OUT_DIR
 | `scripts/local_ids.csv` | the permanent LOCAL ID register (rulebook 7.5) |
 | `scripts/settings.json` | rule parameters (word lists, thresholds, international organisations, personal-data patterns) |
 | `scripts/international_networks.csv` | ROR records of each international organisation and the record that stands for it (rule 6.4) |
+| `scripts/local_parents.csv` | organisations run by an NGO and the NGO's ROR ID (rule 6.7) |
 
 The run copies `scripts/` into `OUT_DIR/work/rules` and writes only into `OUT_DIR`; nothing next to the scripts is
 changed, so a run can be repeated and gives the same result (checked: two runs, byte-identical in all files).
@@ -106,15 +115,15 @@ python3 -I tests/test_personal_data.py
 python3 -I tests/test_same_answer.py
 ```
 T1: identical to `tests/reference_output.xlsx` (the v24 output: the sources of 21 Oct 2026 and the pipeline's
-unmapped list of 22 Oct; the v23 reference is `archive/reference_output_v23.xlsx`). T3: the step 0
-patterns remove made-up e-mails and numbers and keep names with numbers in them. `tests/changes_log_v23.csv` lists
-every v22 row whose ID or status changed in v23, with its rule and evidence (T2 against v21 is kept for history).
+unmapped list of 22 Oct; the v23 reference is `archive/v23/reference_output_v23.xlsx`). T3: the step 0
+patterns remove made-up e-mails and numbers and keep names with numbers in them. `archive/v23/changes_log_v23.csv` lists
+every v22 row whose ID or status changed in v23, with its rule and evidence (`archive/v23/`; `tests/changes_log_v24.csv` does the same for v23 → v24).
 The second command is a synthetic test of the decision applier (12 cases).
 Coverage report: `python3 -I tools/report_coverage.py OUT_DIR institution_mapping_v22.xlsx`.
 Personal data in stored files (step 0 clean-up): `python3 -I tools/purge_personal.py scripts/settings.json FOLDER...`.
 
 After a run that issued new LOCAL IDs, copy `OUT_DIR/work/rules/local_ids.csv` back to `scripts/local_ids.csv` (the run
-never writes next to the scripts, so the permanent register is updated by hand at each release; v24: LOCAL-1147–1161).
+never writes next to the scripts, so the permanent register is updated by hand at each release; v24: LOCAL-1147–1227).
 The delivered workbook is `OUT_DIR/institution_mapping_final.xlsx`; v24's copy is `output/institution_mapping_2026-10-25.xlsx`.
 
 ## Logs for review
@@ -127,10 +136,12 @@ The delivered workbook is `OUT_DIR/institution_mapping_final.xlsx`; v24's copy i
 | `logs/norhed_false_check.csv` | 19 Oct check of the `False` rows in NORHED countries: 53 rows that looked like a partner, with the outcome of each |
 | `logs/pipeline_unmapped_2026-10-22_outcome.csv` | v24: the outcome of each of the 922 answers on the pipeline's unmapped list of 22 Oct |
 | `logs/search_backlog_v24.csv` | v24: not-identified rows with no recorded search (rulebook step 7), still to be searched |
-| `QA_REPORT_v24.md` | v24 QA of code, rules and mapping, and the open questions |
+| `documents/QA/QA_REPORT_v24.md` | v24 QA of code, rules and mapping, the questions and the answers |
+| `documents/QA/codes_to_check_v24.csv` | v24 judgement calls for the client to check |
 | `logs/questions_for_client.csv` | points where the rulebook and the code disagreed or were unclear, with the client's answer of 19 Oct |
 
 ## Folders
 
 `scripts/` code and the three data files above · `tools/` pre-search check and review helpers (step 14 clusters,
-step 17 candidates, step 6, `rorfind.py`; not run by `run_all.sh`) · `tests/` · `logs/` · `archive/` history (see its README).
+step 17 candidates, step 6, `rorfind.py`; not run by `run_all.sh`) · `tests/` · `logs/` · `output/` the delivered mapping · `documents/QA/` QA reports · `archive/v23/` the previous version
+(`archive/old/`, v22 and earlier, is kept locally and ignored by git; see `archive/README.md`).

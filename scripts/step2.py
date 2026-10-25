@@ -45,7 +45,13 @@ for _, r in sp.iterrows():
     ucs = list(sc[(sc.clean == c) & (sc.country != "")].sort_values("learners", ascending=False).country)
     if len(cands) == 1:
         fid, via = next(iter(cands.items()))
-        if o.at[fid, "country_code"] in ucs or not ucs:
+        rcc = o.at[fid, "country_code"]
+        if rcc in ucs and set(ucs) - {rcc} and not common.specific(common.words(c)):
+            # v24, rule 5.1/5.2: learners in other countries get a record abroad only for a unique SPECIFIC name; the
+            # others are decided per country by the rules engine (was: every country of the spelling got the record)
+            matches.append((c, rcc, fid, "exact+successor" if via else "exact"))
+            review.append((c, "exact match is in another country than some users; name not specific", fid))
+        elif rcc in ucs or not ucs:
             matches.append((c, "", fid, "exact+successor" if via else "exact"))
         else:
             review.append((c, "exact match is in another country than all users", fid))

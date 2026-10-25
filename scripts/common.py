@@ -313,3 +313,27 @@ def type_from_name(name):
     if re.search(r"\b(ministry|minist[eè]re|department|government|commission|authority|agency|board|badan|direction|judicial|coordinating mechanism)\b", n): return "GOVERNMENT"
     if re.search(r"\b(research|recherche|investigaci[oó]n)\b", n): return "RESEARCH"
     return "COMPANY_OR_NGO"
+
+
+# ---------------- specific names (rulebook 5.2; client 16 Oct 2026) ----------------
+# A name is specific only if it has a proper-name word (a place, a person, a coined name). Lists from step 22.
+SPECIFIC_GENERIC = set("""university universities college institute institution school academy faculty hospital clinic medical medicine
+research center health clinical organization organisation national state international city observatory management
+child children adolescent mental agriculture agricultural science sciences technology applied of and for in at de la
+general community public private central federal regional district specialist teaching training studies development
+government governmental graduate postgraduate degree""".split())
+SPECIFIC_DESCRIPTIVE = set("""north south east west northern southern eastern western northeast northwest southeast southwest
+central european europe africa african asian asia american america arab arabian international global world open modern
+new royal metropolitan christian catholic islamic adventist methodist baptist evangelical evangel presbyterian lutheran
+anglican technical polytechnic business management technology tourism economics law arts languages language normal
+multimedia unity victoria women womens people peoples peace hope grace faith mercy liberal free united first""".split())
+NGO_GENERIC = set("""association associations foundation society network initiative initiatives organization organisation group trust
+consultants consulting consultancy services service company corporation centre center project programme program fund council
+alliance partnership partners agency institute""".split())
+
+
+def specific(k, ngo=False):
+    """Step 22's test on a normalised text: True IF a word is not generic or descriptive. ngo=True also treats the
+    generic words of NGO and company names as generic (v24, rule 5.2 for the NGO/company exception)."""
+    words = [w for w in k.split() if w not in ("of", "and", "for", "in", "at", "the", "de", "la")]
+    return bool(set(words) - SPECIFIC_GENERIC - SPECIFIC_DESCRIPTIVE - (NGO_GENERIC if ngo else set()))

@@ -36,6 +36,7 @@ for c in ("rule_code", "evidence_text"):
         m[c] = ""
 DEFAULT_CODE = {"NS": "NS", "NA": "NA", "UNC": "UNC-NOTFOUND", "LOCAL": "LOCAL"}
 report = []
+m["_key"] = m.raw_institution.map(common.pipeline_key)
 
 
 def refuse(r, why):
@@ -44,10 +45,17 @@ def refuse(r, why):
 
 for _, r in d.iterrows():
     idx = m.index[(m.raw_institution == r.raw_institution) & (m.country == r.country)]
+    if len(idx) == 0:   # v24: the spelling decided on is not in this input; the same answer under the pipeline key (3.6) is
+        idx = m.index[(m["_key"] == common.pipeline_key(r.raw_institution)) & (m.country == r.country)]
     if len(idx) == 0:
         report.append(dict(id=r.id, raw_institution=r.raw_institution, country=r.country, target=r.target, result="not in this input", reason=""))
         continue
     i = idx[0]
+    via_key = m.at[i, "raw_institution"] != r.raw_institution
+    if via_key and m.at[i, "status"] != "uncoded" and "override" not in r.extra:
+        report.append(dict(id=r.id, raw_institution=r.raw_institution, country=r.country, target=r.target,
+                           result="same answer already decided", reason=f"as '{m.at[i, 'raw_institution']}'"))
+        continue
     if r.rationale_type in ("", "none recorded"):
         refuse(r, "no rationale recorded"); continue
     if m.at[i, "status"] != "uncoded" and "override" not in r.extra:
@@ -132,7 +140,7 @@ for cl, g in m.groupby("_clean"):
         m.at[i, "evidence_text"] = (src.evidence_text + " | " if src.evidence_text else "") + note
         m.at[i, "decision_applied"] = "twin"
         n_twin += 1
-m = m.drop(columns="_clean")
+m = m.drop(columns=["_clean", "_key"])
 print("rule 3.6 same-answer twins coded:", n_twin)
 
 # rulebook 6.4 (client, 22 Oct 2026): an international organisation (NGO network, UN body, CGIAR centre, company group)
@@ -153,9 +161,9 @@ if os.path.exists(NETF):
     for i in m.index[(m.id_kind == "ROR") & m.institution_id.isin(list(fam))]:
         cc = m.at[i, "country"]; old = m.at[i, "institution_id"]
         nm, hq, recs = fam[old]
-        if not cc or R.cc(old) == cc:
+        if cc and R.cc(old) == cc:
             continue
-        inc = [r_ for r_ in recs if R.cc(r_) == cc]
+        inc = [r_ for r_ in recs if R.cc(r_) == cc] if cc else []   # v24: no learner country -> the whole organisation
         if len(inc) > 1:
             continue
         new_id = inc[0] if inc else hq

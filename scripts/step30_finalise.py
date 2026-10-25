@@ -176,6 +176,15 @@ def _chains(rid, seen=()):
 
 _PARENTS = {i: "|".join("/".join(c) for c in _chains(i)) for i in set(m.institution_id[m.id_kind == "ROR"])}
 m["ror_parent_ids"] = [_PARENTS.get(i, "") if k == "ROR" else "" for i, k in zip(m.institution_id, m.id_kind)]
+# v24 (client 25 Oct 2026, rulebook 6.7): an organisation run by an NGO that has a ROR record (an NGO's hospital) keeps its
+# own LOCAL ID; the NGO's ROR ID, with the NGO's own ROR parents, goes in ror_parent_ids (local_parents.csv).
+_REG = common.Register(os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_ids.csv"))
+for r in pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_parents.csv"), dtype=str, keep_default_na=False).itertuples(index=False):
+    lid = _REG.find(r.name, r.country)
+    assert r.parent_ror_id in o.index, r.parent_ror_id
+    up = _chains(r.parent_ror_id)
+    if lid:
+        m.loc[m.institution_id == lid, "ror_parent_ids"] = "|".join(r.parent_ror_id + "/" + "/".join(c) for c in up) if up else r.parent_ror_id
 # rows decided by a rule or decision that records its own rule code / evidence (rule 3a, apply_decisions.py) keep them
 # rows decided by a rule or decision that records its own rule code / evidence (rule 3a, apply_decisions.py) keep them
 for c, tgt in (("rule_code", "rule"), ("evidence_text", "evidence")):

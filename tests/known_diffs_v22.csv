@@ -1,4 +1,0 @@
-raw_institution,country,column,reason
-Ministry of Health,NG,rule,"v23: the ministry rule finds the 'Federal Ministry of Health' ROR record directly (added for Ethiopia); v22 issued LOCAL-0008 and retired it later. Same ROR ID and name."
-Ministry of Health,NG,rule_description,same as rule
-Ministry of Health,NG,evidence,same as rule
