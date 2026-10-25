@@ -50,19 +50,11 @@ for i in m[(m.raw_institution.str.lower() == "bayero university") & (m.country =
     m.at[i, "status"] = "uncoded"; m.at[i, "rule"] = "close spelling of a ROR record abroad (Bayero University Kano) -> uncoded"
 todo = m[(m.institution_id == "") & ~m.org_type.isin(["NOT_APPLICABLE", "NOT_SPECIFIED"])
          & ((m.status == "uncoded") | m.rule.str.contains("override"))]
-GENERIC = set("""university universities college institute institution school academy faculty hospital clinic medical medicine
-research center health clinical organization organisation national state international city observatory management
-child children adolescent mental agriculture agricultural science sciences technology applied of and for in at de la
-general community public private central federal regional district specialist teaching training studies development
-government governmental graduate postgraduate degree""".split())
+GENERIC = common.SPECIFIC_GENERIC   # word lists moved to common.py (v24), unchanged
 # client 16 Oct: names that occur a lot (European University, Southwest University, University of Technology and
 # Business) are not unique even if ROR holds one record. A name is specific only if it has a proper-name word
 # (a place, a person, a coined name, a subject: Witwatersrand, Munich, Kenyatta, Nehru, Migration).
-DESCRIPTIVE = set("""north south east west northern southern eastern western northeast northwest southeast southwest
-central european europe africa african asian asia american america arab arabian international global world open modern
-new royal metropolitan christian catholic islamic adventist methodist baptist evangelical evangel presbyterian lutheran
-anglican technical polytechnic business management technology tourism economics law arts languages language normal
-multimedia unity victoria women womens people peoples peace hope grace faith mercy liberal free united first""".split())
+DESCRIPTIVE = common.SPECIFIC_DESCRIPTIVE
 def specific(k):
     words = [w for w in k.split() if w not in ("of", "and", "for", "in", "at", "the", "de", "la")]
     return bool(set(words) - GENERIC - DESCRIPTIVE)

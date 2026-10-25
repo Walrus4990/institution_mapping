@@ -233,6 +233,13 @@ def decide(clean, cc):
                 return ror(hq[0], clean, "P1 several in country -> headquarters", force, cc)
             return out(name=tidy(clean), typ=force or kw_type(clean), rule="R3 several institutions in country -> uncoded")
         ok = [i for i in ids if allowed(i, cc)]
+        # v24, rule 5.2: the NGO/company exception does not cover one-word answers (acronyms, short names) or generic
+        # names, unless the record was checked by hand (settings abroad_checked); international bodies and the country
+        # exceptions are not affected
+        if len(ok) == 1 and cc and cc_of(ok[0]) != cc and ok[0] not in S["international"]["ror_ids"] and ok[0] not in S["abroad_checked"]["ror_ids"] \
+                and not any(ok[0] == e["ror_id"] and cc in e["countries"] for e in S["country_exceptions"]) \
+                and (" " not in k or not common.specific(k, ngo=True)):
+            ok = []
         if len(ok) == 1: return ror(ok[0], clean, "R2 international/exception", force, cc)
         alt = in_country_alt(clean, cc)
         if alt: return ror(alt, clean, "R2 in-country alternative", force, cc)

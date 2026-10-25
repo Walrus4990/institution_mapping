@@ -9,14 +9,14 @@ import common
 
 M, ROR, OUT = sys.argv[1:4]
 m = pd.read_csv(M, keep_default_na=False, dtype={"institution_id": str})
-c = common.ledger("client_check_16oct").rename(columns={"target": "decision", "extra": "suggestion"})
+c = common.present(common.ledger("client_check_16oct"), m, "client_check_16oct").rename(columns={"target": "decision", "extra": "suggestion"})
 o = pd.read_csv(f"{ROR}/ror_orgs.csv", dtype=str, keep_default_na=False).set_index("ror_id")
 TYPE = common.ROR_TYPE
 
 # N decisions: client's corrections; leading unit numbers removed from two names (rule 8.3)
 CORRECTIONS = {(r.raw_institution, r.country): dict(institution_id="" if r.target == "NO_ID" else r.target, org_type=r.org_type)
-               for r in common.ledger("client_corrections_16oct").itertuples(index=False)}
-NAME_FIXES = {(r.raw_institution, r.country): r["name"] for _, r in common.ledger("name_fixes_16oct").iterrows()}
+               for r in common.present(common.ledger("client_corrections_16oct"), m, "client_corrections_16oct").itertuples(index=False)}
+NAME_FIXES = {(r.raw_institution, r.country): r["name"] for _, r in common.present(common.ledger("name_fixes_16oct"), m, "name_fixes_16oct").iterrows()}
 
 canon, typ = common.coded_lookups(m)
 

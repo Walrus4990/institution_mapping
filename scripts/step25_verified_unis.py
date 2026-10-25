@@ -18,6 +18,7 @@ dec = dec[~dec.raw_institution.isin(SCHOOLS)]
 dec = pd.concat([dec, common.ledger("verified_unis_extra_16oct")])
 # client, 16 Oct: websites she found for entries the search had left open (new IDs come after the earlier ones)
 dec = pd.concat([dec, common.ledger("client_urls_16oct")])
+dec = common.present(dec, m, "verified universities 16 Oct")
 REG = common.Register(f"{SCR}/local_ids.csv")
 m["verified_uni_16_oct"] = ""
 for _, r in dec.iterrows():

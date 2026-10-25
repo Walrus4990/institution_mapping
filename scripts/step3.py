@@ -113,6 +113,8 @@ for _, r in todo.iterrows():
     for s, e, nk in sps:
         ids = name_ids[nk]
         inside = sorted(i for i in ids if o.at[i, "country_code"] in U)
+        if not U and len(ids) == 1:   # v24, rule 5.1: learners without a country keep the match (one record worldwide)
+            inside = sorted(ids)
         picks.append((nk, s, e, inside, ids))
     insts = {(p[3] or list(p[4]))[0] for p in picks if len(p[3]) == 1 or (not p[3] and len(p[4]) == 1)}
     # a unit named together with its own parent university -> the parent

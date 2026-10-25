@@ -1,27 +1,35 @@
-# Institution name mapping – rulebook (v23 draft, 22 Oct 2026)
+# Institution name mapping – rulebook (v24 draft, 25 Oct 2026)
 
-> Draft. Changed from v22: section 3.2 (columns, including `ror_parent_ids`, no `norhed_partner`), section 3.4
-> (status labels), file name in 3.1, step 0 (personal data removed before coding; 4.1 and 4.2 changed to match),
-> 3.6 (same answer, same code), 6.4 (international organisations), step 8.7 (NORHED flag moved to the pipeline),
-> 9 (what `apply_decisions.py` does), 10 (client decisions of 21–22 Oct 2026), 1 (v23 figures).
+> Draft. Changed from v23: 3.6 (same answer = same cleaned text OR same pipeline key: the pipeline's normalisation of
+> 23 Oct 2026, punctuation ignored), 3.2 (`raw_institution`: spaces at the ends are trimmed; the pipeline's lookup),
+> 4.2 (TVET), 8.9 (final check uses 3.6 as widened), 9 (inputs: the client exports and the pipeline's unmapped lists,
+> built by `tools/build_raw.py`; a recorded decision for an answer that is no longer in the input is skipped, not an
+> error, and one for another spelling of the same answer applies to it; only the pipeline answers that are new
+> under the pipeline key are added), 5.1/5.2 (checked by the rules engine: one-word and generic NGO or company names
+> are not coded abroad; a spelling with learners in several countries is coded per country; a unique ROR name codes
+> learners without a country), 6.7 (organisations run by an NGO: own LOCAL ID, the NGO's ROR ID as parent), 3.2
+> (`ror_parent_ids` for 6.7), 10 (decisions of 25 Oct 2026), 1 (v24 figures).
+>
+> v23 changes (kept): 3.2 (`ror_parent_ids`, no `norhed_partner`), 3.4 (status labels), step 0 (personal data), 3.6,
+> 6.4 (international organisations), 8.7 (NORHED flag in the pipeline), 9, 10 (21–22 Oct 2026).
 
 This rulebook describes how the delivered mapping (`institution_mapping_YYYY-MM-DD.xlsx`) is produced. It is written so that the same code and rules can code new answers without human review.
 
 ## 1. Outcome
 
-v23 (22 Oct 2026): every answer from all free-text sources was processed: 11,041 rows (one row per user-entered name and learner country), 21,956 learners, 167 learner countries; 7 answers (7 learners) were removed as personal data (step 0). Every row ends in exactly one of these outcomes:
+v24 (25 Oct 2026): every answer from all free-text sources, and the answers on the pipeline's unmapped list of 22 Oct 2026 that are new under the pipeline key, was processed: 11,163 rows (one row per user-entered name and learner country), 22,086 learners, 167 learner countries; 7 answers (7 learners) were removed as personal data (step 0). Every row ends in exactly one of these outcomes:
 
 | Outcome | Rows | Learners |
 | --- | ---: | ---: |
-| Coded with a ROR ID | 6,726 | 16,605 |
-| Coded with a LOCAL ID | 1,512 | 1,893 |
-| NOT_APPLICABLE (the person has no organisation) | 474 | 919 |
-| NOT_SPECIFIED (an organisation is implied but not named) | 410 | 467 |
-| Type only (a kind of organisation, no name) | 80 | 95 |
-| Not identified (an organisation is named but could not be identified safely) | 1,839 | 1,977 |
-| **Total** | **11,041** | **21,956** |
+| Coded with a ROR ID | 6,784 | 16,665 |
+| Coded with a LOCAL ID | 1,692 | 2,081 |
+| NOT_APPLICABLE (the person has no organisation) | 475 | 920 |
+| NOT_SPECIFIED (an organisation is implied but not named) | 487 | 549 |
+| Type only (a kind of organisation, no name) | 81 | 97 |
+| Not identified (an organisation is named but could not be identified safely) | 1,644 | 1,774 |
+| **Total** | **11,163** | **22,086** |
 
-The coded rows use 2,507 ROR IDs and 1,124 LOCAL IDs. The reason a row is not identified is recorded in the `evidence` column. Of the 5,250 v22 rows, 5,243 are in v23 (7 removed in step 0); 13 changed ID or status (`tests/changes_log_v23.csv`).
+The coded rows use 2,512 ROR IDs and 1,280 LOCAL IDs. The reason a row is not identified is recorded in the `evidence` column. All 11,041 v23 rows are in v24; 244 changed ID or status (`tests/changes_log_v24.csv`; most of them are answers decided by the web searches of 25 Oct). Of the pipeline's 922 answers, 122 are new texts (rows of v24) and 800 are other spellings of answers in the exports, which the pipeline finds under its key; 888 of the 922 are coding complete and 34 not identified (`logs/pipeline_unmapped_2026-10-22_outcome.csv`).
 
 Principle: a wrong ID is worse than no ID. When a rule cannot decide safely, the row stays uncoded.
 
@@ -64,14 +72,14 @@ The pipeline reads this sheet directly (pipeline note of 22 Oct 2026). Column na
 
 | Column | P | Content |
 | --- | --- | --- |
-| `raw_institution` | P | User-entered name, exactly as typed (capitals, spaces and punctuation unchanged). The pipeline matches a learner's answer to this text exactly, together with `country`. Each `raw_institution` + `country` pair appears once. Answers that differ only in capitals, accents or end punctuation are separate rows with the same code (3.6). Never an answer removed in step 0. |
+| `raw_institution` | P | User-entered name as typed (capitals, inner spaces and punctuation unchanged; spaces at the start and end are trimmed, and answers that differ only by them are one row). Each `raw_institution` + `country` pair appears once. The pipeline looks a learner's answer up by this text and `country`, both sides normalised with its key (3.6: capitals, accents and punctuation ignored); until the pipeline uses that key, it matches the text exactly. Answers that are the same answer under 3.6 are separate rows with the same code. Never an answer removed in step 0. |
 | `country` | P | Learner's country, ISO 2-letter code, as given; empty if not given. Never changed, except an obvious data-entry slip (GG → GN for a Guinean institute). |
 | `learners` | | Number of learners who typed this user-entered name in this country. |
 | `canonical_name` | P | Coded name. IF ROR ID: the ROR name, with the additions in section 8. IF LOCAL ID: the organisation's own name (section 7). IF not identified: the tidied user-entered name (section 8). IF NOT_APPLICABLE, NOT_SPECIFIED or type only: empty. |
 | `institution_id` | P | ROR ID (9 characters, e.g. `01r22mr83`) or LOCAL ID (`LOCAL-nnnn`). Empty for not identified, NOT_APPLICABLE, NOT_SPECIFIED and type-only rows. |
 | `id_kind` | | `ROR`, `LOCAL`, or empty. |
 | `ror_url` | | `https://ror.org/<ROR ID>` for ROR IDs, otherwise empty. |
-| `ror_parent_ids` | P | Every ROR parent of the row's ROR record, as recorded in ROR, followed upwards (ADR institution_coding, decision 4): each chain from the nearest parent to the top, IDs separated by `/` (`0abc12345/0def67890`); IF the record has two or more parents THEN one chain per parent, chains separated by `|`. Empty IF the row has a LOCAL ID or no ID, OR ROR lists the record without a parent. Only ROR's own links are used: no parent is added here (decided 22 Oct 2026), also not for international organisations (6.4). Most universities are top-level records in ROR, so the column is mostly empty: in v23 interim, 214 of 2,490 ROR IDs (452 rows) have a parent. The pipeline uses it, with `institution_id`, to set the NORHED flag. |
+| `ror_parent_ids` | P | Every ROR parent of the row's ROR record, as recorded in ROR, followed upwards (ADR institution_coding, decision 4): each chain from the nearest parent to the top, IDs separated by `/` (`0abc12345/0def67890`); IF the record has two or more parents THEN one chain per parent, chains separated by `|`. Empty IF the row has no ID, OR ROR lists the record without a parent, OR the row has a LOCAL ID (exception: 6.7). Only ROR's own links are used: no parent is added here (decided 22 Oct 2026), also not for international organisations (6.4); the one exception is 6.7 (decided 25 Oct 2026). Most universities are top-level records in ROR, so the column is mostly empty: in v24, 219 of 2,512 ROR IDs (468 rows) have a parent, and 4 LOCAL IDs (7 rows) carry their NGO's ID (6.7). The pipeline uses it, with `institution_id`, to set the NORHED flag. |
 | `org_type` | P | Kind of organisation (3.3). |
 | `status` | P | `coding complete` or `not identified` (3.4). No other value. |
 | `rule` | | Code of the rule that decided the row (3.5). |
@@ -134,10 +142,14 @@ The pipeline itself uses `uncoded` for answers that are not in the mapping yet; 
 Step 0 has no rule code: a removed answer has no row. A row coded as the same answer as another (3.6) keeps that row's rule code; its evidence says which answer it follows.
 
 ### 3.6 Same answer, same code
-(Decided 22 Oct 2026.) Answers whose cleaned text (step 1) and learner's country are the same are the same answer: "Kaff University" and "KAFF UNIVERSITY" (GH). Because the pipeline matches `raw_institution` exactly, they stay separate rows, but they carry the same code:
+(Decided 22 Oct 2026; widened 25 Oct 2026 to the pipeline's key.) Two answers with the same learner's country are the same answer IF
+- their cleaned text (step 1) is the same: "Kaff University" and "KAFF UNIVERSITY" (GH); OR
+- their **pipeline key** is the same. The pipeline key is the pipeline's lookup rule (pipeline note of 23 Oct 2026), applied to the answer as typed: (1) lower case; (2) accents removed (é → e, ñ → n); (3) these characters removed, not replaced by a space: `. , ; : ' " ! ? ( ) [ ] { } / \ - _ @ # $ % ^ & * + = < > | ~` and the backtick; (4) spaces trimmed and runs of spaces cut to one. "St. Xavier's College", "St Xavier's College" and "st xaviers college" all have the key `st xaviers college`.
+
+A chain of such pairs is one group (an answer that cleans like a second and has the key of a third makes all three one answer). The mapping keeps the text as typed; it does not supply the keys. They stay separate rows, but they carry the same code:
 - IF one or more of them are decided (status final) with one and the same outcome, AND others are still open (uncoded by the rules, or only a fuzzy candidate) THEN the open ones take that outcome. The evidence names the answer they follow.
 - Hand decisions in `ledger.csv` are recorded for one exact answer; before a new decision is recorded, the decisions already recorded for the same cleaned text and country are checked (step 7), so that twins are not decided differently.
-- Final check (step 30): IF two answers with the same cleaned text and country end with a different ID or status, or (when decided) a different org_type, THEN the run stops and lists them. The org_type of a not-identified row is only a guess from the name and is not compared. They are resolved by a recorded decision.
+- Final check (step 30): IF two answers that are the same answer end with a different ID or status, or (when decided) a different org_type, THEN the run stops and lists them. The org_type of a not-identified row is only a guess from the name and is not compared. They are resolved by a recorded decision.
 
 ## 4. How a user-entered name is decided (in this order; the first step that decides the row ends it)
 
@@ -168,7 +180,7 @@ People's names are not removed: they cannot be told apart from organisation name
 
 4.1 IF the answer says the person has no organisation (none, n/a, nil, no affiliation, not affiliated, self-employed, freelance, independent researcher or consultant, own practice or petty business, unemployed, retired, "I am not in an institution", in any language) THEN org_type NOT_APPLICABLE, no ID, no coded name. A real organisation is never NOT_APPLICABLE, even when given as a website (the organisation is coded). An answer given as an e-mail address does not reach this step (step 0).
 
-4.2 IF the answer implies an organisation but does not name it THEN org_type NOT_SPECIFIED, no ID, no coded name. This covers: university, education, school, faculty of science/sciences/philology/technology/education (or a faculty name used by several universities in the country), institution(s), research, academic, public, private, organization, in any language and with a prefix such as "Student at" or "I study at"; a role ("student", "lecturer", "school teacher"); a sector ("construction industry"); a bare place or country name (also when it is a university's town, e.g. "Jigjiga"); a person's name; codes and junk ("-", "x", "test"); "other", "yes", "confidential", "unsure".
+4.2 IF the answer implies an organisation but does not name it THEN org_type NOT_SPECIFIED, no ID, no coded name. This covers: university, education, school, faculty of science/sciences/philology/technology/education (or a faculty name used by several universities in the country), institution(s), research, academic, public, private, organization, in any language and with a prefix such as "Student at" or "I study at"; a kind of teaching institution ("TVET", "college of agriculture"); a role ("student", "lecturer", "school teacher"); a sector ("construction industry"); a bare place or country name (also when it is a university's town, e.g. "Jigjiga"); a person's name; codes and junk ("-", "x", "test"); "other", "yes", "confidential", "unsure".
 
 4.3 IF the answer names only a kind of organisation outside the education/research words of 4.2 (hospital, general/private/public hospital, government, civil service, NGO, pharmacy, consultancy) THEN status final, no ID, no coded name, org_type = that kind (HOSPITAL, GOVERNMENT or COMPANY_OR_NGO), rule TYPE.
 
@@ -198,7 +210,7 @@ A close spelling that does not meet D is kept as a fuzzy candidate for review on
 6. Client decisions (section 10).
 7. NORHED: the mapping no longer carries a NORHED flag (ADR decision 3). It carries `ror_parent_ids` (3.2); the pipeline flags a learner IF the coded ID, or an ID in `ror_parent_ids`, is on the NORHED partner list. The NORHED list is still used in the mapping as the tie-breaker of rule 5.5.
 8. Personal data: the step 0 patterns are run again on every text column of the mapping and of every sheet of the workbook (ROR IDs, LOCAL IDs and dates are not text); IF any match THEN the run stops.
-9. Same answer, same code (3.6): IF two answers with the same cleaned text and country end with a different ID or status, or (when decided) a different org_type, THEN the run stops.
+9. Same answer, same code (3.6): IF two answers that are the same answer (same cleaned text or same pipeline key, same country) end with a different ID or status, or (when decided) a different org_type, THEN the run stops and lists them.
 
 ## 5. Country rules: which record, and when an answer is coded abroad
 
@@ -206,13 +218,15 @@ A close spelling that does not meet D is kept as a fuzzy candidate for review on
 - IF exactly one matching record is in the learner's country THEN that record.
 - ELSE IF several matching records are in the learner's country THEN: IF the answer names the branch or town THEN that record; ELSE IF one of them is the headquarters THEN the headquarters (IITA in Nigeria → Ibadan); OTHERWISE uncoded.
 - ELSE (no matching record in the learner's country) THEN the record abroad is used only IF one of 5.2 applies; OTHERWISE uncoded (UNC-ABROAD).
-- Learners with no country keep the match.
+- Learners with no country keep the match: a ROR name contained in the answer of a learner without a country codes the row when exactly one record in the world has that name (v24, step 3). An international organisation (6.4) named without a country gets the record for the whole organisation.
+- A spelling with learners in several countries is coded per country: a record in one learner's country is used for the learners in other countries only IF 5.2 allows it (v24, step 2; v23 used it for all of them).
 
 5.2 A record abroad is used IF one of these holds:
 - **Unique specific name:** the name belongs to exactly one active ROR record worldwide (step 6) AND it is specific: it contains a proper-name word (a place, a person, or a coined name). NOT specific, so never coded abroad: one-word answers; names made only of generic words ("College of Agriculture", "Medical City"); names made only of generic and descriptive words, even if ROR holds one record ("European University", "Southwest University", "Multimedia University", "University of Technology and Business").
 - **International organisation:** ROR records of intergovernmental bodies (WHO, UN agencies, Africa CDC), international NGO networks, online universities (University of the People, WorldQuant University). These are used for learners in any country, following 6.4.
 - **Network branch:** a country office or programme of an international organisation (section 6.4).
-- NOT allowed abroad, whatever the name: close spellings (typo pass is in-country only); acronyms and short names of NGOs or companies unless checked by hand; government bodies (a government body named without a country means the learner's own country's body).
+- NOT allowed abroad, whatever the name: close spellings (typo pass is in-country only); one-word answers (acronyms, short names) and generic names of NGOs or companies, unless the record was checked by hand (`settings.json`, `abroad_checked`; v24: the rules engine checks this, after v23 had coded acronyms such as CHAM, TRA and IMDC to unrelated records abroad); government bodies (a government body named without a country means the learner's own country's body).
+- A name is generic for this test IF all its words are generic or descriptive words (step 22's lists, in `common.py`), with the generic words of NGO and company names added (association, foundation, society, network, initiative, institute, centre, services, company …).
 
 5.3 Same-name institution in the learner's country. IF the answer matches a ROR record abroad AND an institution of that name exists in the learner's own country THEN the in-country institution (its ROR ID, or its LOCAL ID if it is not in ROR). IF several institutions of that name exist in the learner's country THEN uncoded.
 
@@ -261,6 +275,8 @@ Rule code: the code that identified the chosen organisation. Evidence: "two orga
 
 6.6 **Institutions in their own right** (not rolled up): nursing, health and teacher-training colleges (unless named as part of a university); colleges run by a hospital or by a company; affiliated colleges; research institutes of a national research council that have their own ROR record. A research-council institute without its own ROR record carries the council's ROR ID with its own name, like a campus.
 
+6.7 **Organisations run by an NGO** (client decision 25 Oct 2026; applies from v24). IF an organisation (in practice a hospital or clinic) is run by an NGO AND it has no ROR record of its own THEN it keeps its own LOCAL ID (it does not roll up to the NGO); IF the NGO has a ROR record THEN the NGO's ROR ID, followed by the NGO's own ROR parents, goes in `ror_parent_ids` of the organisation's rows. The pairs are listed in `local_parents.csv` (name, country, the NGO's ROR ID, reason). v24: Bharatpur, Mechi and Himalaya Eye Hospitals (Nepal Netra Jyoti Sangh, `00ck9qk95`); Mildmay Uganda Hospital (Mildmay Uganda, `00xas1432`).
+
 ## 7. LOCAL IDs
 
 7.1 **When issued.** IF an organisation is confirmed to exist (its own website, an official register, or a reliable news or reference page) AND it has no ROR record THEN it gets a LOCAL ID, whatever its type and whatever the number of learners. The source goes in the `local IDs` sheet.
@@ -290,16 +306,17 @@ Rule code: the code that identified the chosen organisation. Evidence: "two orga
 
 - All steps are code: `run_all.sh` runs the scripts in order, from removing personal data (step 0) and cleaning (step1.py) to the final output (`step30_finalise.py`: org_type per organisation, coded-name conventions, rule codes, `ror_parent_ids`, status labels, consistency checks; `step31_workbook.py`: the workbook). A run starts from the same inputs and gives the same result; it writes only to its output folder.
 - Step 0 runs on the input in memory, before the first file is written, so no intermediate file (`mapping_v*.csv`, review sheets, logs) holds a removed answer. The three patterns are kept in `settings.json` (`personal_data`) and are the same as those used by the pipeline.
-- Inputs: the user-entered names, the NORHED partner list, the ROR snapshot, and four files kept with the code:
+- Inputs: the user-entered names, the ROR snapshot, and the files kept with the code. The user-entered names (`raw.csv`) are built by `tools/build_raw.py` from the client's three exports (`documents/source files from client/`: Moodle questionnaire, Moodle custom profile field, Moodle built-in field) and every unmapped list the pipeline has sent back (`pipeline output/unmapped_institutions_YYYY-MM-DD.xlsx`), plus `inputs/extra_rows_v23.csv` (5 answers of the v23 input that are not in the 21 Oct exports). From the pipeline's lists only the answers that are new under the pipeline key (3.6) for their country are added (v24, client 25 Oct 2026): the pipeline normalises both sides when it looks an answer up, so another spelling of an answer in the exports is found without a row of its own, and adding it would count its learners twice. `raw.csv` holds the answers as typed, personal data included, so it is kept outside the repository; step 0 removes the personal data in memory. Answers that are in two sources are one row (learners summed). The NORHED partner list is in the code (`norhed.py`, used only as the tie-breaker of 5.5 and for the partners' LOCAL IDs). The files kept with the code:
   - `ledger.csv`: every decision taken by hand – web search results with their sources, reviewer decisions, client decisions and human-review case decisions – keyed by user-entered name and learner's country, each with its rationale;
   - `local_ids.csv`: the LOCAL ID register (7.5);
   - `international_networks.csv`: the ROR records of each international organisation and the record that stands for it (6.4);
-  - `settings.json`: rule parameters (word lists, thresholds, international organisations, step 0 patterns).
+  - `local_parents.csv`: organisations run by an NGO and the NGO's ROR ID (6.7);
+  - `settings.json`: rule parameters (word lists, thresholds, international organisations, ROR records abroad checked by hand (5.2), step 0 patterns).
 - New decisions are added to `ledger.csv` (batch `decisions`) and applied by `apply_decisions.py`, in this order:
   1. each decision, only to a row that is still uncoded (or, marked as a correction, to a decided row), only with a rationale, and a ROR record abroad only where section 5.2 allows it. A decision on a row that has only a fuzzy candidate is not applied (step 5) and is reported as refused;
   2. same answer, same code (3.6);
   3. international organisations (6.4).
-  A re-run needs no new searches.
+  A re-run needs no new searches. A recorded decision whose spelling is not in the input applies to the row with the same pipeline key in the same country (3.6), if that row is still open; a decision whose answer is not in the input at all (an export that no longer holds it) is skipped and counted in the run log; it is not an error (v24: the v23 code stopped the run).
 - Human-review case decisions apply only to the named rows. They are not rules and are never applied to new names. Case decisions of 17 Oct 2026: "Broward County" (US) → NOT_SPECIFIED; "Mechi Eye Hospital" (NP) → its own LOCAL ID, not rolled up to Nepal Netra Jyoti Sangh; "Northeastern University" (CA) → Northeastern University in the United States (`04t5xt781`), not the record in China.
 - New answers: run the same code on the full list (old and new answers). New user-entered names go through steps 0–8; only rows that end uncoded, and are not left uncoded by a rule, need a web search (step 7). The decisions already recorded are listed against the new list first (`tools/check_against_ledger.py`), so that nothing is searched twice and twins are not decided differently.
 - Moving from v22 to v23: the 7 answers caught by step 0 are deleted from the mapping, `ledger.csv` (12 decision rows), the research log and every log, archive and test file in the delivery.
@@ -323,8 +340,19 @@ These are applied by code: decisions for named user-entered names are recorded i
 - Decisions of 21–22 Oct 2026:
   - International organisations follow the new 6.4 (in-country record, else the record for the whole organisation, no added parents); CGIAR centres and company groups are included. FAO is a UN body (international organisation, 5.2).
   - GIZ → GOVERNMENT, like USAID and Enabel. Six other records whose ROR types give no org_type are typed from the name (3.3): Consortium for Economic and Social Research, Museum and Institute of Zoology, KIT Royal Tropical Institute → RESEARCH; British Red Cross, Rotary International, Aga Khan Development Network → COMPANY_OR_NGO.
-  - Eight LOCAL IDs that had two org_types follow rule 3.3 point 3 strictly (`logs/org_type_conflicts_v23.csv`); three v22 IDs change from RESEARCH to COMPANY_OR_NGO (LOCAL-0207, LOCAL-0579, LOCAL-0585).
-  - Rows with only a fuzzy candidate on which a decision was recorded are left for client review (`logs/review_suggested_rows_v23.csv`); no code change.
+  - Eight LOCAL IDs that had two org_types follow rule 3.3 point 3 strictly (`archive/v23/org_type_conflicts_v23.csv`); three v22 IDs change from RESEARCH to COMPANY_OR_NGO (LOCAL-0207, LOCAL-0579, LOCAL-0585).
+  - Rows with only a fuzzy candidate on which a decision was recorded are left for client review (`archive/v23/review_suggested_rows_v23.csv`); no code change.
   - "USAID Quality Healthcare Activity" (Ethiopia) → JSI, the organisation that runs it.
   - "National school of commerce and management" (Morocco, no city given; 3 answers) → one LOCAL ID "Écoles Nationales de Commerce et de Gestion (ENCG), Morocco", EDUCATION: a deliberate exception to rule 7.1, because the ENCGs are 12 separate schools of different universities, not one organisation (the two in ROR, Settat and Tanger, keep their own records when the city is named).
   - Duplicate IDs merged: DI Skin Health and Referral Centre (NP) → LOCAL-0264; Asia Pacific Institute of Information Technology (LK) → LOCAL-0061; KAAF University (GH) → `03ykqg675`.
+- Decisions of 25 Oct 2026 (v24; ledger `D05005`–`D05636`, each with its rationale; `documents/QA/QA_REPORT_v24.md`):
+  - The pipeline's unmapped list of 22 Oct 2026 (922 answers) is part of the input. 800 of them are other spellings of answers already coded and follow them (3.6); the new texts were decided by the rules or by recorded decisions. Most of the new texts are faculty, department or subject names without a university (often without a country): NOT_SPECIFIED (4.2). Units that name their university roll up (6.1), also for learners without a country (5.1).
+  - The four clashes the pipeline reported (rule 3.6 widened): "St Anne's Community Hospital" (MW) is St. Anne's Community Hospital, Chilumba (LOCAL-0876; v23 had LOCAL-0238, St Anne's Hospital, Nkhotakota, which is another hospital); "Bharatpur Eye Hospital" (NP) keeps its own LOCAL-0833, as Mechi Eye Hospital (no roll-up to Nepal Netra Jyoti Sangh; Himalaya Eye Hospital now the same, 6.7); "St. Xavier's College" (NP) and "Geospatial Research Forum (GRF)" (UG) follow their decided spellings.
+  - Rule 5.2 applied to v23 rows that broke it: acronyms, short and generic names coded to an unrelated NGO or company record abroad (CHAM, TRA, IMDC, iDE, CARE, MIT …) are recoded to the organisation in the learner's country or left uncoded; national ministries and agencies named without a country, which v23 left as "abroad", get the learner's own country's body (6.5).
+  - Other QA corrections: Bowen University Teaching Hospital has its own ROR record (6.3); SIDRA Institute is in ROR (`04trsx227`, LOCAL-1022 retired, 8.2); TVET → NOT_SPECIFIED (4.2); Independent Electoral and Boundaries Commission (KE) → LOCAL ID; African Institute for Mathematical Sciences (GH) → AIMS Ghana (5.1); IITA without a country → the headquarters record.
+  - Rule 5.2 is now checked by the rules engine (step 7) and by step 2: four v24 rows that the stricter check uncodes are kept by hand decision (unique, specific names checked by hand: EngenderHealth (ET), University of Medical Sciences and Technology (SA), International University of Africa (YE), University for Development Studies (GB)); "CSRS" (SN, an acronym of the Swiss Centre for Scientific Research in Côte d'Ivoire) is now uncoded. UNDP is an international organisation (`settings.json`, like WHO and UNICEF).
+  - Organisations run by an NGO (6.7, client decision): Himalaya Eye Hospital (NP) gets its own LOCAL ID, like Bharatpur and Mechi Eye Hospitals; Mildmay Uganda Hospital (UG) gets its own LOCAL ID instead of Mildmay Uganda's record; in both cases the NGO's ROR ID is in `ror_parent_ids`.
+  - "Jimma" (ET and no country) → NOT_SPECIFIED (4.2, a bare town name, as "Jigjiga"; the 14 Oct decision is replaced). A church ministry typed GOVERNMENT by the word "ministries" → COMPANY_OR_NGO (6.5).
+  - Departments named without a university stay NOT_SPECIFIED (client, 25 Oct 2026: they are merged with the NORHED row after the mapping).
+  - Search backlog: all 464 answers decided (ledger `D05166`–`D05393`, `D05398` and `D05402`–`D05636`): 152 LOCAL IDs, 32 ROR IDs, 3 NOT_SPECIFIED and 277 not identified with the search result (or the reason) as evidence. Programmes, journals, centres and hubs are coded to the organisation that runs them (6.1); company groups and international churches and NGOs without an in-country record get the whole organisation's record (6.4: Samsung, Coca-Cola, BRAC, ByteDance for TikTok, CNOOC, the United Methodist Church). No row is left without a recorded search (`logs/search_backlog_v24.csv` is empty).
+  - From the search backlog: RP-Gishari (RW) → Rwanda Polytechnic – Gishari College; MoH Somaliland → one LOCAL ID (6.5, Somaliland like a state); Ligula Regional Referral Hospital (TZ) → LOCAL ID; "federal Teaching Hospital" (NG) → uncoded (several).

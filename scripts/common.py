@@ -58,6 +58,44 @@ def clean(s):
     return strip_accents(s)
 
 
+PIPELINE_PUNCT = re.compile(r"""[.,;:'"!?()\[\]{}/\\\-_@#$%^&*+=<>|~`]""")
+
+
+def pipeline_key(s):
+    """The pipeline's lookup key (notes_to_institution_mapping.md, 23 Oct 2026; rulebook 3.6): lower case, accents
+    removed, the listed punctuation removed (not replaced by a space), spaces trimmed and runs of spaces cut to one.
+    "St. Xavier's College" -> "st xaviers college". Kept exactly as the pipeline writes it, so that the mapping groups
+    answers the way the pipeline looks them up."""
+    if s is None or (isinstance(s, float) and s != s):
+        return ""
+    s = strip_accents(str(s).lower())
+    return re.sub(r"\s+", " ", PIPELINE_PUNCT.sub("", s)).strip()
+
+
+def same_answer_groups(m):
+    """Rulebook 3.6: rows that are the same answer, as a group number per row. Two rows of the same learner country are
+    the same answer IF their cleaned text (step 1) is the same OR their pipeline key is the same; groups are closed
+    under both (a chain of such pairs is one group)."""
+    parent = list(range(len(m)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for keyf in (clean, pipeline_key):
+        first = {}
+        for i, (raw, cc) in enumerate(zip(m.raw_institution, m.country)):
+            k = (keyf(raw), cc)
+            if k in first:
+                a, b = find(first[k]), find(i)
+                if a != b:
+                    parent[b] = a
+            else:
+                first[k] = i
+    return pd.Series([find(i) for i in range(len(m))], index=m.index)
+
+
 def words(s, scripts=""):
     """Punctuation-insensitive word string of an already cleaned text. `scripts` adds character ranges that
     count as letters (step 4 keeps Arabic and Cyrillic)."""
@@ -118,8 +156,8 @@ class Ror:
         return self.orgs.at[rid, "country_code"]
 
 
-# ROR record type -> org_type. NOTE: the scripts use the FIRST type listed on the record that maps;
-# rulebook 3.3 describes a fixed priority order instead (logged as a question, see wrong_mappings_log.csv).
+# ROR record type -> org_type. The scripts use the FIRST type listed on the record that maps (rulebook 3.3 point 2,
+# reworded to match on 19 Oct 2026, see logs/wrong_mappings_log.csv).
 ROR_TYPE = {"education": "EDUCATION", "healthcare": "HOSPITAL", "government": "GOVERNMENT",
             "facility": "RESEARCH", "nonprofit": "COMPANY_OR_NGO", "company": "COMPANY_OR_NGO"}
 
@@ -218,6 +256,17 @@ def overrides(include_withdrawn=True):
     return {f"{r.clean}|{r.country}": ("" if r.target == "UNC" else r.target) for r in d.itertuples(index=False)}
 
 
+def present(d, m, where=""):
+    """Ledger rows whose answer (user-entered name + country) is in this input. A decision recorded for an answer that
+    is no longer in the input is not needed: it is skipped and counted, instead of stopping the run (v24; before, the
+    run stopped when one earlier answer was missing from a new export)."""
+    keys = set(zip(m.raw_institution, m.country))
+    ok = [(a, b) in keys for a, b in zip(d.raw_institution, d.country)]
+    if len(d) - sum(ok):
+        print(f"{where}: {len(d) - sum(ok)} recorded decision(s) skipped: answer not in this input")
+    return d[ok].reset_index(drop=True)
+
+
 def row_of(m, raw, cc):
     """Index of the mapping row for (user-entered name, country) - the key of every ledger decision (was: row number)."""
     idx = m.index[(m.raw_institution == raw) & (m.country == cc)]
@@ -264,3 +313,27 @@ def type_from_name(name):
     if re.search(r"\b(ministry|minist[eè]re|department|government|commission|authority|agency|board|badan|direction|judicial|coordinating mechanism)\b", n): return "GOVERNMENT"
     if re.search(r"\b(research|recherche|investigaci[oó]n)\b", n): return "RESEARCH"
     return "COMPANY_OR_NGO"
+
+
+# ---------------- specific names (rulebook 5.2; client 16 Oct 2026) ----------------
+# A name is specific only if it has a proper-name word (a place, a person, a coined name). Lists from step 22.
+SPECIFIC_GENERIC = set("""university universities college institute institution school academy faculty hospital clinic medical medicine
+research center health clinical organization organisation national state international city observatory management
+child children adolescent mental agriculture agricultural science sciences technology applied of and for in at de la
+general community public private central federal regional district specialist teaching training studies development
+government governmental graduate postgraduate degree""".split())
+SPECIFIC_DESCRIPTIVE = set("""north south east west northern southern eastern western northeast northwest southeast southwest
+central european europe africa african asian asia american america arab arabian international global world open modern
+new royal metropolitan christian catholic islamic adventist methodist baptist evangelical evangel presbyterian lutheran
+anglican technical polytechnic business management technology tourism economics law arts languages language normal
+multimedia unity victoria women womens people peoples peace hope grace faith mercy liberal free united first""".split())
+NGO_GENERIC = set("""association associations foundation society network initiative initiatives organization organisation group trust
+consultants consulting consultancy services service company corporation centre center project programme program fund council
+alliance partnership partners agency institute""".split())
+
+
+def specific(k, ngo=False):
+    """Step 22's test on a normalised text: True IF a word is not generic or descriptive. ngo=True also treats the
+    generic words of NGO and company names as generic (v24, rule 5.2 for the NGO/company exception)."""
+    words = [w for w in k.split() if w not in ("of", "and", "for", "in", "at", "the", "de", "la")]
+    return bool(set(words) - SPECIFIC_GENERIC - SPECIFIC_DESCRIPTIVE - (NGO_GENERIC if ngo else set()))

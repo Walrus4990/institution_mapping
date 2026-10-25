@@ -27,13 +27,14 @@ u.to_csv(f"{OUT}/raw_with_clean.csv", index=False)
 
 # per clean spelling
 def top_raw(g):
-    return g.sort_values("learners", ascending=False)["raw"].iloc[0]
+    # most learners; ties by the text itself (v24: was input order, so the result depended on the order of raw.csv)
+    return g.sort_values(["learners", "raw"], ascending=[False, True], kind="stable")["raw"].iloc[0]
 agg = u.groupby("clean").apply(lambda g: pd.Series({
     "user_count": g["learners"].sum(),
-    "user_countries": ";".join(g.groupby("country")["learners"].sum().sort_values(ascending=False).index),
+    "user_countries": ";".join(g.groupby("country")["learners"].sum().sort_values(ascending=False, kind="stable").index),
     "example_raw_spelling": top_raw(g),
     "n_raw_variants": g["raw"].nunique(),
-}), include_groups=False).reset_index().sort_values("user_count", ascending=False)
+}), include_groups=False).reset_index().sort_values("user_count", ascending=False, kind="stable")
 agg.to_csv(f"{OUT}/spellings.csv", index=False)
 
 # per clean spelling + country (needed for country-aware matching later)

@@ -19,6 +19,9 @@ TO_NS = set(common.ledger("na_check_16oct").query("target == 'NS'").clean)   # r
 TO_ORG = {(r.clean, r.country): (r["name"], r.org_type, "" if r.target == "NAME" else r.target)   # rule 4.1 (ledger)
           for _, r in common.ledger("na_check_16oct").query("target != 'NS'").iterrows()}
 key = m.raw_institution.str.strip().str.lower()
+_in = set(zip(key, m.country))   # v24: case decisions for answers that are not in this input are skipped
+TO_ORG = {k: v for k, v in TO_ORG.items() if k in _in}
+TO_NS &= set(key)
 na = m.org_type == "NOT_APPLICABLE"
 m["na_check_16_oct"] = ""
 ns_idx = m[na & key.isin(TO_NS)].index

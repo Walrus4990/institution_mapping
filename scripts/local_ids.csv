@@ -1020,7 +1020,7 @@ LOCAL-1018,Bushiangala Technical Training Institute,bushiangala technical traini
 LOCAL-1019,Jesuit Refugee Service,jesuit refugee service,,,active,,,https://ear.jrs.net/wp-content/uploads/sites/30/2021/09/STRATEGIC-PLANNING-JRS-KENYA-2021-2023_compressed.pdf
 LOCAL-1020,Population Services Kenya,population services kenya,,KE,active,,,https://reliefweb.int/organization/ps-kenya
 LOCAL-1021,The Scinnovent Centre,scinnovent centre,,KE,active,,,https://idl-bnc-idrc.dspacedirect.org/handle/10625/60981
-LOCAL-1022,Somali Institute for Development Research and Analysis,somali institute for development research and analysis,,SO,active,,,https://onthinktanks.org/think-tank/sidra-institute/
+LOCAL-1022,Somali Institute for Development Research and Analysis,somali institute for development research and analysis,,SO,retired,04trsx227,organisation is in ROR (QA 25 Oct 2026),https://onthinktanks.org/think-tank/sidra-institute/
 LOCAL-1023,Ghana Immigration Service,ghana immigration service,,GH,active,,,https://en.wikipedia.org/wiki/Ghana_Immigration_Service
 LOCAL-1024,Luigi Giussani Institute of Higher Education,luigi giussani institute of higher education,,UG,active,,,https://www.ku.de/news/ku-agrees-on-collaboration-and-education-projects-in-uganda
 LOCAL-1025,"National Curriculum Development Centre, Uganda",national curriculum development centre uganda,,UG,active,,,https://ncdc.go.ug/who-we-are/
@@ -1145,3 +1145,161 @@ LOCAL-1143,Economic Society of Tanzania,economic society of tanzania,,TZ,active,
 LOCAL-1144,Nepal Health Economics Association,nepal health economics association,,NP,active,,,https://publichealthupdate.com/call-for-application-for-a-phd-fellowship-nhea-university-of-bergen/
 LOCAL-1145,Nepal Library Association,nepal library association,,NP,active,,,https://en.wikipedia.org/wiki/Nepal_Library_Association
 LOCAL-1146,"Écoles Nationales de Commerce et de Gestion (ENCG), Morocco",coles nationales de commerce et de gestion encg morocco,,MA,active,,,https://marocencg.com/
+LOCAL-1147,Independent Electoral and Boundaries Commission,independent electoral and boundaries commission,,KE,active,,,https://www.iebc.or.ke/
+LOCAL-1148,"Ministry of Education, Zambia",ministry of education zambia,,ZM,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1149,"Ministry of Transport, Ghana",ministry of transport ghana,,GH,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1150,"Ministry of Defence, Kenya",ministry of defence kenya,,KE,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1151,"Ministry of Agriculture, Namibia",ministry of agriculture namibia,,NA,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1152,"Ministry of Foreign Affairs, Nigeria",ministry of foreign affairs nigeria,,NG,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1153,"Ministry of Home Affairs, Tanzania",ministry of home affairs tanzania,,TZ,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1154,"Ministry of Local Government, Zambia",ministry of local government zambia,,ZM,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1155,"Ministry of Environment, Botswana",ministry of environment botswana,,BW,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1156,"Ministry of Environment and Climate Change, Somalia",ministry of environment and climate change somalia,,SO,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1157,National Emergency Management Agency,national emergency management agency,,NG,active,,,https://nema.gov.ng
+LOCAL-1158,National Council for Higher Education,national council for higher education,,MW,active,,,https://www.nche.ac.mw
+LOCAL-1159,"Ministry of Justice, Mozambique",ministry of justice mozambique,,MZ,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1160,"Ministry of Health Development, Somaliland",ministry of health development somaliland,,SO,active,,,"ministry rule (16 Oct): one ID per ministry, any learner count"
+LOCAL-1161,Ligula Regional Referral Hospital,ligula regional referral hospital,,TZ,active,,,https://www.moh.go.tz/en/news/119
+LOCAL-1162,Himalaya Eye Hospital,himalaya eye hospital,,NP,active,,,heh.org.np
+LOCAL-1163,Mildmay Uganda Hospital,mildmay uganda hospital,,UG,active,,,https://ehospice.com/africa_posts/mildmay-uganda-moves-to-integrate-palliative-care-and-education-into-a-modern-general-hospital/
+LOCAL-1164,Society Empowerment Organization,society empowerment organization,,AF,active,,,https://www.developmentaid.org/organizations/view/188617/seo-society-empowerment-organization
+LOCAL-1165,Ethnic Communities Council of Queensland,ethnic communities council of queensland,,AU,active,,,https://eccq.com.au
+LOCAL-1166,MMT Care Pty Ltd,mmt care pty ltd,,AU,active,,,https://www.ndiscommission.gov.au/provider-registration/mmt-care-pty-ltd
+LOCAL-1167,Groupe de Recherche Action en Santé,groupe de recherche action en sant,,BF,active,,,https://www.medschool.umaryland.edu/ciheb/fellowships--scholarships/insight-fogarty-scholars/research-sites/groupe-de-recherche-action-en-sante-burkina-faso/
+LOCAL-1168,Ripple Effect,ripple effect,,,active,,,https://rippleeffect.org/about/where-we-work/burundi/
+LOCAL-1169,Groupe de Recherche et d'Expertise en Développement Durable (GREDD-ONG),groupe de recherche et d expertise en d veloppement durable gredd ong,,BJ,active,,,https://www.fao.org/family-farming/network/detail/en/c/222832
+LOCAL-1170,Qhala,qhala,,KE,active,,,https://uct.ac.za/casewritingcentre/dbia/qhala
+LOCAL-1171,Denis Miki Foundation,denis miki foundation,,CM,active,,,https://www.globalgiving.org/projects/education-fund/
+LOCAL-1172,Reach Out Cameroon,reach out cameroon,,CM,active,,,https://reachoutcameroon.org/
+LOCAL-1173,Society for the Promotion of Initiatives in Sustainable Development and Welfare (SOPISDEW),society for the promotion of initiatives in sustainable development and welfare sopisdew,,CM,active,,,https://www.end-violence.org/members/society-promotion-initiatives-sustainable-development-and-welfare-sopisdew
+LOCAL-1174,Target SARL,target sarl,,CD,active,,,https://actualite.cd/2024/04/23/expansion-et-diversification-target-sarl-projette-detendre-ses-enquetes-au-congo
+LOCAL-1175,Corporación Opción Legal,corporaci n opci n legal,,CO,active,,,https://www.un.org/democracyfund/sites/www.un.org.democracyfund/files/side_event_undef_nyc_-opcion_legal_1.pdf
+LOCAL-1176,Instituto Nacional de Formación Técnica Profesional Humberto Velásquez García (INFOTEP HVG),instituto nacional de formaci n t cnica profesional humberto vel squez garc a infotep hvg,,CO,active,,,https://infotep.edu.co/wp-content/uploads/2023/06/Estructura_organizacional.pdf
+LOCAL-1177,PedidosYa,pedidosya,,,active,,,https://en.wikipedia.org/wiki/PedidosYa
+LOCAL-1178,Bole Sub City Administration,bole sub city administration,,ET,active,,,https://cityaddisababa.gov.et/en/sub_administration/bole
+LOCAL-1179,ChipChip,chipchip,,ET,active,,,https://www.avca.africa/news-insights/member-news/renew-capital-backs-chipchip/
+LOCAL-1180,Tigray Youth Association,tigray youth association,,ET,active,,,https://www.thereporterethiopia.com/42931/
+LOCAL-1181,CogniFit Ethiopia,cognifit ethiopia,,ET,active,,,https://startupmapafrica.com/startups/cognifit
+LOCAL-1182,Somali Regional State Council,somali regional state council,,ET,active,,,https://www.dawan.africa/news/somali-region-elects-mubashir-dubad-as-speaker-re-elects-mustafe-omer-as-president
+LOCAL-1183,WAAS International PLC,waas international plc,,ET,active,,,https://addisfortune.news/global-analytics-meets-local-insight-as-waas-partners-with-kantar-in-ethiopia-expansion
+LOCAL-1184,EmpathySpace,empathyspace,,NG,active,,,https://socialmediaweeklagos2020.sched.com/speaker/kafayah.ogunsola
+LOCAL-1185,SnappyCX,snappycx,,US,active,,,https://builtin.com/company/snappycx
+LOCAL-1186,Agri-Impact Limited,agri impact limited,,GH,active,,,https://en.wikipedia.org/wiki/Agri-Impact_Limited
+LOCAL-1187,"Assemblies of God Theological Seminary, Ghana",assemblies of god theological seminary ghana,,GH,active,,,https://agghana.org/?p=6881
+LOCAL-1188,Brong Ahafo Catholic Cooperative Society for Development (BACCSOD),brong ahafo catholic cooperative society for development baccsod,,GH,active,,,https://gna.org.gh/2025/05/dormaa-mce-urges-baccsod-to-promote-local-business-growth/
+LOCAL-1189,EchoHouse Ghana Limited,echohouse ghana limited,,GH,active,,,https://www.theechohouse.com/tag/aag-gong-gong-awards/
+LOCAL-1190,Imperial Health Sciences,imperial health sciences,,,active,,,https://www.imperiallogistics.com/imperial-health-sciences.php
+LOCAL-1191,Akua Kuenyehia Foundation,akua kuenyehia foundation,,GH,active,,,https://www.graphic.com.gh/features/features/akua-kuenyehia-foundation-one-girl-at-a-time.html
+LOCAL-1192,St John Ambulance Ghana,st john ambulance ghana,,GH,active,,,https://www.stjohninternational.org/where-we-work/ghana
+LOCAL-1193,Citizen consumer and civic Action Group (CAG),citizen consumer and civic action group cag,,IN,active,,,https://www.cag.org.in/cag-overview
+LOCAL-1194,Generation Mental Health (GenMH),generation mental health genmh,,,active,,,https://catalystnow.net/organisations/generation-mental-health-genmh/
+LOCAL-1195,Indian Political Action Committee (I-PAC),indian political action committee i pac,,IN,active,,,https://influenceindustry.org/en/explorer/case-studies/india-sridharan-consulting/
+LOCAL-1196,"Kamla Nehru Mahavidyalaya, Nagpur",kamla nehru mahavidyalaya nagpur,,IN,active,,,https://www.careers360.com/colleges/kamla-nehru-mahavidyalaya-nagpur
+LOCAL-1197,Manipur Technology Innovation Hub,manipur technology innovation hub,,IN,active,,,https://news.kiit.ac.in/mou/manipur-govt-inks-agreement-with-kiit-to-set-up-technology-innovation-hub/
+LOCAL-1198,Consiglio Nazionale dell'Ordine degli Psicologi,consiglio nazionale dell ordine degli psicologi,,IT,active,,,https://www.psy.it
+LOCAL-1199,Parsec Cooperativa Sociale,parsec cooperativa sociale,,IT,active,,,https://www.salto-youth.net/tools/otlas-partner-finding/organisation/parsec-cooperativa-sociale.23003
+LOCAL-1200,Africa Scholarly Science Communications Trust (ASSCAT),africa scholarly science communications trust asscat,,KE,active,,,https://ajfand.net/AJFAND/aboutAJFAND.html
+LOCAL-1201,Africa Nature Organization,africa nature organization,,KE,active,,,https://www.globalgiving.org/donate/38519/africa-nature-organization/
+LOCAL-1202,African Biodiversity Network,african biodiversity network,,KE,active,,,https://achpr.au.int/index.php/en/ngos/african-biodiversity-network
+LOCAL-1203,AMKENI Malindi,amkeni malindi,,KE,active,,,https://en.wikipedia.org/wiki/Galck%2B
+LOCAL-1204,Anglican Church of Kenya,anglican church of kenya,,KE,active,,,https://www.ackenya.org/list-of-dioceses/dioceses-details
+LOCAL-1205,Catalyst Now,catalyst now,,,active,,,https://catalystnow.net/
+LOCAL-1206,DT Global,dt global,,,active,,,https://dt-global.com/wp-content/uploads/2023/09/DT-Global-Africa-Regional-Insert_September-2023.pdf
+LOCAL-1207,Baron Consulting,baron consulting,,KE,active,,,https://www.developmentaid.org/organizations/view/526235/baron-consulting
+LOCAL-1208,COM Twenty One (COM21) Limited,com twenty one com21 limited,,KE,active,,,https://www.brightermonday.co.ke/company/com-twenty-one-com21-limited
+LOCAL-1209,Hatua Network,hatua network,,KE,active,,,https://www.obama.org/programs/scholars/columbia-university/2019-2020-columbia-scholars/peter-kwame-mwakio/
+LOCAL-1210,Karima Girls High School,karima girls high school,,KE,active,,,https://thekenyatimes.com/latest-kenya-times-news/karima-girls-high-school-fees-kcse-performance-and-contacts/
+LOCAL-1211,Kenyan Youth Biodiversity Network,kenyan youth biodiversity network,,KE,active,,,https://ke.chm-cbd.net/organizations/kenyan-youth-biodiversity-network
+LOCAL-1212,Leo Sky Africa,leo sky africa,,KE,active,,,https://expo.ksa.go.ke/kimani.html
+LOCAL-1213,MTN Cameroon,mtn cameroon,,CM,active,,,https://www.financialafrik.com/en/2025/08/21/mtn-cameroon-achieves-a-turnover-of-360-million-usd-in-the-first-half-of-2025/
+LOCAL-1214,Onfon Media Limited,onfon media limited,,KE,active,,,https://www.howwemadeitinafrica.com/maintaining-focus-has-led-to-success-for-a-kenyan-telecoms-firm/
+LOCAL-1215,Plusfarm Kenya Innovations Ltd,plusfarm kenya innovations ltd,,KE,active,,,https://vc4a.com/ventures/plusfarm-kenya-innovations-ltd/
+LOCAL-1216,RefugePoint,refugepoint,,,active,,,https://refugepoint.org/about/
+LOCAL-1217,"Seventh-day Adventist Church, West Kenya Union Conference",seventh day adventist church west kenya union conference,,KE,active,,,https://nation.africa/kenya/news/1167544-1167544
+LOCAL-1218,SDI Kenya,sdi kenya,,KE,active,,,https://en.wikipedia.org/wiki/Muungano_wa_Wanavijiji
+LOCAL-1219,St Martha's Mwitoti Senior School,st martha s mwitoti senior school,,KE,active,,,https://educationnewshub.co.ke/st-marthas-mwitoti-senior-school-senior-schools-complete-details/?amp=1
+LOCAL-1220,Tushinde Children's Trust,tushinde children s trust,,GB,active,,,https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5148068
+LOCAL-1221,Windle International Kenya,windle international kenya,,KE,active,,,https://jobwebkenya.com/jobs/cook-cleaner-windle-international-kenya/
+LOCAL-1222,VersaTech Global Solutions,versatech global solutions,,KE,active,,,https://innovationbridge.info/ibportal/content/versatech-global-solutions
+LOCAL-1223,Minority Rights Organization (MIRO),minority rights organization miro,,KH,active,,,https://www.uri.org/who-we-are/cooperation-circle/minority-rights-organization-miro-cc
+LOCAL-1224,Nevis Community Based Rehabilitation Advocates,nevis community based rehabilitation advocates,,KN,active,,,https://nia.gov.kn/nia-ministry-of-gender-affairs-sponsors-summer-camp-for-persons-with-disabilities
+LOCAL-1225,Moratu Maha Vidyalaya,moratu maha vidyalaya,,LK,active,,,https://sundayobserver.lk/2023/12/10/news-features/11943/moratu-maha-vidyalaya
+LOCAL-1226,Platform for Dialogue and Peace (P4DP),platform for dialogue and peace p4dp,,LR,active,,,https://www.peaceinsight.org/en/organisations/platform-for-dialogue-and-peace-in-liberia-p4pd
+LOCAL-1227,Région Boeny,r gion boeny,,MG,active,,,https://www.lexpress.mg/2024/04/organigramme-de-la-region-boeny.html
+LOCAL-1228,Al-Barakah Charity Trust,al barakah charity trust,,MW,active,,,https://albarakahcharitytrust.yolasite.com/about-us.php
+LOCAL-1229,Baptist Convention of Malawi,baptist convention of malawi,,MW,active,,,https://en.wikipedia.org/wiki/Baptist_Convention_of_Malawi
+LOCAL-1230,Community Energy Malawi,community energy malawi,,MW,active,,,https://vc4a.com/ventures/community-energy-malawi/
+LOCAL-1231,Credit Data CRB,credit data crb,,MW,active,,,https://mwnation.com/credit-data-strikes-deal-with-game-stores-sana/
+LOCAL-1232,Malawi Scotland Partnership (MaSP),malawi scotland partnership masp,,MW,active,,,https://www.scotland-malawipartnership.org/our-members/profile/malawi-scotland-partnership
+LOCAL-1233,Malawi SRHR Alliance,malawi srhr alliance,,MW,active,,,https://mwnation.com/ngos-form-alliance-to-combat-maternal-deaths/
+LOCAL-1234,National Economic Empowerment Fund (NEEF),national economic empowerment fund neef,,MW,active,,,https://en.wikipedia.org/wiki/National_Economic_Empowerment_Fund_Limited_of_Malawi
+LOCAL-1235,One Step Foundation (ONESFO),one step foundation onesfo,,MW,active,,,https://www.findglocal.com/MW/Lilongwe/603066910377194/One-step-Foundation
+LOCAL-1236,Orant Charities Africa,orant charities africa,,MW,active,,,https://orantcharitiesafrica.org/about
+LOCAL-1237,Young Women Rise (YOWORI),young women rise yowori,,MW,active,,,https://www.segalfamilyfoundation.org/partners/young-women-rise/
+LOCAL-1238,United Civil Servants SACCO,united civil servants sacco,,MW,active,,,https://mwnation.com/united-civil-servants-sacco-posts-k285m-surplus/
+LOCAL-1239,JustaPaz,justapaz,,MZ,active,,,https://emu.edu/now/peacebuilder/cjp-alumni/alfiado-zunguza/
+LOCAL-1240,Global Peace Development (GPD),global peace development gpd,,NG,active,,,https://www.developmentaid.org/organizations/view/439097/global-peace-development
+LOCAL-1241,Amar Shahid Multiple Campus,amar shahid multiple campus,,NP,active,,,https://edusanjal.com/college/amar-shahid-multiple-campus
+LOCAL-1242,"Kashyap Vidyapeeth, Inaruwa",kashyap vidyapeeth inaruwa,,NP,active,,,https://edusanjal.com/school/kashyap-vidyapeeth-inaruwa-inaruwa
+LOCAL-1243,NAXA Pvt. Ltd.,naxa pvt ltd,,NP,active,,,https://resource.geospatialworld.net/company/naxa
+LOCAL-1244,Sahara Nepal,sahara nepal,,NP,active,,,https://stoptb.org/partners/partner_profile2.asp?PID=69728
+LOCAL-1245,Saptagandaki Multiple Campus,saptagandaki multiple campus,,NP,active,,,https://edusanjal.com/college/saptagandaki-multiple-campus/
+LOCAL-1246,Sarvodaya Nepal,sarvodaya nepal,,NP,active,,,https://www.globalgiving.org/projects/education-school-nepal/reports/
+LOCAL-1247,Social Changemakers and Innovators (SOCHAI),social changemakers and innovators sochai,,NP,active,,,https://en.wikipedia.org/wiki/Bonita_Sharma
+LOCAL-1248,Swastha Naari,swastha naari,,NP,active,,,https://mindmaps.femtech.health/firms/82922
+LOCAL-1249,Asociación Pro Fauna Silvestre – Ayacucho,asociaci n pro fauna silvestre ayacucho,,PE,active,,,https://www.synchronicityearth.org/partner/asociacion-pro-fauna-silvestre-ayacucho/
+LOCAL-1250,Alkhidmat Foundation Pakistan,alkhidmat foundation pakistan,,PK,active,,,https://www.devex.com/organizations/alkhidmat-foundation-237676
+LOCAL-1251,Associate Development Consultants (ADC),associate development consultants adc,,PK,active,,,https://grassrootsjusticenetwork.org/?p=205903
+LOCAL-1252,ChildLife Foundation,childlife foundation,,PK,active,,,https://childlifefoundation.org
+LOCAL-1253,Pakistan Medical and Dental Council (PM&DC),pakistan medical and dental council pm dc,,PK,active,,,https://en.wikipedia.org/wiki/Pakistan_Medical_and_Dental_Council
+LOCAL-1254,Geolog Romania SRL,geolog romania srl,,RO,active,,,https://targetare.ro/18329686/geolog-romania-srl
+LOCAL-1255,Serbia and Montenegro Air Traffic Services Agency (SMATSA),serbia and montenegro air traffic services agency smatsa,,RS,active,,,https://en.wikipedia.org/wiki/Serbia_and_Montenegro_Air_Traffic_Services_Agency
+LOCAL-1256,Serbian Chemical Society,serbian chemical society,,RS,active,,,https://www.pmf.uns.ac.rs/en/2024/02/07/9th-conference-of-young-chemists/
+LOCAL-1257,Global Harmonization Initiative (GHI),global harmonization initiative ghi,,,active,,,https://globalharmonization.net/
+LOCAL-1258,Hope of Family,hope of family,,RW,active,,,https://aflatoun.org/?p=3886672
+LOCAL-1259,Inyange Industries,inyange industries,,RW,active,,,https://www.ktpress.rw/2016/09/inyange-industries-purchases-rwf-5bn-mukamira-milk-centre/
+LOCAL-1260,International Society of Physical and Rehabilitation Medicine (ISPRM),international society of physical and rehabilitation medicine isprm,,,active,,,https://isprm.org/discover/the-society/
+LOCAL-1261,Goobjoog Media Group,goobjoog media group,,SO,active,,,https://cpj.org/tags/goobjoogmediagroup/
+LOCAL-1262,Somaliland Skills Training Association (SOSTA),somaliland skills training association sosta,,SO,active,,,https://ngobase.org/profile/304308
+LOCAL-1263,WARDI Relief and Development Initiatives,wardi relief and development initiatives,,SO,active,,,https://reliefweb.int/organization/wardi
+LOCAL-1264,Help Restore Youth (HeRY),help restore youth hery,,SS,active,,,https://www.booksforafrica.org/donate/donate-project/south-sudan/help-restore-youth-south-sudan.html
+LOCAL-1265,Sudan Youth Organisation on Climate Change (SYOCC),sudan youth organisation on climate change syocc,,SD,active,,,https://climatejusticemap.org/index.php/Sudan_Youth_Organisation_on_Climate_Change
+LOCAL-1266,Enduata Community Initiative Organisation (ECIO),enduata community initiative organisation ecio,,TZ,active,,,https://intdevalliance.scot/member-profiles/enduata-community-initiative-organisation/
+LOCAL-1267,Talanta International (T) Limited,talanta international t limited,,TZ,active,,,https://mabumbe.com/companies/talanta-international-t-limited/
+LOCAL-1268,Light for Domestic Workers (LDW),light for domestic workers ldw,,TZ,active,,,https://www.thecitizen.co.tz/tanzania/magazines/woman/heroine-taking-steps-to-stop-ordeals-of-domestic-workers-3757300
+LOCAL-1269,Zanzibar Social Security Fund (ZSSF),zanzibar social security fund zssf,,TZ,active,,,https://members.zssf.or.tz/site/about
+LOCAL-1270,Kyela Cooperative Union (KYECU),kyela cooperative union kyecu,,TZ,active,,,https://www.agriterra.org/en/project/index/25353
+LOCAL-1271,ProjeKt Inspire,projekt inspire,,TZ,active,,,https://www.segalfamilyfoundation.org/partners/projekt-inspire/
+LOCAL-1272,"National Housing Corporation (NHC), Tanzania",national housing corporation nhc tanzania,,TZ,active,,,https://tanzlii.org/akn/tz/act/1990/2
+LOCAL-1273,"Alliance Forum for Development (AFOD), Uganda",alliance forum for development afod uganda,,UG,active,,,https://www.developmentaid.org/organizations/view/371805/afod-alliance-forum-for-development-uganda
+LOCAL-1274,BrighterMonday Uganda,brightermonday uganda,,UG,active,,,https://brightermonday.co.ug/discover/press-release-empowering-ugandas-workforce-brightermonday-and-enabel-forge-strategic-partnership
+LOCAL-1275,Catholic Diocese of Kotido,catholic diocese of kotido,,UG,active,,,https://en.wikipedia.org/wiki/Diocese_of_Kotido
+LOCAL-1276,CERFODES (Uganda) Limited,cerfodes uganda limited,,UG,active,,,https://www.developmentaid.org/organizations/view/401433/cerfodes-uganda-limited
+LOCAL-1277,Computer Revolution Africa (U) Limited,computer revolution africa u limited,,UG,active,,,https://elioplus.com/profiles/channel-partners/214477/computer-revolution-uganda
+LOCAL-1278,Human Diagnostics Uganda Limited,human diagnostics uganda limited,,UG,active,,,https://www.developmentaid.org/organizations/view/474769/human-diagnostics-uganda-limited
+LOCAL-1279,Igara Growers Tea Factory,igara growers tea factory,,UG,active,,,https://www.fuzu.com/uganda/company/igara-growers-tea-factory
+LOCAL-1280,Walimu (World Alliance for Lung and Intensive Care Medicine in Uganda),walimu world alliance for lung and intensive care medicine in uganda,,UG,active,,,https://www.gatesfoundation.org/about/committed-grants/2026/07/inv-105214
+LOCAL-1281,Norwegian Church Aid,norwegian church aid,,,active,,,"international NGO (Kirkens Nødhjelp, Oslo) with country programmes, Uganda among them; not in ROR; rule 7.3: one LOCAL ID whatever the country"
+LOCAL-1282,Vanuatu Mission of Seventh-day Adventists,vanuatu mission of seventh day adventists,,VU,active,,,the Seventh-day Adventist Church's mission (regional church body) in Vanuatu; no Adventist church record in ROR; same handling as LOCAL-1217 (West Kenya Union Conference)
+LOCAL-1283,Apostolic Faith Mission of South Africa,apostolic faith mission of south africa,,ZA,active,,,Pentecostal church denomination in South Africa (AFM of SA); the learner is retired from it; rule 4.1 does not apply because an organisation is named; not in ROR
+LOCAL-1284,National Organisation of Nurses and Midwives of Malawi (NONM),national organisation of nurses and midwives of malawi nonm,,MW,active,,,"the nurses' and midwives' professional body and trade union of Malawi; rule 5.2: unique specific name of an organisation in Malawi, learner in the United States; not in ROR"
+LOCAL-1285,Most At Risk Populations Initiative (MARPI),most at risk populations initiative marpi,,UG,active,,,https://afro.who.int/fr/node/20433
+LOCAL-1286,National Teachers' College Kaliro,national teachers college kaliro,,UG,active,,,https://www.education.go.ug/?p=2350
+LOCAL-1287,Musana Community Development Organization (MCDO),musana community development organization mcdo,,UG,active,,,https://www.fuzu.com/uganda/company/musana-community-development-organization
+LOCAL-1288,Wezesha Impact,wezesha impact,,UG,active,,,https://www.segalfamilyfoundation.org/partners/wezesha-impact/
+LOCAL-1289,READ for Life,read for life,,UG,active,,,https://www.give.net/20219391
+LOCAL-1290,Shabwah Cancer Control Foundation (SCCF),shabwah cancer control foundation sccf,,YE,active,,,https://www.uicc.org/membership/shabwah-cancer-control-foundation
+LOCAL-1291,Association of Future African Neurosurgeons (AFAN),association of future african neurosurgeons afan,,,active,,,https://www.frontiersin.org/articles/10.3389/fsurg.2021.631912/full
+LOCAL-1292,Sherman Park Community Association,sherman park community association,,US,active,,,https://www.catchafire.org/organizations/sherman-park-community-association_31556/
+LOCAL-1293,Incubadora Venezolana de la Ciencia (Venezuelan Science Incubator),incubadora venezolana de la ciencia venezuelan science incubator,,VE,active,,,https://incubadoravzla.org/?p=3254
+LOCAL-1294,Youth Projects Development Platform (YPDP),youth projects development platform ypdp,,ZM,active,,,https://www2.fundsforngos.org/community-development/call-for-applications-community-youth-leaders-program-zambia/amp/
+LOCAL-1295,Fruit South Africa (Fruit SA),fruit south africa fruit sa,,ZA,active,,,https://www.freshplaza.com/africa/article/9853238/export-coordination-underpins-south-africa-s-fruit-industry/
+LOCAL-1296,Wellbeing Economy Alliance (WEAll),wellbeing economy alliance weall,,,active,,,https://weall.org/faq/
+LOCAL-1297,Hệ thống Phòng khám Nhi Đồng 315,h th ng ph ng kh m nhi ng 315,,VN,active,,,https://www.docosan.com/phong-kham/phong-kham-nhi-dong-315---chi-nhanh-hau-giang---quan-6-530
+LOCAL-1298,First Capital Bank Malawi,first capital bank malawi,,MW,active,,,https://en.wikipedia.org/wiki/First_Capital_Bank_Malawi_Limited
+LOCAL-1299,MTA Computers Ltd,mta computers ltd,,UG,active,,,https://allbusiness.africa/business/mta-computers-ltd
+LOCAL-1300,MUB-Home Foundation,mub home foundation,,UG,active,,,https://www.girlsnotbrides.org/members/mub-home-foundation
+LOCAL-1301,Omia Agribusiness Development Group Ltd,omia agribusiness development group ltd,,UG,active,,,https://acumen.org/companies/omia-agribusiness-development-group-ltd/
+LOCAL-1302,Youth Social Advocacy Team (YSAT),youth social advocacy team ysat,,UG,active,,,https://d-lab.mit.edu/innovation-practice/design-second-life-innovations/d4sli-youth-social-advocacy-team
+LOCAL-1303,"Ayo Biomass Co., Ltd.",ayo biomass co ltd,,VN,active,,,https://vietnamworks.com/nha-tuyen-dung/cong-ty-tnhh-ayo-biomass-c357140
+LOCAL-1304,Republic Biscuit Corporation Viet Nam (Rebisco Viet Nam),republic biscuit corporation viet nam rebisco viet nam,,VN,active,,,https://www.tratencongty.com/company/115cccdcb-cong-ty-tnhh-republic-biscuit-corporation-viet-nam/

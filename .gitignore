@@ -1,1 +1,4 @@
 ROR/v2.14-2026-10-06-ror-data.csv
+__pycache__/
+# files more than two versions old (v22 and earlier); kept in git history (commit 9cb70ca)
+archive/old/

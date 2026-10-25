@@ -17,7 +17,7 @@ o = pd.read_csv(f"{ROR}/ror_orgs.csv", dtype=str, keep_default_na=False).set_ind
 # raw spelling, country -> ROR id or LOCAL:<name>, note
 # raw spelling, country -> ROR id or LOCAL:<name>, note (ledger batch ministries_16oct; rule 6.5)
 D = {(r.raw_institution, r.country): (r.target, r.note[len("rule 6.5 (ministries)"):].lstrip(": "))
-     for r in common.ledger("ministries_16oct").itertuples(index=False)}
+     for r in common.present(common.ledger("ministries_16oct"), m, "ministries_16oct").itertuples(index=False)}
 # LOCAL-0075/0076 (Zambia Fisheries and Livestock, Malawi Agriculture) were issued in v7 and retired 16 Oct: recorded in local_ids.csv
 RETIRE = {r.ror_id: r.target for r in common.ledger("local_to_ror_16oct").itertuples(index=False)}   # MoH Cameroon / Nigeria have ROR records
 

@@ -10,7 +10,7 @@ import common
 
 M, BATCH, ROR, OUT = sys.argv[1:5]
 m = pd.read_csv(M, keep_default_na=False, dtype={"institution_id": str})
-d = common.ledger(BATCH)   # decisions recorded in ledger.csv
+d = common.present(common.ledger(BATCH), m, BATCH)   # decisions recorded in ledger.csv
 o = pd.read_csv(f"{ROR}/ror_orgs.csv", dtype=str, keep_default_na=False).set_index("ror_id")
 TYPE = common.ROR_TYPE
 m["client_unis_16_oct"] = ""

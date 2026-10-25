@@ -21,9 +21,13 @@ def load(p):
 c, r = load(CAND), load(REF)
 a, b = c["mapping"], r["mapping"]
 fail = 0
-if len(a) != len(b) or not (a.raw_institution.values == b.raw_institution.values).all() or not (a.country.values == b.country.values).all():
-    print("FAIL: rows differ in number or order", len(a), len(b))
+ka, kb = list(zip(a.raw_institution, a.country)), list(zip(b.raw_institution, b.country))
+if len(a) != len(b) or set(ka) != set(kb):
+    print("FAIL: rows differ", len(a), len(b), "| only in candidate", len(set(ka) - set(kb)), "| only in reference", len(set(kb) - set(ka)))
     sys.exit(1)
+if ka != kb:   # same rows in another order (the order of raw.csv): compare row by row on (raw_institution, country)
+    print("rows in another order: matched on (raw_institution, country)")
+    b = b.set_index(["raw_institution", "country"]).loc[ka].reset_index()
 allowed = set()
 if ALLOW:
     al = pd.read_csv(ALLOW, keep_default_na=False, dtype=str)

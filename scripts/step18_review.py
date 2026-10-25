@@ -11,7 +11,7 @@ import common
 
 M, BATCH, ROR, OUT = sys.argv[1:5]
 m = pd.read_csv(M, keep_default_na=False, dtype={"institution_id": str})
-d = common.ledger(BATCH)
+d = common.present(common.ledger(BATCH), m, BATCH)
 d["row"] = [str(common.row_of(m, a, b)) for a, b in zip(d.raw_institution, d.country)]
 o = pd.read_csv(f"{ROR}/ror_orgs.csv", dtype=str, keep_default_na=False).set_index("ror_id")
 TYPE = common.ROR_TYPE

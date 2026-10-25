@@ -7,7 +7,8 @@ Each row gets `ledger_status`:
   same_country   a decision for this user-entered name (or its cleaned spelling) and this country exists: do NOT search again
   other_country  a decision exists for a learner in another country: read it before searching (same organisation?)
   not_in_ledger  never decided: search only if the run leaves it uncoded
-Matching uses step 1's cleaning (case, accents, '&', trailing dots), so spelling variants that clean the same match."""
+Matching uses step 1's cleaning (case, accents, '&', trailing dots) and the pipeline's key (punctuation ignored), so
+spelling variants that are the same answer under rule 3.6 match."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import common
@@ -25,8 +26,13 @@ last = led.groupby(["k", "country"]).agg(decisions=("id", "size"), last_decision
 anyc = led.groupby("k").country.agg(lambda s: ";".join(sorted(set(s) - {""}))).rename("decided_for_countries").reset_index()
 star = set(led.k[led.country.isin(["", "*"])])          # decisions that apply to a spelling in every country
 out = raw.merge(last, on=["k", "country"], how="left").merge(anyc, on="k", how="left").fillna("")
-out["ledger_status"] = ["same_country" if d or k in star else ("other_country" if c else "not_in_ledger")
-                        for d, k, c in zip(out.decisions, out.k, out.decided_for_countries)]
+# v24 (rule 3.6): the pipeline's lookup key (punctuation ignored) also counts as the same answer
+led["pk"] = [common.pipeline_key(r) if r else common.pipeline_key(c) for r, c in zip(led.raw_institution, led.clean)]
+pk_cc, pk_any = set(zip(led.pk, led.country)), set(led.pk)
+out["_pk"] = out.raw_institution.map(common.pipeline_key)
+out["ledger_status"] = ["same_country" if d or k in star or (p, cc) in pk_cc else ("other_country" if c or p in pk_any else "not_in_ledger")
+                        for d, k, c, p, cc in zip(out.decisions, out.k, out.decided_for_countries, out._pk, out.country)]
+out = out.drop(columns="_pk")
 if MAP:
     f = pd.read_csv(MAP, keep_default_na=False, dtype=str)[["raw_institution", "country", "status", "rule"]]
     out = out.merge(f, on=["raw_institution", "country"], how="left")
