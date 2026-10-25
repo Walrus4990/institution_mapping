@@ -59,7 +59,11 @@ for _, r in d.iterrows():
     elif t.startswith("TYPE:"):
         new["org_type"] = t[5:]
     elif t == "UNC":
-        new.update(canonical_name=m.at[i, "canonical_name"], status="uncoded")
+        nm = m.at[i, "canonical_name"]
+        if m.at[i, "institution_id"]:   # a correction of a coded row: the coded name was the record's; use the answer (rule 8.3)
+            nm = " ".join(r.raw_institution.split()).strip(" .,;-")
+            nm = nm.upper() if " " not in nm and nm.islower() and len(nm) <= 6 else nm
+        new.update(canonical_name=nm, status="uncoded", org_type=r.org_type or ("" if m.at[i, "institution_id"] else m.at[i, "org_type"]))
     elif t == "LOCAL":
         if not r["name"]:
             refuse(r, "LOCAL decision without the organisation's name"); continue
@@ -86,35 +90,44 @@ for _, r in d.iterrows():
             refuse(r, "teaching hospital decision without its name"); continue
         new.update(institution_id=rid, id_kind="ROR", ror_url=f"https://ror.org/{rid}",
                    canonical_name=r["name"] or canon.get(rid) or o.at[rid, "display_name"],
-                   org_type="TEACHING_HOSPITAL" if th else (r.org_type or typ.get(rid) or common.org_type_from_ror(R.types(rid))))
+                   org_type="TEACHING_HOSPITAL" if th else (r.org_type or typ.get(rid) or common.org_type_from_ror(R.types(rid))
+                                                            or common.type_from_name(o.at[rid, "display_name"])))   # rule 3.3 point 2: else from the name
     for k, v in new.items():
         m.at[i, k] = v
     m.at[i, "rule"] = f"web search: {why}" if t != "UNC" else f"search (country + name): {why}"
     m.at[i, "decision_applied"] = r.id
     # rule code and evidence: as recorded with the decision, else the code that fits the target (rulebook 3.5)
     m.at[i, "rule_code"] = r.get("rule_code", "") or DEFAULT_CODE.get(t, "TYPE" if t.startswith("TYPE:") else ("ROR-ROLLUP" if t.startswith("TH:") else "ROR-SEARCH"))
+    if m.at[i, "rule_code"] == "LOCAL" and m.at[i, "id_kind"] == "ROR":   # v24: the LOCAL ID was retired for its ROR record
+        m.at[i, "rule_code"] = "ROR-SEARCH"
     m.at[i, "evidence_text"] = r.get("evidence_text", "") or m.at[i, "rule"]
     report.append(dict(id=r.id, raw_institution=r.raw_institution, country=r.country, target=t, result="applied", reason=""))
 
-# rulebook 3.6 (client, 22 Oct 2026): answers that clean to the same text (step 1: capitals, accents, "&", spaces and
-# trailing dots/commas) in the same country are the same answer and get the same code. A row that is still open
-# (uncoded or only a fuzzy candidate) takes the outcome of its decided twin IF all decided twins agree. Twins that are
-# decided differently are left as they are; step 30 stops the run and lists them.
-m["_clean"] = m.raw_institution.map(common.clean)
+# rulebook 3.6 (client, 22 Oct 2026; widened 25 Oct 2026 to the pipeline's lookup key): answers in the same country
+# that clean to the same text (step 1: capitals, accents, "&", spaces and trailing dots/commas) OR have the same
+# pipeline key (capitals, accents and punctuation ignored) are the same answer and get the same code. A row that is
+# still open (uncoded or only a fuzzy candidate) takes the outcome of its decided twin IF all decided twins agree.
+# Twins that are decided differently are left as they are; step 30 stops the run and lists them.
+m["_clean"] = common.same_answer_groups(m)
 OUTCOME = ["canonical_name", "institution_id", "id_kind", "ror_url", "org_type", "status", "rule", "rule_code", "evidence_text"]
 n_twin = 0
-for (cl, cc), g in m.groupby(["_clean", "country"]):
+for cl, g in m.groupby("_clean"):
     if len(g) < 2:
         continue
     done = g[g.status == "final"]
     open_ = g[g.status.isin(["uncoded", "suggested"])]
-    if done.empty or open_.empty or done[["institution_id", "org_type", "canonical_name"]].drop_duplicates().shape[0] != 1:
+    # the decided twins agree IF they have one ID (or, without an ID, one org_type: NA, NS or type only). v24: a
+    # different coded name or org_type on the same ID no longer blocks it (step 30 sets one org_type per ID; a campus
+    # name stays a campus name); the twin with the most learners is followed.
+    if done.empty or open_.empty:
         continue
-    src = done.iloc[0]
+    if done.institution_id.nunique() != 1 or (done.institution_id.iloc[0] == "" and done.org_type.nunique() != 1):
+        continue
+    src = done.assign(_n=done.learners.astype(int)).sort_values(["_n", "raw_institution"], ascending=[False, True], kind="stable").iloc[0]
     for i in open_.index:
         for c in OUTCOME:
             m.at[i, c] = src[c]
-        note = f"same answer as '{src.raw_institution}' (differs only in capitals, accents or end punctuation; rule 3.6)"
+        note = f"same answer as '{src.raw_institution}' (differs only in capitals, accents or punctuation; rule 3.6)"
         m.at[i, "rule"] = (src.rule + " | " if src.rule else "") + note
         m.at[i, "evidence_text"] = (src.evidence_text + " | " if src.evidence_text else "") + note
         m.at[i, "decision_applied"] = "twin"

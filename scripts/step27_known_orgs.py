@@ -33,7 +33,10 @@ def code(i, rid, why, kind="ROR", name=""):
 
 # 1-2. case decisions (ledger batch known_orgs_16oct): acronyms / common names coded abroad without a check -> uncoded;
 #      a government acronym = the learner's own country's body; INASP associate and Baylor country branches roll up
-for _, d in common.ledger("known_orgs_16oct").iterrows():
+_k = common.ledger("known_orgs_16oct")
+_in = set(zip(m.raw_institution, m.country))   # v24: decisions for answers not in this input are skipped (KEEP rows name several answers)
+_k = _k[[t == "KEEP" or (a, b) in _in for t, a, b in zip(_k.target, _k.raw_institution, _k.country)]]
+for _, d in _k.iterrows():
     if d.target == "UNC":
         uncode(row(d.raw_institution, d.country), d.note)
     elif d.target == "KEEP":   # checked by hand: stays as coded

@@ -180,7 +180,8 @@ stop = set(S["coverage_stopwords"])
 def wkey(n): return " ".join(sorted(set(key(n).split()) - stop))
 u = f[(f.status == "uncoded") & (f.canonical_name != "")].copy()
 u["wk"] = u.canonical_name.map(wkey)
-best = u.groupby(["country", "wk"]).apply(lambda g: g.sort_values("learners", ascending=False).canonical_name.iloc[0], include_groups=False)
+best = u.groupby(["country", "wk"]).apply(lambda g: g.sort_values(["learners", "canonical_name"], ascending=[False, True], kind="stable")
+                                         .canonical_name.iloc[0], include_groups=False)   # v24: ties by name, not input order
 f.loc[u.index, "canonical_name"] = [best[(cc, wk)] for cc, wk in zip(u.country, u.wk)]
 aligned = (u.canonical_name.values != f.loc[u.index, "canonical_name"].values).sum()
 

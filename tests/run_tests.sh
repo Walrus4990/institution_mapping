@@ -10,3 +10,4 @@ cd "$T"
 echo "== T1 vs reference output of this code"; python3 -I compare.py "$C" reference_output.xlsx | grep -E "mapping:|IDs:|organisations:|RESULT"
 if [ -n "$2" ]; then echo "== T2 vs v21"; python3 -I compare.py "$C" "$2" known_diffs_v21.csv | grep -E "mapping:|RESULT"; fi
 echo "== T3 personal data patterns (rulebook step 0)"; python3 -I test_personal_data.py
+echo "== T4 same answer, same code (rulebook 3.6)"; python3 -I test_same_answer.py

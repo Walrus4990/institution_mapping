@@ -33,7 +33,7 @@ for lid, (rid, rname) in TO_ROR.items():
         m.at[i, "rule"] += f" | 17 Oct: in ROR -> LOCAL ID {lid} retired, ROR ID {rid}"; m.at[i, "review_17_oct"] = "local->ROR"
     REG.retire(lid, rid, "organisation is in ROR")
 # 2. country-level institution
-c = common.ledger("country_level_17oct").assign(source=lambda d: d.note)
+c = common.present(common.ledger("country_level_17oct"), m, "country_level_17oct").assign(source=lambda d: d.note)
 for _, r in c.iterrows():
     idx = m[(m.raw_institution == r.raw_institution) & (m.country == r.country)].index
     assert len(idx) == 1, r.raw_institution
@@ -44,7 +44,7 @@ for _, r in c.iterrows():
     m.at[i, "rule"] = f"17 Oct: same-name institution in the user's country -> its local ID ({r.source})"
     m.at[i, "review_17_oct"] = "country-level"
 # 3. human-review case decisions
-h = common.ledger("human_review_17oct").assign(ror_id=lambda d: d.target)
+h = common.present(common.ledger("human_review_17oct"), m, "human_review_17oct").assign(ror_id=lambda d: d.target)
 for _, r in h.iterrows():
     idx = m[(m.raw_institution == r.raw_institution) & (m.country == r.country)].index
     assert len(idx) == 1, r.raw_institution

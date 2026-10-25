@@ -15,7 +15,7 @@ DATE = "2026-10-16"
 # LOCAL-0070 (CSIR-Water Research Institute) was issued in v5 and retired: it is recorded as retired in local_ids.csv
 
 # decisions (ledger batch groups_16oct): one ledger row per user-entered name; rows of one group share 'extra' (group n)
-_g = common.ledger("groups_16oct")
+_g = common.present(common.ledger("groups_16oct"), m, "groups_16oct")
 D = []
 for _, grp in _g.groupby("extra", sort=False):
     r0 = grp.iloc[0]

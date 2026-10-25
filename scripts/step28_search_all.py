@@ -13,7 +13,7 @@ guess_type = common.type_from_name   # rulebook 3.3 step 3
 import pandas as pd
 M, BATCH, ROR, SCR, OUT = sys.argv[1:6]
 m = pd.read_csv(M, keep_default_na=False, dtype={"institution_id": str})
-d = common.ledger(BATCH)
+d = common.present(common.ledger(BATCH), m, BATCH)
 d["row"] = [str(common.row_of(m, a, b)) for a, b in zip(d.raw_institution, d.country)]
 o = pd.read_csv(f"{ROR}/ror_orgs.csv", dtype=str, keep_default_na=False).set_index("ror_id")
 TYPE = common.ROR_TYPE

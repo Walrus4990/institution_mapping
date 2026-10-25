@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -I does not a
 import common
 M, OUT = sys.argv[1:3]
 m = pd.read_csv(M, keep_default_na=False, dtype={"institution_id": str})
-FIX = {(r.raw_institution, r.country): r["name"] for _, r in common.ledger("name_fixes_16oct_b").iterrows()}   # rule 6.3 (ledger)
+FIX = {(r.raw_institution, r.country): r["name"] for _, r in common.present(common.ledger("name_fixes_16oct_b"), m, "name_fixes_16oct_b").iterrows()}   # rule 6.3 (ledger)
 for (raw, cc), name in FIX.items():
     idx = m[(m.raw_institution == raw) & (m.country == cc)].index
     assert len(idx) == 1, raw

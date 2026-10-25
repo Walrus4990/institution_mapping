@@ -1,5 +1,5 @@
 {
- "_about": "Rule settings read by step7_rules.py. Mirrors claude/institution_mapping_rulebook.md (R0-R9). Change a rule here, then re-run.",
+ "_about": "Rule settings read by the scripts (rules engine step7_rules.py, step 0, typo pass, apply_decisions.py). R0-R9 are the 13-15 Oct rule names; the rulebook (RULEBOOK_v24.md) gives the current rules. Change a rule here, then re-run.",
  "generic_exact": {
   "_rule": "R4 - exact cleaned spellings, nothing else",
   "NOT_SPECIFIED": [

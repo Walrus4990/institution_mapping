@@ -1,11 +1,21 @@
-# Institution mapping – code (v23, 22 Oct 2026)
+# Institution mapping – code (v24, 25 Oct 2026)
 
 Maps user-entered institution names (one row per name and learner country) to a ROR ID or a LOCAL ID, a coded name
-and an org_type, following the rulebook (`RULEBOOK_v23.md`, also in the project as
-`claude/institution_mapping_rulebook_v23_draft.md`). Output: `institution_mapping_YYYY-MM-DD.xlsx`, read directly by
+and an org_type, following the rulebook (`RULEBOOK_v24.md`; v23 in `archive/`). Output: `institution_mapping_YYYY-MM-DD.xlsx`, read directly by
 the pipeline (its `mapping` sheet).
 
-What changed from v22 (details in the rulebook):
+What changed from v23 (details in the rulebook, QA in `QA_REPORT_v24.md`):
+- Input: `tools/build_raw.py` builds `raw.csv` from the three client exports, every pipeline unmapped list
+  (`pipeline output/`) and `inputs/extra_rows_v23.csv` (the input of v23 was not in the repository).
+- Rule 3.6 widened: answers are the same answer if they clean alike (step 1) OR have the same pipeline key (the
+  pipeline's normalisation of 23 Oct: capitals, accents and punctuation ignored; `common.pipeline_key`). The open
+  spelling takes the code of its decided twin; the final check stops the run on a clash and lists the rows.
+- A recorded decision for an answer that is not in the input is skipped and counted (`common.present`); v23 stopped
+  the run (e.g. when one earlier answer was missing from a new export).
+- Decisions of 25 Oct (ledger `D05005`-): the 4 clashes the pipeline reported, the pipeline's new answers, and QA
+  corrections (see the rulebook, section 10).
+
+What changed from v22 to v23:
 - Input: all free-text sources in one `raw.csv` (column `source`; learners summed per name and country).
 - Step 0: answers that are personal data (e-mail address, phone/ID/student number, document number) are removed in
   memory before any file is written; patterns in `settings.json` (`personal_data`); the run stops if any output cell
@@ -20,13 +30,13 @@ What changed from v22 (details in the rulebook):
 ## Run
 
 ```
+python3 -I tools/build_raw.py ROR_DIR IN_DIR/raw.csv inputs/extra_rows_v23.csv   # keep IN_DIR outside the repo
 sh scripts/run_all.sh IN_DIR ROR_DIR OUT_DIR
 ```
 
 | Input | Where |
 |---|---|
-| `IN_DIR/raw.csv` | the user-entered names: columns `source`, `raw institution`, `country`, `learners` |
-| `IN_DIR/norhed.xlsx` | NORHED partners with their ROR IDs (`NORHED_partners_ROR_matching.xlsx`) |
+| `IN_DIR/raw.csv` | the user-entered names: columns `source`, `raw institution`, `country`, `learners` (built by `tools/build_raw.py`; holds personal data until step 0, so never committed) |
 | `IN_DIR/ret.xlsx` | optional: the client's unmatched-universities list, only for the `unmatched_universities.xlsx` report |
 | `ROR_DIR/ror_orgs.csv`, `ror_names.csv` | the ROR snapshot (`ror_small.zip`) |
 | `scripts/ledger.csv` | every decision taken by hand (web searches, reviewer, client, human review), each with its rationale |
@@ -36,7 +46,8 @@ sh scripts/run_all.sh IN_DIR ROR_DIR OUT_DIR
 
 The run copies `scripts/` into `OUT_DIR/work/rules` and writes only into `OUT_DIR`; nothing next to the scripts is
 changed, so a run can be repeated and gives the same result (checked: two runs, byte-identical in all files).
-It takes about 13 minutes, 12 of them in step 5 (fuzzy candidates). A faster fuzzy library would score slightly
+It takes about 13 minutes on a fast machine (28 minutes in the 25 Oct QA container), most of it in step 5 (fuzzy
+candidates) and step 11 (typo pass). A faster fuzzy library would score slightly
 differently and change which candidates are found, so the standard-library version is kept.
 
 Output: `OUT_DIR/institution_mapping_final.xlsx` (sheets: read me, mapping, organisations, local IDs, retired local IDs,
@@ -92,13 +103,19 @@ They are kept as they are so that v21 is reproduced; new decisions never go thro
 sh tests/run_tests.sh OUT_DIR/institution_mapping_final.xlsx
 python3 -I tests/test_apply_decisions.py OUT_DIR ROR_DIR
 python3 -I tests/test_personal_data.py
+python3 -I tests/test_same_answer.py
 ```
-T1: identical to `tests/reference_output.xlsx` (the v23 output on all sources of 21 Oct 2026). T3: the step 0
+T1: identical to `tests/reference_output.xlsx` (the v24 output: the sources of 21 Oct 2026 and the pipeline's
+unmapped list of 22 Oct; the v23 reference is `archive/reference_output_v23.xlsx`). T3: the step 0
 patterns remove made-up e-mails and numbers and keep names with numbers in them. `tests/changes_log_v23.csv` lists
 every v22 row whose ID or status changed in v23, with its rule and evidence (T2 against v21 is kept for history).
 The second command is a synthetic test of the decision applier (12 cases).
 Coverage report: `python3 -I tools/report_coverage.py OUT_DIR institution_mapping_v22.xlsx`.
 Personal data in stored files (step 0 clean-up): `python3 -I tools/purge_personal.py scripts/settings.json FOLDER...`.
+
+After a run that issued new LOCAL IDs, copy `OUT_DIR/work/rules/local_ids.csv` back to `scripts/local_ids.csv` (the run
+never writes next to the scripts, so the permanent register is updated by hand at each release; v24: LOCAL-1147–1159).
+The delivered workbook is `OUT_DIR/institution_mapping_final.xlsx`; v24's copy is `output/institution_mapping_2026-10-25.xlsx`.
 
 ## Logs for review
 
@@ -108,6 +125,9 @@ Personal data in stored files (step 0 clean-up): `python3 -I tools/purge_persona
 | `logs/decisions_without_rationale.csv` | the 174 decisions that had no reason or source; confirmed by the client on 19 Oct (rationale now recorded) |
 | `logs/stale_norhed_flags.csv` | the 73 rows whose `norhed_partner` flag did not match their ID in v21 (corrected by the NORHED check) |
 | `logs/norhed_false_check.csv` | 19 Oct check of the `False` rows in NORHED countries: 53 rows that looked like a partner, with the outcome of each |
+| `logs/pipeline_unmapped_2026-10-22_outcome.csv` | v24: the outcome of each of the 922 answers on the pipeline's unmapped list of 22 Oct |
+| `logs/search_backlog_v24.csv` | v24: not-identified rows with no recorded search (rulebook step 7), still to be searched |
+| `QA_REPORT_v24.md` | v24 QA of code, rules and mapping, and the open questions |
 | `logs/questions_for_client.csv` | points where the rulebook and the code disagreed or were unclear, with the client's answer of 19 Oct |
 
 ## Folders

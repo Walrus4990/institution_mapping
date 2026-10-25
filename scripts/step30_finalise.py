@@ -76,6 +76,10 @@ for i in m[m.status == "suggested"].index:
     for c in ("institution_id", "id_kind", "ror_url"):
         m.at[i, c] = ""
 
+# rule 8.3: the coded name of a not-identified row is the tidied answer, so HTML entities are decoded ("&amp;" -> "&")
+import html
+for i in m[m.status == "uncoded"].index:
+    m.at[i, "canonical_name"] = html.unescape(m.at[i, "canonical_name"])
 PLAIN = [  # internal working labels -> plain words (order matters)
     (r"search \(country \+ name\):\s*(search:\s*)?", "web search (country + name): "),
     (r"\bstep[- ]2 exact\+successor\b", "exact ROR name of a former record; its successor record used"),
@@ -185,16 +189,22 @@ chk = {
     "rule code not in the rulebook list": m.rule_description.isna(),
     "uncoded row without an UNC code / UNC code on a decided row": (m.status == "uncoded") != m.rule.str.startswith("UNC"),
     "ID without a ROR/LOCAL code, or such a code without an ID": (m.institution_id != "") != m.rule.str.match(r"^(ROR|LOCAL)"),
+    "ROR code on a LOCAL ID, or LOCAL code on a ROR ID": (m.rule.str.startswith("ROR") & (m.id_kind != "ROR")) | (m.rule.str.startswith("LOCAL") & (m.id_kind != "LOCAL")),
     "id_kind does not match the ID": m.id_kind != m.institution_id.map(lambda x: "" if not x else ("LOCAL" if x.startswith("LOCAL-") else "ROR")),
     "ror_url does not match the ID": m.ror_url != m.apply(lambda r: f"https://ror.org/{r.institution_id}" if r.id_kind == "ROR" else "", axis=1),
     "NA/NS/TYPE row with a coded name": m.rule.isin(["NA", "NS", "TYPE"]) & (m.canonical_name != ""),
     # rule 3.6: answers that clean to the same text in the same country carry the same code
-    "same answer (rule 3.6) with different codes": m.assign(_k=m.raw_institution.map(common.clean)).groupby(["_k", "country"])
+    # (v24: same answer = same cleaned text OR same pipeline key, in the same country; common.same_answer_groups)
+    "same answer (rule 3.6) with different codes": m.assign(_k=common.same_answer_groups(m)).groupby("_k")
         .apply(lambda g: g.assign(_t=g.org_type.where(g.status == "final", ""))[["institution_id", "status", "_t"]]
                .drop_duplicates().shape[0] > 1, include_groups=False)   # org_type of a not-identified row is only a guess
-        .reindex(list(zip(m.raw_institution.map(common.clean), m.country))).fillna(False).values,
+        .reindex(common.same_answer_groups(m)).fillna(False).values,
 }
 bad = {k: m.index[v].tolist()[:10] for k, v in chk.items() if v.any()}
+if bad:   # list the rows, so that they can be resolved by a recorded decision (rulebook 3.6, 8.9)
+    for k, v in chk.items():
+        if v.any():
+            print("STOP:", k); print(m.loc[v, ["raw_institution", "country", "institution_id", "status", "org_type", "rule"]].head(40).to_string())
 assert not bad, bad
 cols = ["raw_institution", "country", "learners", "canonical_name", "institution_id", "id_kind", "ror_url",
         "ror_parent_ids", "org_type", "status", "rule", "rule_description", "evidence"]
