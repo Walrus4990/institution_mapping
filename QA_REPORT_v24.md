@@ -14,10 +14,10 @@ Everything below was checked by running the code in a clean container; numbers a
 |---|---|
 | v23 code, top to bottom | **Runs**, but only on an input that is not in the repository. Rebuilt from the client exports, the first run **stopped after 28 min** (one earlier answer missing). With the 5 missing answers added, the v23 code **reproduces the v23 reference exactly**: every ID, status, org_type, rule, LOCAL ID and research-log row. The only difference is 17 coded names of not-identified rows, which depended on the order of the input rows. Fixed in v24. |
 | Tests | T1 (vs reference) fixed so that row order does not matter; T3 (personal data) passes; `test_apply_decisions.py` passes; new T4 (rule 3.6 key) passes. |
-| Pipeline feedback | All 922 unmapped answers are in v24. 886 are coding complete and 36 not identified (27 of them follow a spelling that was already not identified in v23). The 4 clashes the pipeline found are resolved; rule 3.6 now uses the pipeline's key, and the final check stops the run on any clash. |
+| Pipeline feedback | All 922 unmapped answers are in v24. 887 are coding complete and 35 not identified (26 of them follow a spelling that was already not identified in v23). The 4 clashes the pipeline found are resolved; rule 3.6 now uses the pipeline's key, and the final check stops the run on any clash. |
 | Rules | Mostly clear and followed. Found 8 places where the code or the v23 output does not do what the rulebook says (§3.2). The largest is the NGO/company exception, which coded acronyms to unrelated records abroad. Found 5 places where the rulebook is unclear or silent (§3.1). |
-| Mapping | No technical errors: no inactive or unknown IDs, one org_type per ID, every decided row has evidence. 49 v23 rows corrected (wrong ID, or should have been coded); all are in `tests/changes_log_v24.csv`. |
-| Open | Questions for you in §5. 478 "not identified" rows (480 learners) have no recorded web search (step 7 backlog, `logs/search_backlog_v24.csv`). |
+| Mapping | No technical errors: no inactive or unknown IDs, one org_type per ID, every decided row has evidence. 52 v23 rows corrected (wrong ID, or should have been coded); all are in `tests/changes_log_v24.csv`. |
+| Open | Questions for you in §5. 474 "not identified" rows (476 learners) have no recorded web search (step 7 backlog, `logs/search_backlog_v24.csv`). |
 
 ---
 
@@ -61,7 +61,7 @@ normalisation rule in the rulebook, (b) one code per normalised text and country
   | NP | St Xavier's / St. Xavier's College | both **LOCAL-0068** (St. Xavier's College, Maitighar) |
   | UG | Geospatial Research Forum GRF / (GRF) | both **LOCAL-0589** |
 
-- New texts: of the 122 new texts, 113 are coding complete (70 NOT_SPECIFIED: faculty, department and subject names; 18 roll up to their university; 21 ROR matches; 1 LOCAL; 3 type only or NOT_APPLICABLE) and 9 not identified. 800 spellings of known answers follow those answers; 27 of them were already not identified in v23 and stay so. Outcome per answer: `logs/pipeline_unmapped_2026-10-22_outcome.csv`.
+- New texts: of the 122 new texts, 113 are coding complete (70 NOT_SPECIFIED: faculty, department and subject names; 18 roll up to their university; 21 ROR matches; 1 LOCAL; 3 type only or NOT_APPLICABLE) and 9 not identified. 800 spellings of known answers follow those answers; 26 of them were already not identified in v23 and stay so. Outcome per answer: `logs/pipeline_unmapped_2026-10-22_outcome.csv`.
 
 ---
 
@@ -71,10 +71,10 @@ normalisation rule in the rulebook, (b) one code per normalised text and country
 |---|---|---|---|
 | C1 | **The run is not reproducible from the repository.** `raw.csv` (the v23 input) is not in the repo, no script builds it, and 5 of its answers are in none of the three client exports ("Chemlabs Limited" KE, "DDSB" CA, "Rwanda Polytechnic – Integrated Polytechnic Regional College Musanze" RW, "um" MY, "University of Aden" YE). | high | `tools/build_raw.py` + `inputs/extra_rows_v23.csv`. The built `raw.csv` holds personal data until step 0, so it stays outside the repo. |
 | C2 | **The run stops when an earlier answer is not in a new export.** Steps 13–29 assert that every ledger row is in the input. The first run stopped after 28 min on "Chemlabs Limited". In the cycle with the pipeline this will happen whenever an export changes. | high | Fixed: `common.present()` skips and counts such decisions (13 steps changed); rulebook 9. |
-| C3 | Output depended on the order of the rows in `raw.csv`: ties in "most learners" were broken by input order (17 coded names of not-identified rows changed). | medium | Fixed: ties broken by the text (steps 1, 8). |
+| C3 | Output depended on the order of the rows in `raw.csv`: ties in "most learners" were broken by input order (17 coded names of not-identified rows changed). | medium | Fixed: ties broken by the text (steps 1, 8). Verified: a second full v24 run on the input rows in random order gives an identical mapping, LOCAL IDs and organisations. |
 | C4 | With the same input the v23 code **reproduces `tests/reference_output.xlsx` exactly** (mapping, organisations, local IDs, retired local IDs, research log), apart from C3. | – | – |
 | C5 | Tests: T1 failed on any change of row order. T3 and `test_apply_decisions.py` pass. | low | T1 matches rows on (answer, country). New T4 for rule 3.6. |
-| C6 | New LOCAL IDs issued during a run are written only to `OUT/work/rules/local_ids.csv`. The permanent register in `scripts/` is not updated, so the IDs are "permanent" only because the next run issues the same numbers. | medium | v24 register copied back (LOCAL-1147 … LOCAL-1159). Recommend making this a step of the release (Q6). |
+| C6 | New LOCAL IDs issued during a run are written only to `OUT/work/rules/local_ids.csv`. The permanent register in `scripts/` is not updated, so the IDs are "permanent" only because the next run issues the same numbers. | medium | v24 register copied back (LOCAL-1147 … LOCAL-1161). Recommend making this a step of the release (Q6). |
 | C7 | `apply_decisions.py`: the rule 3.6 twin step needed the decided twins to agree on org_type and coded name, so "National youth service corps" (NG) stayed open next to two coded spellings. A UNC correction of a coded row kept the wrong record's name. A LOCAL decision whose ID was retired for a ROR record kept rule code LOCAL. An org_type was empty for ROR records whose types give none (rule 3.3 point 2 says: from the name). | medium | All fixed; step 30 also checks that ROR codes go with ROR IDs and LOCAL codes with LOCAL IDs. |
 | C8 | Run time: 28 min in this container (README said 13); steps 5 and 11 take most of it. | info | README. |
 | C9 | Stale documentation: README listed `norhed.xlsx` as an input (the list is hard-coded in `norhed.py`); archive README said 614 IDs; a comment in `common.py` contradicted rulebook 3.3. | low | Fixed. |
@@ -100,7 +100,7 @@ normalisation rule in the rulebook, (b) one code per normalised text and country
 | F5 | **6.3**: a teaching hospital with its own ROR record uses it | One Bowen University Teaching Hospital row was on the university's ID, next to the hospital's own record. | Fixed (ledger `own_teaching_hospital_17oct`). |
 | F6 | **8.2**: an organisation in ROR does not keep a LOCAL ID | SIDRA Institute had LOCAL-1022 next to its ROR record `04trsx227`. | LOCAL-1022 retired. |
 | F7 | **7.1**: a confirmed organisation gets an ID | "Independent Electoral and Boundaries Commission" (KE) was recorded as a real organisation on 16 Oct but left uncoded. | LOCAL ID. |
-| F8 | **Step 7**: every row not decided by a rule is searched | 478 not-identified rows (480 learners) have no decision in the ledger (evidence "no match"). | Listed in `logs/search_backlog_v24.csv`; not searched in this session (Q7). |
+| F8 | **Step 7**: every row not decided by a rule is searched | 474 not-identified rows (476 learners) have no decision in the ledger (evidence "no match"). | Listed in `logs/search_backlog_v24.csv`; not searched in this session (Q7). |
 
 Checked and consistent: step 0 patterns (code = settings = rulebook = test); status labels; rule codes; org_type
 from the first ROR type (3.3 point 2); one org_type per ID; shared ROR names get a country; typo pass D threshold
@@ -131,7 +131,7 @@ Only its output and its note are in the repository, not its code, so this is wha
 | Not identified, but equal to exactly one in-country ROR name | 0 | 0 |
 | Decided rows without evidence | 0 | 0 |
 | Uncoded names with HTML entities ("&amp;") | 1 | 0 |
-| Not identified with no recorded search (step 7) | about 470 | 478 rows, 480 learners (`logs/search_backlog_v24.csv`) |
+| Not identified with no recorded search (step 7) | about 470 | 474 rows, 476 learners (4 more decided in this session) (`logs/search_backlog_v24.csv`) |
 
 Outcome of v24: see `RULEBOOK_v24.md` section 1 and the workbook's read-me sheet. Every v23 row whose ID or status
 changed is in `tests/changes_log_v24.csv` with its rule and evidence.
@@ -153,7 +153,7 @@ changed is in `tests/changes_log_v24.csv` with its rule and evidence.
   acronyms and generic names from the NGO/company exception, giving learners without a country contained and typo
   matches, and step 3 acronyms per country. It changes a few dozen v23 rows; I would list every one, as for v24.
 - **Q6 (register).** Copy the run's `local_ids.csv` back into `scripts/` as part of each release (done for v24)?
-- **Q7 (search backlog).** 478 rows were never searched. Search them now, by country and cluster
+- **Q7 (search backlog).** 474 rows were never searched. Search them now, by country and cluster
   (`tools/group_uncoded.py`)?
 - **Q8 (pipeline key).** Ask the pipeline to also remove zero-width characters and ’ ‘ “ ”?
 - **Q9 (personal data in the repository).** `documents/source files from client/moodle curstom field with NORHED.csv`

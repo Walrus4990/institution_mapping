@@ -12,7 +12,7 @@ What changed from v23 (details in the rulebook, QA in `QA_REPORT_v24.md`):
   spelling takes the code of its decided twin; the final check stops the run on a clash and lists the rows.
 - A recorded decision for an answer that is not in the input is skipped and counted (`common.present`); v23 stopped
   the run (e.g. when one earlier answer was missing from a new export).
-- Decisions of 25 Oct (ledger `D05005`-): the 4 clashes the pipeline reported, the pipeline's new answers, and QA
+- Decisions of 25 Oct (ledger `D05005`-`D05161`): the 4 clashes the pipeline reported, the pipeline's new answers, and QA
   corrections (see the rulebook, section 10).
 
 What changed from v22 to v23:
@@ -114,7 +114,7 @@ Coverage report: `python3 -I tools/report_coverage.py OUT_DIR institution_mappin
 Personal data in stored files (step 0 clean-up): `python3 -I tools/purge_personal.py scripts/settings.json FOLDER...`.
 
 After a run that issued new LOCAL IDs, copy `OUT_DIR/work/rules/local_ids.csv` back to `scripts/local_ids.csv` (the run
-never writes next to the scripts, so the permanent register is updated by hand at each release; v24: LOCAL-1147–1159).
+never writes next to the scripts, so the permanent register is updated by hand at each release; v24: LOCAL-1147–1161).
 The delivered workbook is `OUT_DIR/institution_mapping_final.xlsx`; v24's copy is `output/institution_mapping_2026-10-25.xlsx`.
 
 ## Logs for review

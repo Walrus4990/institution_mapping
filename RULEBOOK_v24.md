@@ -17,15 +17,15 @@ v24 (25 Oct 2026): every answer from all free-text sources and from the pipeline
 
 | Outcome | Rows | Learners |
 | --- | ---: | ---: |
-| Coded with a ROR ID | 7,423 | 18,000 |
-| Coded with a LOCAL ID | 1,607 | 2,010 |
+| Coded with a ROR ID | 7,424 | 18,001 |
+| Coded with a LOCAL ID | 1,610 | 2,013 |
 | NOT_APPLICABLE (the person has no organisation) | 504 | 957 |
 | NOT_SPECIFIED (an organisation is implied but not named) | 487 | 548 |
 | Type only (a kind of organisation, no name) | 83 | 99 |
-| Not identified (an organisation is named but could not be identified safely) | 1,859 | 1,990 |
+| Not identified (an organisation is named but could not be identified safely) | 1,855 | 1,986 |
 | **Total** | **11,963** | **23,604** |
 
-The coded rows use 2,497 ROR IDs and 1,135 LOCAL IDs. The reason a row is not identified is recorded in the `evidence` column. All 11,041 v23 rows are in v24; 49 changed ID or status (`tests/changes_log_v24.csv`). Of the pipeline's 922 answers, 886 are coding complete and 36 not identified (`logs/pipeline_unmapped_2026-10-22_outcome.csv`).
+The coded rows use 2,497 ROR IDs and 1,137 LOCAL IDs. The reason a row is not identified is recorded in the `evidence` column. All 11,041 v23 rows are in v24; 52 changed ID or status (`tests/changes_log_v24.csv`). Of the pipeline's 922 answers, 887 are coding complete and 35 not identified (`logs/pipeline_unmapped_2026-10-22_outcome.csv`).
 
 Principle: a wrong ID is worse than no ID. When a rule cannot decide safely, the row stays uncoded.
 
@@ -336,8 +336,9 @@ These are applied by code: decisions for named user-entered names are recorded i
   - "USAID Quality Healthcare Activity" (Ethiopia) → JSI, the organisation that runs it.
   - "National school of commerce and management" (Morocco, no city given; 3 answers) → one LOCAL ID "Écoles Nationales de Commerce et de Gestion (ENCG), Morocco", EDUCATION: a deliberate exception to rule 7.1, because the ENCGs are 12 separate schools of different universities, not one organisation (the two in ROR, Settat and Tanger, keep their own records when the city is named).
   - Duplicate IDs merged: DI Skin Health and Referral Centre (NP) → LOCAL-0264; Asia Pacific Institute of Information Technology (LK) → LOCAL-0061; KAAF University (GH) → `03ykqg675`.
-- Decisions of 25 Oct 2026 (v24; ledger `D05005`–`D05157`, each with its rationale; `QA_REPORT_v24.md`):
+- Decisions of 25 Oct 2026 (v24; ledger `D05005`–`D05161`, each with its rationale; `QA_REPORT_v24.md`):
   - The pipeline's unmapped list of 22 Oct 2026 (922 answers) is part of the input. 800 of them are other spellings of answers already coded and follow them (3.6); the new texts were decided by the rules or by recorded decisions. Most of the new texts are faculty, department or subject names without a university (often without a country): NOT_SPECIFIED (4.2). Units that name their university roll up (6.1), also for learners without a country (5.1).
   - The four clashes the pipeline reported (rule 3.6 widened): "St Anne's Community Hospital" (MW) is St. Anne's Community Hospital, Chilumba (LOCAL-0876; v23 had LOCAL-0238, St Anne's Hospital, Nkhotakota, which is another hospital); "Bharatpur Eye Hospital" (NP) keeps its own LOCAL-0833, as Mechi Eye Hospital (no roll-up to Nepal Netra Jyoti Sangh; Himalaya Eye Hospital still rolls up, see the QA report); "St. Xavier's College" (NP) and "Geospatial Research Forum (GRF)" (UG) follow their decided spellings.
   - Rule 5.2 applied to v23 rows that broke it: acronyms, short and generic names coded to an unrelated NGO or company record abroad (CHAM, TRA, IMDC, iDE, CARE, MIT …) are recoded to the organisation in the learner's country or left uncoded; national ministries and agencies named without a country, which v23 left as "abroad", get the learner's own country's body (6.5).
   - Other QA corrections: Bowen University Teaching Hospital has its own ROR record (6.3); SIDRA Institute is in ROR (`04trsx227`, LOCAL-1022 retired, 8.2); TVET → NOT_SPECIFIED (4.2); Independent Electoral and Boundaries Commission (KE) → LOCAL ID; African Institute for Mathematical Sciences (GH) → AIMS Ghana (5.1); IITA without a country → the headquarters record.
+  - From the search backlog: RP-Gishari (RW) → Rwanda Polytechnic – Gishari College; MoH Somaliland → one LOCAL ID (6.5, Somaliland like a state); Ligula Regional Referral Hospital (TZ) → LOCAL ID; "federal Teaching Hospital" (NG) → uncoded (several).

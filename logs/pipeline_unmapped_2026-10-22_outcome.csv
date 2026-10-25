@@ -499,7 +499,7 @@ Lead city Medical Students' Research Club,NG,1,043z5qa52,Lead City University,ED
 Lead city University,NG,1,043z5qa52,Lead City University,EDUCATION,coding complete,ROR-EXACT,exact ROR name
 "Leadcity university, Ibadan",NG,1,043z5qa52,Lead City University,EDUCATION,coding complete,ROR-SEARCH,ROR lookup
 Levy Mwanawasa Medical University,ZM,1,04gd6vy83,Levy Mwanawasa Medical University,EDUCATION,coding complete,ROR-EXACT,exact ROR name
-Ligula Regional Referral Hospital,TZ,1,,Ligula Regional Referral Hospital,HOSPITAL,not identified,UNC-NOTFOUND,no match (needs online search) | type HOSPITAL from the name
+Ligula Regional Referral Hospital,TZ,1,LOCAL-1161,Ligula Regional Referral Hospital,HOSPITAL,coding complete,LOCAL,"web search 25 Oct: government regional referral hospital, Mtwara (Ministry of Health news); not in ROR"
 Lily Hospitals Limited,NG,1,LOCAL-0645,Lily Hospitals Limited,HOSPITAL,coding complete,LOCAL,"web search: private hospital group, Warri; not in ROR | same answer as 'LILY HOSPITALS LIMITED' (differs only in capitals, accents or punctuation; rule 3.6)"
 Lionheart Pet Store,NG,1,,Lionheart Pet Store,,not identified,UNC-NOTFOUND,no match (needs online search)
 Lira university,UG,1,0249sb656,Lira University,EDUCATION,coding complete,ROR-EXACT,exact ROR name
@@ -808,7 +808,7 @@ eastern samar state university,PH,1,04zskzc62,Eastern Samar State University,EDU
 ecole nationale supérieure d'ingénieurs de tunis,TN,1,02a6s9190,ENSIT,EDUCATION,coding complete,ROR-SEARCH,"review: École Nationale Supérieure d'Ingénieurs de Tunis = ENSIT (ROR) | same answer as 'Ecole Nationale Supérieure d'Ingénieurs de Tunis' (differs only in capitals, accents or punctuation; rule 3.6)"
 evelyn hone college,ZM,1,01zk54j03,Evelyn Hone College,EDUCATION,coding complete,ROR-EXACT,exact ROR name
 faculty of health sciences university of Buea,CM,1,041kdhz15,University of Buea,EDUCATION,coding complete,ROR-SEARCH,ROR lookup
-federal Teaching Hospital,NG,1,,Federal teaching hospital,TEACHING_HOSPITAL,not identified,UNC-NOTFOUND,no match (needs online search)
+federal Teaching Hospital,NG,1,,Federal teaching hospital,TEACHING_HOSPITAL,not identified,UNC-AMBIGUOUS,"several Federal Teaching Hospitals in Nigeria (Ido-Ekiti, Gombe, Abakaliki, Owerri ...), none named"
 federal university of health sciences azare,NG,1,0005yy970,Federal University of Health Sciences Azare,EDUCATION,coding complete,ROR-EXACT,exact ROR name
 fundacion barcelo,DO,1,,Fundacion barcelo,,not identified,UNC-NOTFOUND,no match (needs online search)
 higher national school of engineering of tunis,TN,1,02a6s9190,ENSIT,EDUCATION,coding complete,ROR-SEARCH,"review: Higher National School of Engineering of Tunis = ENSIT (ROR), English name | same answer as 'higher national school of engineering of Tunis' (differs only in capitals, accents or punctuation; rule 3.6)"
