@@ -1,0 +1,38 @@
+clean,country,n,raw,canonical_name,org_type,rule
+mwai kibaki referral hospital,KE,5,Mwai Kibaki Referral Hospital,Mwai Kibaki Referral Hospital,HOSPITAL,no match (needs online search) | step-4 type HOSPITAL
+arusha technical college,TZ,3,Arusha Technical College,Arusha Technical College,EDUCATION,no match (needs online search)
+corona management systems,NG,3,Corona Management Systems,Corona Management Systems,COMPANY_OR_NGO,R0 type COMPANY_OR_NGO (needs online search)
+national environment management authority,UG,3,National Environment Management Authority,National Environment Management Authority,GOVERNMENT,P2 government body abroad -> own country's body (needs online search)
+apara innovations,AU,3,Apara Innovations,Apara Innovations,COMPANY_OR_NGO,R0 type COMPANY_OR_NGO (needs online search)
+african leadership excellence academy,ET,2,African Leadership Excellence Academy,African Leadership Excellence Academy,EDUCATION,no match (needs online search)
+development dynamics,KE,2,Development Dynamics,Development Dynamics,,no match (needs online search)
+federal medical centre yenagoa,NG,2,Federal Medical Centre Yenagoa,Federal Medical Centre Yenagoa,HOSPITAL,R3 branch not in ROR (needs online search)
+ethiopian engineering corporation,ET,2,Ethiopian Engineering Corporation,Ethiopian Engineering Corporation,COMPANY_OR_NGO,R0 type COMPANY_OR_NGO (needs online search)
+green growth africa,NG,2,Green Growth Africa,Green Growth Africa,COMPANY_OR_NGO,R0 type COMPANY_OR_NGO (needs online search)
+greenpath research and development champions,SO,2,Greenpath Research and Development Champions,Greenpath Research and Development Champions,RESEARCH,no match (needs online search)
+impactled africa,NG,2,ImpactLed Africa,ImpactLed Africa,COMPANY_OR_NGO,R0 type COMPANY_OR_NGO (needs online search)
+gcaa,GH,2,GCAA,Gcaa,GOVERNMENT,R0 type GOVERNMENT (needs online search)
+kathmandu medical college and teaching hospital,NP,2,Kathmandu medical college and teaching hospital,Kathmandu medical college and teaching hospital,TEACHING_HOSPITAL,no match (needs online search)
+management university of africa,KE,2,Management University of Africa,Management University of Africa,EDUCATION,no match (needs online search)
+medvax health,NG,2,Medvax Health,Medvax Health,COMPANY_OR_NGO,R0 type COMPANY_OR_NGO (needs online search)
+methodist university ghana,,2,Methodist University Ghana,Methodist University Ghana,EDUCATION,no match (needs online search)
+national university of bangladesh,BD,2,National University of Bangladesh,National University of Bangladesh,EDUCATION,no match (needs online search)
+reb,RW,2,REB,Reb,GOVERNMENT,R0 type GOVERNMENT (needs online search)
+south ethiopia agricultural research institute,ET,2,South Ethiopia Agricultural Research Institute,South Ethiopia Agricultural Research Institute,RESEARCH,no match (needs online search)
+karachi metropolitan university,PK,2,Karachi Metropolitan University,Karachi Metropolitan University,EDUCATION,no match (needs online search)
+state hospital abeokuta,NG,2,State Hospital Abeokuta,State Hospital Abeokuta,HOSPITAL,R0 type HOSPITAL (needs online search)
+we are open co-op,DE,2,We Are Open Co-op,We Are Open Co-op,COMPANY_OR_NGO,R0 type COMPANY_OR_NGO (needs online search)
+"west african centre for cell biology of infectious pathogens (waccbip), university of ghana",GH,2,"West African Centre for Cell Biology of Infectious Pathogens (WACCBIP), University of Ghana","West African Centre for Cell Biology of Infectious Pathogens (WACCBIP), University of Ghana",EDUCATION,no match (needs online search)
+youthrise nigeria,NG,2,YouthRISE Nigeria,YouthRISE Nigeria,COMPANY_OR_NGO,R0 type COMPANY_OR_NGO (needs online search)
+kiruddu national referral hospital,UG,2,Kiruddu National Referral hospital,Kiruddu National Referral hospital,HOSPITAL,no match (needs online search) | step-4 type HOSPITAL
+federal medical center onitsha,NG,2,Federal medical center Onitsha,Federal medical center Onitsha,HOSPITAL,no match (needs online search) | step-4 type HOSPITAL
+yobe state hospital management board,NG,2,Yobe state hospital management board,Yobe state hospital management board,GOVERNMENT,no match (needs online search) | step-4 type GOVERNMENT
+world vision ethiopia,ET,2,World Vision Ethiopia,World Vision Ethiopia,COMPANY_OR_NGO,no match (needs online search) | step-4 type COMPANY_OR_NGO
+systematic reviews network (srn),NG,2,Systematic Reviews Network (SRN),Systematic Reviews Network (SRN),COMPANY_OR_NGO,no match (needs online search) | step-4 type COMPANY_OR_NGO
+"ministry of gender, children, and social protection",GH,2,"Ministry of Gender, Children, and Social Protection","Ministry of Gender, Children, and Social Protection",GOVERNMENT,no match (needs online search) | step-4 type GOVERNMENT
+probation and aftercare services,KE,2,Probation and Aftercare Services,Probation and Aftercare Services,COMPANY_OR_NGO,no match (needs online search) | step-4 type COMPANY_OR_NGO
+directorate of occupational safety and health services,KE,2,Directorate of occupational safety and health services,Directorate of occupational safety and health services,GOVERNMENT,no match (needs online search) | step-4 type GOVERNMENT
+uganda civil aviation authority,UG,2,Uganda Civil Aviation Authority,Uganda Civil Aviation Authority,GOVERNMENT,no match (needs online search) | step-4 type GOVERNMENT
+pharmaceutical association of nigeria students,NG,2,Pharmaceutical association of Nigeria students,Pharmaceutical association of Nigeria students,COMPANY_OR_NGO,no match (needs online search) | step-4 type COMPANY_OR_NGO
+nigerian red cross,NG,2,Nigerian Red Cross,Nigerian Red Cross,COMPANY_OR_NGO,no match (needs online search) | step-4 type COMPANY_OR_NGO
+cancer health initiative,NG,2,Cancer Health Initiative,Cancer Health Initiative,COMPANY_OR_NGO,no match (needs online search) | step-4 type COMPANY_OR_NGO

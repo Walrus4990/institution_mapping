@@ -1,0 +1,81 @@
+raw_institution,country,target,org_type,name,note
+DHAKA CENTRAL UNIVERSITY,BD,UNC,,,client: too ambiguous
+Government Sadaat College,BD,UNC,,,client: too ambiguous
+TIANJIN SINO GERMAN UNIVERSITY OF APPLIED SCIENCE,BD,01243ws42,,,client: chose highlighted record
+University of Western Cape,CA,00h2vm590,,,client: chose highlighted record
+Sakarya University of Applied Sciences,EG,01shwhq58,,,client: chose highlighted record
+"Federal University of Agriculture, Abeokuta, Nigeria",ES,050s1zm26,,,client: chose highlighted record
+University of California Berkeley,GB,01an7q238,,,client: chose highlighted record
+FULDA UNIVERSITY OF APPLIED SCIENCES,GH,041bz9r75,,,client: chose highlighted record
+university of Porthalcourt,GH,005bw2d06,,,client: University of Port Harcourt
+MVM college of allied health sciences,IN,UNC,,,client: too ambiguous
+UNITY COLLEGE,IN,UNC,,,client: too ambiguous
+St. Paul University-Kenya,LR,UNC,,,client: too ambiguous
+African Leadership University,MU,040n04m36,,,client: chose highlighted record
+Domasi college of education,MW,UNC,,,client: too ambiguous
+Lilongwe Technical College,MW,UNC,,,client: too ambiguous
+"North-West University, South Africa",NG,UNC,,,client: too ambiguous
+Nova University of Lisbon,NG,UNC,,,client: too ambiguous
+Swarrnim Startup and Innovation University,NG,03ppf1j74,,,client: chose highlighted record
+Swarrnin University,NG,03ppf1j74,,,client: same as Swarrnim University
+King's College Nepal,NP,UNC,,,client: too ambiguous
+Al Azhar University,PK,UNC,,,client: shared name (Aga Khan rule)
+Yunnan Technology and Business College,PK,05eagbz70,,,"client: row 89, asked to use it; 云南工商学院 (Kunming, ytbu.edu.cn) is in ROR as Yunnan Technology and Business University, ""College"" is the older English name"
+internarional open university,PK,UNC,,,client: too ambiguous
+European University,QA,UNC,,,client: shared name (Aga Khan rule)
+Africa International University,RW,023fkcg80,,,client: chose highlighted record
+SAVE Teacher Training College,RW,UNC,,,client: too ambiguous
+"University of Tourism, Technology and Business Studies (UTB).",RW,UNC,,,client: too ambiguous
+Agakhan University,SA,NAME,,Aga Khan University,"client: row 99, name corrected; shared name (Aga Khan rule): no record in Saudi Arabia, so no ID"
+Minya University,SA,02hcv4z63,,,client: Minia University (Egypt)
+INCEIF University,SO,02914ef02,,,client: inceif.edu.my
+University of Palermo,TN,UNC,,,client: shared name (Aga Khan rule)
+"Girne American University, Girne.",TR,026b8w395,,,client: chose highlighted record
+Mwanza College of Health and Allied Sciences,TZ,NAME,EDUCATION,Mwanza College of Health and Allied Sciences,client: mwacohas.bmc.or.tz; not in ROR
+Southwest University,TZ,UNC,,,client: common name (Aga Khan rule)
+zhongnan univeristy of economics and law,TZ,04yqxxq63,,,client: chose highlighted record
+Aga Khan University,UG,UNC,,,client: shared name (Aga Khan rule)
+BISHOP HEBER COLLEGE,US,00kxvc646,,,client: chose highlighted record
+Webster University in Tashkent,UZ,NAME,EDUCATION,Webster University in Tashkent,client: webstertashkent.uz; not in ROR
+Wenzao Ursuline University of Languages,VN,014k07p29,,,client: chose highlighted record
+Addis Ababa University/Ethiopian Academy of Sciences,ET,00vbq3r97,,,client: chose highlighted record
+Amoud University and Advanced Development Initiative,KE,UNC,,,client: too ambiguous
+Uinversity or Tripoli / TESOL Libya,LY,00taa2s29,,,client: uot.edu.ly = University of Tripoli
+"University of Warsaw, European Humanities University",PL,039bjqg32,,,client: chose highlighted record
+University of Rwanda and BSMS-UK,RW,00286hs46,,,client: chose highlighted record
+National University,BD,NAME,EDUCATION,"National University, Bangladesh",client: nu.ac.bd; not in ROR
+College of Technology and Built Environment,ET,038b8e254,,,client: CTBE is a college of Addis Ababa University
+I am Lecturer in University,ET,NS,NOT_SPECIFIED,,client: not specified
+Kings college,GB,0220mzb33,,,client: King's College London
+College of Health,GH,045xeeh69,,,client: cohk.edu.gh
+College of Nursing and Midwifery,GH,NAME,EDUCATION,Ghana College of Nurses and Midwives,client: gcnm.edu.gh; not in ROR
+Nursing and Midwifery Training College,GH,NAME,EDUCATION,"Nursing and Midwifery Training College, Kumasi",client: nmtckumasi.edu.gh; not in ROR
+Collage of Agriculture,IN,UNC,,,client: too ambiguous
+College of Agriculture,IN,UNC,,,client: too ambiguous
+Presidency University,IN,04xgbph11,,,client: chose highlighted record
+I am independent researcher not yet employed by any university,KE,NA,NOT_APPLICABLE,,client: not applicable (not employed)
+College of health science and technology,NG,UNC,,,client: too ambiguous
+Poly Clinic,NG,UNC,,,client: too ambiguous
+University / Company,NG,NS,NOT_SPECIFIED,,client: not specified
+My university Islamabad,PK,NS,NOT_SPECIFIED,,client: not specified
+Student at University,PK,NS,NOT_SPECIFIED,,client: not specified
+university of health sciences,PK,NAME,EDUCATION,"University of Health Sciences, Lahore",client: uhs.edu.pk; not in ROR
+Ekonomski fakultet,RS,NS,NOT_SPECIFIED,,"generic faculty, no university (rule 6)"
+Prirodno-matematički fakultet,RS,NS,NOT_SPECIFIED,,"generic faculty, no university (rule 6): PMF exists in Nis, Novi Sad, Kragujevac"
+Student at Faculty of Chemistry,RS,NS,NOT_SPECIFIED,,"generic faculty, no university (rule 6)"
+State university of Management,VN,UNC,,,client: too ambiguous
+University of South Africa (UNISA),NG,048cwvf49,,,client: row 75 not marked = suggested record approved
+University of Tennessee,NP,020f3ap87,,,client: row 82 not marked = suggested record approved
+Wageningen University,RW,04qw24q55,,,client: row 98 not marked = suggested record approved
+Addis Ababa university student,SO,038b8e254,,,client: row 104 not marked = suggested record approved
+Cheongju National University,UZ,03nfkpr39,,,client: row 114 not marked = suggested record approved
+Jigjiga University/Kotebe University of Education,ET,01n8adr31,,,client: row 126 not marked = suggested record approved
+"Jimma Universith , Ethiopia and Uhasselt University ,Belgium",ET,05eer8g02,,,client: row 127 not marked = suggested record approved
+Woldia University/Hawassa University,ET,04r15fz20,,,client: row 128 not marked = suggested record approved
+"UNIVERSITAS NEGERI PADANG (work) ,UNIVERSITAS UDAYANA (study)",ID,04jrfgq66,,,client: row 129 not marked = suggested record approved
+Barry University (school); The University of Scranton (employment),US,05xwb6v37,,,client: row 134 not marked = suggested record approved
+"British Management University, Carcinex Biopharma Ltd",UZ,05ck7c689,,,client: row 135 not marked = suggested record approved
+University of Ouaga,BF,008t11f85,,,client: row 137 not marked = suggested record approved
+Delta State Polytechnic,NG,03j28nn17,,,client: row 151 not marked = suggested record approved
+University of North Carolina,US,0566a8c54,,,client: row 161 not marked = suggested record approved
+University of Munich,CM,05591te55,,,"client: row 18, University of Munich = Ludwig-Maximilians-Universität München (LMU), not the Technical University"

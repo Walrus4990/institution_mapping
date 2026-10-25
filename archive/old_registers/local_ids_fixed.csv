@@ -1,0 +1,611 @@
+local_id,name_key,country
+LOCAL-0001,eastern nile technical regional office ethiopia,ET
+LOCAL-0002,patandi teachers college of special needs,TZ
+LOCAL-0003,institute of fisheries research zanzibar,TZ
+LOCAL-0004,makerere university business school,UG
+LOCAL-0005,uganda national institute of teacher education unite,UG
+LOCAL-0006,retired - ministry of health cameroon (now ror 04bgfrg80),CM
+LOCAL-0007,ministry of health eritrea,ER
+LOCAL-0008,retired - ministry of health nigeria (now ror 02v6nd536),NG
+LOCAL-0009,garissa university,KE
+LOCAL-0010,colegio m dico de honduras,HN
+LOCAL-0011,federal teaching hospital gombe,NG
+LOCAL-0012,international society for pharmacoeconomics and outcomes research,
+LOCAL-0013,africa interdisciplinary research institute afiri,GH
+LOCAL-0014,alpha arts and science college,IN
+LOCAL-0015,arusha technical college,TZ
+LOCAL-0016,corona management systems,
+LOCAL-0017,international youth neuroscience association,
+LOCAL-0018,national environment management authority uganda,UG
+LOCAL-0019,africa leadership excellence academy,ET
+LOCAL-0020,coast general teaching and referral hospital,KE
+LOCAL-0021,college of health yamfo,GH
+LOCAL-0022,development dynamics,
+LOCAL-0023,ethiopian engineering corporation,
+LOCAL-0024,"federal medical centre, yenagoa",NG
+LOCAL-0025,ghana civil aviation authority,GH
+LOCAL-0026,green growth africa,
+LOCAL-0027,institute of gender and children s health research igchr,SL
+LOCAL-0028,international blantyre cancer centre,MW
+LOCAL-0029,karachi metropolitan university,PK
+LOCAL-0030,kono university of science and technology,SL
+LOCAL-0031,malawi college of accountancy,MW
+LOCAL-0032,management university of africa,KE
+LOCAL-0033,medvax health,
+LOCAL-0034,milton margai technical university,SL
+LOCAL-0035,mwalimu julius k nyerere university of agriculture and technology,TZ
+LOCAL-0036,rwanda basic education board,RW
+LOCAL-0037,somaville university,SO
+LOCAL-0038,south ethiopia agricultural research institute,ET
+LOCAL-0039,mwalimu nyerere memorial academy,TZ
+LOCAL-0040,nairobi national polytechnic,KE
+LOCAL-0041,we are open co op,
+LOCAL-0042,youthrise nigeria,NG
+LOCAL-0043,queen mary college lahore,PK
+LOCAL-0044,mwai kibaki referral hospital,KE
+LOCAL-0045,kiruddu national referral hospital,UG
+LOCAL-0046,federal medical centre onitsha,NG
+LOCAL-0047,systematic reviews network srn,
+LOCAL-0048,ministry of gender children and social protection,GH
+LOCAL-0049,probation and aftercare service,KE
+LOCAL-0050,directorate of occupational safety and health services,KE
+LOCAL-0051,uganda civil aviation authority,UG
+LOCAL-0052,pharmaceutical association of nigerian students pans,NG
+LOCAL-0053,nigerian red cross society,NG
+LOCAL-0054,community health nursing training college akim oda,GH
+LOCAL-0055,centre for injury prevention and research bangladesh ciprb,BD
+LOCAL-0056,"evangel university, okpoto",NG
+LOCAL-0057,modern college of arts science and commerce pune,IN
+LOCAL-0058,osun state hospital management board,NG
+LOCAL-0059,euracare multi specialist hospital,GH
+LOCAL-0060,ministry of trade agribusiness and industry,GH
+LOCAL-0061,asia pacific institute of information technology sri lanka,LK
+LOCAL-0062,"mai idris alooma polytechnic, geidam",NG
+LOCAL-0063,"federal medical centre (asaba, nigeria)",NG
+LOCAL-0064,yirgalem hospital medical college,ET
+LOCAL-0065,"shahaji law college, kolhapur",IN
+LOCAL-0066,chronic disease mate for africa (cdma),NG
+LOCAL-0067,everight diagnostic and laboratory services,NG
+LOCAL-0068,"st. xavier's college, maitighar",NP
+LOCAL-0069,"training, education and empowerment for neighborhood sustainability (teens uganda)",UG
+LOCAL-0071,"higher education department, government of the punjab",PK
+LOCAL-0072,"ministry of education, culture and higher education, somalia",SO
+LOCAL-0070,retired - csir water research institute (now csir ror id 03ad6kn10),GH
+LOCAL-0073,"ministry of lands, sri lanka",LK
+LOCAL-0074,"ministry of planning and international cooperation, guinea",GN
+LOCAL-0077,"ministry of basic and secondary education, the gambia",GM
+LOCAL-0078,"ministry of commerce and industry, somalia",SO
+LOCAL-0079,"ministry of defence, nigeria",NG
+LOCAL-0080,"ministry of economy and finance, madagascar",MG
+LOCAL-0081,"ministry of education, nigeria",NG
+LOCAL-0082,"ministry of natural resources and energy, eswatini",SZ
+LOCAL-0083,"ministry of gender, community development and social welfare, malawi",MW
+LOCAL-0084,"ministry of interior, bahrain",BH
+LOCAL-0085,"ministry of justice, nigeria",NG
+LOCAL-0086,"ministry of planning and international cooperation, somalia",SO
+LOCAL-0087,"ministry of posts, telecommunications and information technology, bangladesh",BD
+LOCAL-0088,"ministry of public health, dominican republic",DO
+LOCAL-0089,"ministry of secondary education, cameroon",CM
+LOCAL-0090,"ministry of youth and sports, somalia",SO
+LOCAL-0091,"ministry of health, south sudan",SS
+LOCAL-0092,"ministry of finance and economic development, somaliland",SO
+LOCAL-0093,ebonyi state ministry of health,NG
+LOCAL-0094,gombe state ministry of health,NG
+LOCAL-0095,jigawa state ministry of health,NG
+LOCAL-0096,kaduna state ministry of health,NG
+LOCAL-0097,kwara state ministry of health,NG
+LOCAL-0098,kwara state ministry of education and human capital development,NG
+LOCAL-0099,katsina state ministry of basic and secondary education,NG
+LOCAL-0100,kano state ministry of education,NG
+LOCAL-0101,anambra state ministry of health,NG
+LOCAL-0102,hirshabelle state ministry of health,SO
+LOCAL-0103,central bank of egypt,EG
+LOCAL-0075,retired (16 oct) - ministry merged into its ror record,
+LOCAL-0076,retired (16 oct) - ministry merged into its ror record,
+LOCAL-0104,"federal medical and dental college, islamabad",PK
+LOCAL-0105,college of cape town for tvet,ZA
+LOCAL-0106,mwanza college of health and allied sciences,TZ
+LOCAL-0107,webster university in tashkent,UZ
+LOCAL-0108,retired (17 oct) - in ror 045p37n96,BD
+LOCAL-0109,ghana college of nurses and midwives,GH
+LOCAL-0110,"nursing and midwifery training college, kumasi",GH
+LOCAL-0111,retired (17 oct) - in ror 00gt6pp04,PK
+LOCAL-0112,heimerer college,AL
+LOCAL-0113,universum international college,AL
+LOCAL-0114,government titumir college,BD
+LOCAL-0115,universidade técnica do atlântico,CV
+LOCAL-0116,myungsung christian medical college,ET
+LOCAL-0117,"nursing and midwifery training college, nalerigu",GH
+LOCAL-0118,"nursing and midwifery training college, esiama",GH
+LOCAL-0119,"nursing and midwifery training college, sefwi wiawso",GH
+LOCAL-0120,"nursing and midwifery training college, tepa",GH
+LOCAL-0121,atal bihari vajpayee medical university,IN
+LOCAL-0122,"college of pharmacy, medha",IN
+LOCAL-0123,dayananda sagar college of dental sciences,IN
+LOCAL-0124,dwaraka doss goverdhan doss vaishnav college,IN
+LOCAL-0125,east point college of pharmacy,IN
+LOCAL-0126,"geeta college of education, butana",IN
+LOCAL-0127,"government medical college, sawai madhopur",IN
+LOCAL-0128,"isb&m college of engineering, pune",IN
+LOCAL-0129,j.j. college of engineering and technology,IN
+LOCAL-0130,k.m.e. society's g. m. momin women's college,IN
+LOCAL-0131,malineni perumallu educational society group of institutions,IN
+LOCAL-0132,"pes modern college of arts, science and commerce, ganeshkhind",IN
+LOCAL-0133,"maulana azad college of arts, science and commerce, aurangabad",IN
+LOCAL-0134,psgr krishnammal college for women,IN
+LOCAL-0135,phek government college,IN
+LOCAL-0136,ssvps's bapusaheb shivajirao deore college of engineering,IN
+LOCAL-0137,sankar polytechnic college,IN
+LOCAL-0138,st. berchmans college,IN
+LOCAL-0139,st. joseph's college of commerce,IN
+LOCAL-0140,"st. edmund's college, shillong",IN
+LOCAL-0141,t.s. srinivasan centre for polytechnic college and advanced training,IN
+LOCAL-0142,"vivekananda college, thakurpukur",IN
+LOCAL-0143,villa marie college for women,IN
+LOCAL-0144,wainganga college of engineering and management,IN
+LOCAL-0145,excel college of pharmacy,IN
+LOCAL-0146,kisii national polytechnic,KE
+LOCAL-0147,retired - rift valley national polytechnic (now ror 012vk3585),KE
+LOCAL-0148,shamberere national polytechnic,KE
+LOCAL-0149,yemyung graduate university,KR
+LOCAL-0150,national health training college,LS
+LOCAL-0151,daeyang university,MW
+LOCAL-0152,malawi college of health sciences,MW
+LOCAL-0153,"adamawa state college of education, hong",NG
+LOCAL-0154,aminu saleh college of education,NG
+LOCAL-0155,"blessed martin's college of nursing sciences, ikwo",NG
+LOCAL-0156,"college of agriculture and animal science, wurno",NG
+LOCAL-0157,anambra state college of nursing sciences,NG
+LOCAL-0158,retired (17 oct) - duplicate of LOCAL-0056,NG
+LOCAL-0159,"ethical college of health sciences and technology, ilorin",NG
+LOCAL-0160,"federal college of agricultural produce technology, kano",NG
+LOCAL-0161,"federal college of education (technical), akoka",NG
+LOCAL-0162,"federal college of education, gwoza",NG
+LOCAL-0163,"federal college of horticultural technology, dadin kowa",NG
+LOCAL-0164,"federal university of agriculture, bassambiri",NG
+LOCAL-0165,isa mustapha agwai i polytechnic,NG
+LOCAL-0166,malikiya college of health and social sciences,NG
+LOCAL-0167,osiri university,NG
+LOCAL-0168,"osun state college of technology, esa-oke",NG
+LOCAL-0169,ramat polytechnic,NG
+LOCAL-0170,rivers state college of health science and management technology,NG
+LOCAL-0171,"shehu idris college of health sciences and technology, makarfi",NG
+LOCAL-0172,"seventh-day adventist college of nursing, ile-ife",NG
+LOCAL-0173,college of applied food and dairy technology (cafodat),NP
+LOCAL-0174,national law college,NP
+LOCAL-0175,shree college of technology,NP
+LOCAL-0176,azad jammu and kashmir medical college,PK
+LOCAL-0177,"aror university of art, architecture, design and heritage",PK
+LOCAL-0178,"f.g. degree college for women, multan cantt",PK
+LOCAL-0179,gambat institute of medical sciences,PK
+LOCAL-0180,"govt. allama iqbal graduate college, sialkot",PK
+LOCAL-0181,government college peshawar,PK
+LOCAL-0182,"government graduate college for women, gulberg, lahore",PK
+LOCAL-0183,"govt. islamia graduate college, railway road, lahore",PK
+LOCAL-0184,"international institute of technology, culture and health sciences, gujranwala",PK
+LOCAL-0185,"muhammad medical college, mirpurkhas",PK
+LOCAL-0186,niazi medical and dental college,PK
+LOCAL-0187,"rufaidah nursing college, peshawar",PK
+LOCAL-0188,punjab group of colleges,PK
+LOCAL-0189,yashfeen college of pharmacy and allied health sciences,PK
+LOCAL-0190,d. mendeleev university of chemical technology of russia,RU
+LOCAL-0191,east african christian college,RW
+LOCAL-0192,kepler college,RW
+LOCAL-0193,university of prince mugrin,SA
+LOCAL-0194,comboni college of science and technology,SD
+LOCAL-0195,abaarso tech university,SO
+LOCAL-0196,kilimanjaro christian medical university college,TZ
+LOCAL-0197,karamoja peace and technology university,UG
+LOCAL-0198,anwer khan modern medical college,BD
+LOCAL-0199,marine city nursing college,BD
+LOCAL-0200,st. lideta health sciences and business college,ET
+LOCAL-0201,united ford college,EG
+LOCAL-0202,apostolic voice university,GH
+LOCAL-0203,sann international college,NP
+LOCAL-0204,thames international college,NP
+LOCAL-0205,catholic university of rwanda,RW
+LOCAL-0206,adjoafua community senior high school,GH
+LOCAL-0207,armed forces institute of rehabilitation medicine,PK
+LOCAL-0208,"colegio franklin delano roosevelt, the american school of lima",PE
+LOCAL-0209,garrison cadet college kohat,PK
+LOCAL-0210,ghurki trust teaching hospital,PK
+LOCAL-0211,"king abdullah teaching hospital, mansehra",PK
+LOCAL-0212,nobel medical college teaching hospital,NP
+LOCAL-0213,"st. gaspar referral and teaching hospital, itigi",TZ
+LOCAL-0214,letsholathebe ii memorial hospital,BW
+LOCAL-0215,retired (17 oct) - in ror 00g15v148,BW
+LOCAL-0216,hôpital général de référence de makala,CD
+LOCAL-0217,hôpital laquintinie de douala,CM
+LOCAL-0218,hospital manuel uribe ángel,CO
+LOCAL-0219,hospital regional universitario josé maría cabral y báez,DO
+LOCAL-0220,eka kotebe general hospital,ET
+LOCAL-0221,myungsung christian medical center,ET
+LOCAL-0222,accra psychiatric hospital,GH
+LOCAL-0223,jubilee catholic children's hospital,GH
+LOCAL-0224,manhyia government hospital,GH
+LOCAL-0225,pantang hospital,GH
+LOCAL-0226,hopexchange medical centre,GH
+LOCAL-0227,hospital integrado de santa bárbara,HN
+LOCAL-0228,hospital psiquiátrico santa rosita,HN
+LOCAL-0229,qrec clinical research llp,IN
+LOCAL-0230,guardian hospital,KE
+LOCAL-0231,kiambu level 5 hospital,KE
+LOCAL-0232,kirwara sub-county hospital,KE
+LOCAL-0233,kisii teaching and referral hospital,KE
+LOCAL-0234,msambweni county referral hospital,KE
+LOCAL-0235,retired (17 oct) - duplicate of LOCAL-0044,KE
+LOCAL-0236,"navy general hospital, welisara",LK
+LOCAL-0237,j. j. dossen memorial hospital,LR
+LOCAL-0238,"st anne's hospital, nkhotakota",MW
+LOCAL-0239,"461 nigerian air force hospital, ikeja",NG
+LOCAL-0240,"68 nigerian army reference hospital, yaba",NG
+LOCAL-0241,abuja clinics,NG
+LOCAL-0242,"specialist hospital, yola",NG
+LOCAL-0243,adeoyo maternity teaching hospital,NG
+LOCAL-0244,"general hospital, anaku",NG
+LOCAL-0245,army command and naowa hospital,NG
+LOCAL-0246,asokoro district hospital,NG
+LOCAL-0247,"federal medical centre (kumo, nigeria)",NG
+LOCAL-0248,"federal medical centre (makurdi, nigeria)",NG
+LOCAL-0249,welthungerhilfe,LR
+LOCAL-0250,sustainable development solutions network,NG
+LOCAL-0251,retired (17 oct) - duplicate of LOCAL-0024,NG
+LOCAL-0252,isolo general hospital,NG
+LOCAL-0253,jonex hospital,NG
+LOCAL-0254,lagoon hospitals,NG
+LOCAL-0255,lily hospitals,NG
+LOCAL-0256,murtala muhammad specialist hospital,NG
+LOCAL-0257,"national orthopaedic hospital, enugu",NG
+LOCAL-0258,"national tuberculosis and leprosy training centre, zaria",NG
+LOCAL-0259,providence multi-specialty hospital,NG
+LOCAL-0260,st. faith multi-specialist hospital,NG
+LOCAL-0261,the pearls specialist medical centre,NG
+LOCAL-0262,nigerian armed forces resettlement centre,NG
+LOCAL-0263,bheri hospital,NP
+LOCAL-0264,di skin health and referral centre,NP
+LOCAL-0265,norvic international hospital,NP
+LOCAL-0266,buch international hospital,PK
+LOCAL-0267,combined military hospital quetta,PK
+LOCAL-0268,combined military hospital gujranwala,PK
+LOCAL-0269,memon medical institute hospital,PK
+LOCAL-0270,pns shifa hospital,PK
+LOCAL-0271,provincial headquarters hospital gilgit,PK
+LOCAL-0272,masanga hospital,SL
+LOCAL-0273,hargeisa group hospital,SO
+LOCAL-0274,cardinal rugambwa hospital,TZ
+LOCAL-0275,nkinga referral hospital,TZ
+LOCAL-0276,singida regional referral hospital,TZ
+LOCAL-0277,st. bernard's mannya health centre,UG
+LOCAL-0278,yumbe regional referral hospital,UG
+LOCAL-0279,ho chi minh city eye hospital,VN
+LOCAL-0280,vietnam national cancer hospital,VN
+LOCAL-0281,al ajban poultry farms,AE
+LOCAL-0282,organization of human welfare,AF
+LOCAL-0283,innovision consulting private limited,BD
+LOCAL-0284,lal teer seed limited,BD
+LOCAL-0285,groupe de recherche et d'expertise en développement durable (gredd),BJ
+LOCAL-0286,bangladesh agricultural development corporation,BD
+LOCAL-0287,bbc media action,BD
+LOCAL-0288,john howard society of southeastern new brunswick,CA
+LOCAL-0289,babiker bedri scientific association for women's studies,EG
+LOCAL-0290,association for the development of education in africa (adea),CI
+LOCAL-0291,edventures,EG
+LOCAL-0292,egyptian biodynamic association,EG
+LOCAL-0293,deborah foundation,ET
+LOCAL-0294,droga pharma plc,ET
+LOCAL-0295,ethiopian blood and tissue bank service,ET
+LOCAL-0296,ethiopian statistical service,ET
+LOCAL-0297,getz pharma,PK
+LOCAL-0298,the bank of punjab,PK
+LOCAL-0299,rwanda energy group,RW
+LOCAL-0300,south african revenue service,ZA
+LOCAL-0301,revenue services lesotho,LS
+LOCAL-0302,imbuto foundation,RW
+LOCAL-0303,fair wear foundation,VN
+LOCAL-0304,nigerian medical association,NG
+LOCAL-0305,pharmaceutical society of nigeria,NG
+LOCAL-0306,nigerian conservation foundation,NG
+LOCAL-0307,national youth service corps,NG
+LOCAL-0308,equity bank kenya,KE
+LOCAL-0309,planned parenthood association of ghana,GH
+LOCAL-0310,philippine seven corporation,PH
+LOCAL-0311,sungi development foundation,PK
+LOCAL-0312,digital opportunity trust,TZ
+LOCAL-0313,alliance for food sovereignty in africa,UG
+LOCAL-0314,the climate reality project,IN
+LOCAL-0315,william jackson food group,GB
+LOCAL-0316,teachers fund,GH
+LOCAL-0317,action4diabetes,ID
+LOCAL-0318,asian medical students' association,ID
+LOCAL-0319,krsnaa diagnostics,IN
+LOCAL-0320,malabar group,IN
+LOCAL-0321,mother theressa educational society,IN
+LOCAL-0322,quality medical knowledge foundation (qmed),IN
+LOCAL-0323,yumetta foundation,IN
+LOCAL-0324,midland oil company,IQ
+LOCAL-0325,aar healthcare kenya,KE
+LOCAL-0326,add international,KE
+LOCAL-0327,aquantuo,KE
+LOCAL-0328,electricity sector association of kenya,KE
+LOCAL-0329,girl child network,KE
+LOCAL-0330,hewatele,KE
+LOCAL-0331,kisumu medical and education trust,KE
+LOCAL-0332,livelihood impact fund,KE
+LOCAL-0333,"moi teachers training college, baringo",KE
+LOCAL-0334,outrival hr solutions,KE
+LOCAL-0335,mizizi elimu afrika (formerly zizi afrique foundation),KE
+LOCAL-0336,cambodian human rights and development association (adhoc),KH
+LOCAL-0337,projet jeune leader,MG
+LOCAL-0338,malawi aids counselling and resource organisation (macro),MW
+LOCAL-0339,malawi electoral support network (mesn),MW
+LOCAL-0340,ntha foundation,MW
+LOCAL-0341,standard bank malawi,MW
+LOCAL-0342,abto professional limited,NG
+LOCAL-0343,african biosciences ltd,NG
+LOCAL-0344,arnergy solar limited,NG
+LOCAL-0345,brain builders youth development initiative,NG
+LOCAL-0346,babalakin & co.,NG
+LOCAL-0347,beyond the classroom foundation,NG
+LOCAL-0348,contricia veterinary concerns,NG
+LOCAL-0349,desire health inclusive organization,NG
+LOCAL-0350,elhanan pharmacy,NG
+LOCAL-0351,emzor pharmaceutical industries limited,NG
+LOCAL-0352,fiberone broadband,NG
+LOCAL-0353,fintrak software company limited,NG
+LOCAL-0354,golden oil industries limited,NG
+LOCAL-0355,htsf global nigeria limited,NG
+LOCAL-0356,"ncc digital innovation park, kano",NG
+LOCAL-0357,kyosk digital services,NG
+LOCAL-0358,octave analytics limited,NG
+LOCAL-0359,oncobridge foundation,NG
+LOCAL-0360,shape society health initiative,NG
+LOCAL-0361,slum and rural health initiative (srhin),NG
+LOCAL-0362,start up lab,NG
+LOCAL-0363,sydani group,NG
+LOCAL-0364,the wood factory limited,NG
+LOCAL-0365,wessa pharmacy,NG
+LOCAL-0366,aarambha foundation,NP
+LOCAL-0367,karuna foundation nepal,NP
+LOCAL-0368,eastern medical technology services (emts),PK
+LOCAL-0369,fate consulting ltd,RW
+LOCAL-0370,rwanda society of obstetricians and gynecologists (rsog),RW
+LOCAL-0371,somali greenpeace association (sogpa),SO
+LOCAL-0372,north africa policy initiative (napi),TN
+LOCAL-0373,enduata community initiative organisation,TZ
+LOCAL-0374,one health society,TZ
+LOCAL-0375,tanzania eco-tech and conservation hub (teach),TZ
+LOCAL-0376,health information systems programme (hisp),SS
+LOCAL-0377,christ sanctuary international ministries,UG
+LOCAL-0378,uganda association of physiotherapy,UG
+LOCAL-0379,uganda coalition for sustainable development,UG
+LOCAL-0380,arthur grand technologies inc,US
+LOCAL-0381,savi pharmaceutical joint stock company (savipharm),VN
+LOCAL-0382,alx africa,ZA
+LOCAL-0383,srhr africa trust (sat),ZW
+LOCAL-0384,prof. ghazanfar institute of health sciences,AF
+LOCAL-0385,centre for climate justice - bangladesh (ccj-b),BD
+LOCAL-0386,chalapathi institute of pharmaceutical sciences,IN
+LOCAL-0387,father colombo institute of medical sciences,IN
+LOCAL-0388,kmch institute of health sciences and research,IN
+LOCAL-0389,marri laxman reddy institute of pharmacy,IN
+LOCAL-0390,r. c. patel institute of pharmaceutical education and research,IN
+LOCAL-0391,vallabhaneni venkatadri institute of pharmaceutical sciences,IN
+LOCAL-0392,vignan institute of pharmaceutical technology,IN
+LOCAL-0393,kenya biovax institute,KE
+LOCAL-0394,kenya industrial property institute,KE
+LOCAL-0395,kenya national public health institute,KE
+LOCAL-0396,kenya water institute,KE
+LOCAL-0397,oak tree centre for kidney and chronic diseases,KE
+LOCAL-0398,"elementary and secondary education department, khyber pakhtunkhwa",PK
+LOCAL-0399,kaspi liseyi (caspian lyceum),AZ
+LOCAL-0400,bangladesh institute of nuclear agriculture (bina),BD
+LOCAL-0401,community development centre (codec),BD
+LOCAL-0402,manosh international cic,BD
+LOCAL-0403,serac-bangladesh,BD
+LOCAL-0404,prothom alo,BD
+LOCAL-0405,"institut national de la statistique et de la démographie (insd), burkina faso",BF
+LOCAL-0406,retired (17 oct) - in ror 04ramkt35,BW
+LOCAL-0407,durham district school board,CA
+LOCAL-0408,cameroon medical students association (camsa),CM
+LOCAL-0409,ordre des professions médico-sanitaires du cameroun,CM
+LOCAL-0410,pan african medical journal,CM
+LOCAL-0411,instituto de capacitación e investigación del plástico y del caucho (icipc),CO
+LOCAL-0412,daltex corporation,EG
+LOCAL-0413,general organization for veterinary services (egypt),EG
+LOCAL-0414,"international higher institute for languages and interpretation, new cairo",EG
+LOCAL-0415,organization for child development and transformation (chadet),ET
+LOCAL-0416,space science and geospatial institute (ssgi),ET
+LOCAL-0417,tazma medical and surgical specialized center,ET
+LOCAL-0418,soins modernes des arbres,FR
+LOCAL-0419,public utilities regulatory commission,GH
+LOCAL-0420,rising scholars,GH
+LOCAL-0421,centre national de formation et de recherche en santé rurale de mafèrinyah,GN
+LOCAL-0422,fundación colaboración y esfuerzo,HN
+LOCAL-0423,instituto nacional cardiopulmonar,HN
+LOCAL-0424,instituto de enfermedades infecciosas y parasitología antonio vidal,HN
+LOCAL-0425,education sub saharan africa,GH
+LOCAL-0426,"good news centre, assemblies of god",GH
+LOCAL-0427,sociedad hondureña de reumatología,HN
+LOCAL-0428,ug co-operative credit union,GH
+LOCAL-0429,badan informasi geospasial,ID
+LOCAL-0430,rumah sakit umum airan raya medika,ID
+LOCAL-0431,rumah sakit umum daerah giri emas,ID
+LOCAL-0432,pt sanbe farma,ID
+LOCAL-0433,drs. kiran and pallavi patel global university,IN
+LOCAL-0434,st. joseph's institute of management,IN
+LOCAL-0435,bhivarabai sawant college of engineering and research,IN
+LOCAL-0436,cerba lancet africa,KE
+LOCAL-0437,clarity counseling and training centre,KE
+LOCAL-0438,corpsafrica,KE
+LOCAL-0439,kenya airways,KE
+LOCAL-0440,light for the world international,KE
+LOCAL-0441,masterpeace,KE
+LOCAL-0442,nanyuki teaching and referral hospital,KE
+LOCAL-0443,lerotholi polytechnic,LS
+LOCAL-0444,institut national de l'action sociale,MA
+LOCAL-0445,anambra state investment promotion and protection agency,NG
+LOCAL-0446,coopi – cooperazione internazionale,NG
+LOCAL-0447,country coordinating mechanism nigeria,NG
+LOCAL-0448,"federal medical centre, gusau",NG
+LOCAL-0449,georgetown global health nigeria,NG
+LOCAL-0450,oyo state hospitals management board,NG
+LOCAL-0451,international pharmaceutical students' federation,NG
+LOCAL-0452,kano cancer treatment center,NG
+LOCAL-0453,mebs global reach,NG
+LOCAL-0454,moniepoint inc.,NG
+LOCAL-0455,nigerian institution of professional engineers and scientists,NG
+LOCAL-0456,national judicial institute,NG
+LOCAL-0457,national universities nursing students association,NG
+LOCAL-0458,national ear care centre,NG
+LOCAL-0459,"national obstetric fistula centre, abakaliki",NG
+LOCAL-0460,nigeria health watch,NG
+LOCAL-0461,première urgence internationale,NG
+LOCAL-0462,redaid nigeria,NG
+LOCAL-0463,teach for nigeria,NG
+LOCAL-0464,viewpoint specialist eye centre,NG
+LOCAL-0465,women in global health,NG
+LOCAL-0466,one heart worldwide,NP
+LOCAL-0467,rural women's development and unity centre,NP
+LOCAL-0468,yuwa,NP
+LOCAL-0469,ramu nico management (mcc) ltd,PG
+LOCAL-0470,technical education and skills development authority,PH
+LOCAL-0471,"health department, government of sindh",PK
+LOCAL-0472,center for autism rehabilitation and training sindh,PK
+LOCAL-0473,global change impact studies centre,PK
+LOCAL-0474,gulab devi educational complex,PK
+LOCAL-0475,health and nutrition development society,PK
+LOCAL-0476,punjab information technology board,PK
+LOCAL-0477,lux med,PL
+LOCAL-0478,east african community,RW
+LOCAL-0479,national rehabilitation service,RW
+LOCAL-0480,rwanda ict chamber,RW
+LOCAL-0481,vanguard economics,RW
+LOCAL-0482,hail health cluster,SA
+LOCAL-0483,najran health cluster,SA
+LOCAL-0484,codohsapa,SL
+LOCAL-0485,"college of surgeons of east, central and southern africa",SO
+LOCAL-0486,sos children's villages international,SO
+LOCAL-0487,juba medical complex,SS
+LOCAL-0488,recoftc – the center for people and forests,TH
+LOCAL-0489,bürotime,TR
+LOCAL-0490,funstation,TT
+LOCAL-0491,campaign for female education,TZ
+LOCAL-0492,environmental management and economic development organization,TZ
+LOCAL-0493,femme international,TZ
+LOCAL-0494,actionaid international,TZ
+LOCAL-0495,mihande secondary school,TZ
+LOCAL-0496,kulika uganda,UG
+LOCAL-0497,prevention access campaign,UG
+LOCAL-0498,st. elizabeth girls' school kidetok,UG
+LOCAL-0499,tpo uganda,UG
+LOCAL-0500,dungarvin,US
+LOCAL-0501,fisher associates,US
+LOCAL-0502,công ty cổ phần xây dựng bách khoa sài gòn,VN
+LOCAL-0503,passerelles numériques,VN
+LOCAL-0504,national forum for human rights,YE
+LOCAL-0505,development gateway,ZA
+LOCAL-0506,stadio higher education,ZA
+LOCAL-0507,family legacy missions,ZM
+LOCAL-0508,reformed church in zambia,ZM
+LOCAL-0509,somali gender hub,ZM
+LOCAL-0510,zambia adventist publishing house,ZM
+LOCAL-0511,cotton development board,BD
+LOCAL-0512,"ministry of infrastructure and transport, bhutan",BT
+LOCAL-0513,"ministry of territorial administration, cameroon",CM
+LOCAL-0514,egyptian water regulatory and consumer protection agency,EG
+LOCAL-0515,addis ababa city administration,ET
+LOCAL-0516,"ministry of employment and labour relations, ghana",GH
+LOCAL-0517,fisheries commission,GH
+LOCAL-0518,health facilities regulatory agency,GH
+LOCAL-0519,national health insurance authority,GH
+LOCAL-0520,petroleum commission,GH
+LOCAL-0521,vra health services,GH
+LOCAL-0522,european agency for special needs and inclusive education,GR
+LOCAL-0523,national counter terrorism agency,ID
+LOCAL-0524,sports authority of india,IN
+LOCAL-0525,county government of kakamega,KE
+LOCAL-0526,county government of laikipia,KE
+LOCAL-0527,county government of marsabit,KE
+LOCAL-0528,county government of makueni,KE
+LOCAL-0529,kenya revenue authority,KE
+LOCAL-0530,national employment authority,KE
+LOCAL-0531,"ministry of national treasury and economic planning, kenya",KE
+LOCAL-0532,teachers service commission,KE
+LOCAL-0533,national fisheries and aquaculture authority,LR
+LOCAL-0534,agence nationale des energies renouvelables et des bioénergies,ML
+LOCAL-0535,anti-corruption bureau,MW
+LOCAL-0536,malawi police service,MW
+LOCAL-0537,parliament of malawi,MW
+LOCAL-0538,roads authority,MW
+LOCAL-0539,zomba district health office,MW
+LOCAL-0540,fct agriculture and rural development secretariat,NG
+LOCAL-0541,kwara state teaching service commission,NG
+LOCAL-0542,medical and dental council of nigeria,NG
+LOCAL-0543,national biosafety management agency,NG
+LOCAL-0544,nigerian civil aviation authority,NG
+LOCAL-0545,nigerian air force,NG
+LOCAL-0546,nigerian army,NG
+LOCAL-0547,nigerian educational research and development council,NG
+LOCAL-0548,oyo state primary health care board,NG
+LOCAL-0549,rivers state primary health care management board,NG
+LOCAL-0550,taraba state government,NG
+LOCAL-0551,health office baitadi,NP
+LOCAL-0552,"province public health office, baglung",NP
+LOCAL-0553,maritime industry authority,PH
+LOCAL-0554,"primary and secondary healthcare department, government of the punjab",PK
+LOCAL-0555,national public health agency,SL
+LOCAL-0556,municipal council of mbabane,SZ
+LOCAL-0557,dar es salaam water supply and sanitation authority,TZ
+LOCAL-0558,gairo district council,TZ
+LOCAL-0559,ngorongoro district council,TZ
+LOCAL-0560,rural water supply and sanitation agency,TZ
+LOCAL-0561,zanzibar library services board,TZ
+LOCAL-0562,kitgum municipal council,UG
+LOCAL-0563,uganda bureau of statistics,UG
+LOCAL-0564,uganda catholic medical bureau,UG
+LOCAL-0565,uganda registration services bureau,UG
+LOCAL-0566,zimbabwe national family planning council,ZW
+LOCAL-0567,center for development support initiatives,NG
+LOCAL-0568,centre for renewable energy and action on climate change,NG
+LOCAL-0569,international centre for applied mathematical modelling and data analytics,NG
+LOCAL-0570,retired (17 oct) - duplicate of LOCAL-0012,NG
+LOCAL-0571,national information technology development agency,NG
+LOCAL-0572,center for health and disease studies,NP
+LOCAL-0573,planetary health research centre,NP
+LOCAL-0574,karachi institute of health sciences,PK
+LOCAL-0575,karachi institute of medical sciences,PK
+LOCAL-0576,minerva research solutions,PK
+LOCAL-0577,national institute of physical therapy and rehabilitation sciences,PK
+LOCAL-0578,northwest institute of health sciences,PK
+LOCAL-0579,rawal institute of health sciences,PK
+LOCAL-0580,sindh institute of physical medicine and rehabilitation,PK
+LOCAL-0581,"veterinary research institute, peshawar",PK
+LOCAL-0582,institute for strategy and policy – myanmar,TH
+LOCAL-0583,dr. salim ahmed salim centre for foreign relations,TZ
+LOCAL-0584,tanzania livestock research institute,TZ
+LOCAL-0585,tanzanian training centre for international health,TZ
+LOCAL-0586,"ministry of works and transport, uganda",UG
+LOCAL-0587,centre for health and social economic improvement,UG
+LOCAL-0588,clinique research development limited,NG
+LOCAL-0589,geospatial research forum,UG
+LOCAL-0590,inter-disciplinary research platform for innovation,UG
+LOCAL-0591,uganda institute of allied health and management sciences – mulago,UG
+LOCAL-0592,indaba agricultural policy research institute,ZM
+LOCAL-0593,telone centre for learning,ZW
+LOCAL-0594,stem 6th of october high school for boys,EG
+LOCAL-0595,harar polytechnic college,ET
+LOCAL-0596,miskaye hizunan medhanealem monastery,ET
+LOCAL-0597,multikids inclusive academy,GH
+LOCAL-0598,"st. augustine's college, cape coast",GH
+LOCAL-0599,kenya school of law,KE
+LOCAL-0600,kisii school,KE
+LOCAL-0601,"roots academy, nakuru",KE
+LOCAL-0602,mercy medical university,NG
+LOCAL-0603,oyo state college of nursing and midwifery,NG
+LOCAL-0604,retired (17 oct) - duplicate of LOCAL-0172,NG
+LOCAL-0605,west africa advanced school of theology,NG
+LOCAL-0606,yeti health science academy,NP
+LOCAL-0607,kampala school of health sciences,UG
+LOCAL-0608,chizongwe secondary school,ZM
+LOCAL-0609,usap community school,ZW
+LOCAL-0610,mater misericordiae hospital,KE

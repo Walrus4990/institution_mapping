@@ -1,0 +1,206 @@
+local_id,name_key,country
+LOCAL-0001,eastern nile technical regional office ethiopia,ET
+LOCAL-0002,patandi teachers college of special needs,TZ
+LOCAL-0003,institute of fisheries research zanzibar,TZ
+LOCAL-0004,makerere university business school,UG
+LOCAL-0005,uganda national institute of teacher education unite,UG
+LOCAL-0006,retired - ministry of health cameroon (now ror 04bgfrg80),CM
+LOCAL-0007,ministry of health eritrea,ER
+LOCAL-0008,retired - ministry of health nigeria (now ror 02v6nd536),NG
+LOCAL-0009,garissa university,KE
+LOCAL-0010,colegio m dico de honduras,HN
+LOCAL-0011,federal teaching hospital gombe,NG
+LOCAL-0012,ispor,
+LOCAL-0013,africa interdisciplinary research institute afiri,GH
+LOCAL-0014,alpha arts and science college,IN
+LOCAL-0015,arusha technical college,TZ
+LOCAL-0016,corona management systems,
+LOCAL-0017,international youth neuroscience association,
+LOCAL-0018,national environment management authority uganda,UG
+LOCAL-0019,africa leadership excellence academy,ET
+LOCAL-0020,coast general teaching and referral hospital,KE
+LOCAL-0021,college of health yamfo,GH
+LOCAL-0022,development dynamics,
+LOCAL-0023,ethiopian engineering corporation,
+LOCAL-0024,federal medical centre yenagoa,NG
+LOCAL-0025,ghana civil aviation authority,GH
+LOCAL-0026,green growth africa,
+LOCAL-0027,institute of gender and children s health research igchr,SL
+LOCAL-0028,international blantyre cancer centre,MW
+LOCAL-0029,karachi metropolitan university,PK
+LOCAL-0030,kono university of science and technology,SL
+LOCAL-0031,malawi college of accountancy,MW
+LOCAL-0032,management university of africa,KE
+LOCAL-0033,medvax health,
+LOCAL-0034,milton margai technical university,SL
+LOCAL-0035,mwalimu julius k nyerere university of agriculture and technology,TZ
+LOCAL-0036,rwanda basic education board,RW
+LOCAL-0037,somaville university,SO
+LOCAL-0038,south ethiopia agricultural research institute,ET
+LOCAL-0039,mwalimu nyerere memorial academy,TZ
+LOCAL-0040,nairobi national polytechnic,KE
+LOCAL-0041,we are open co op,
+LOCAL-0042,youthrise nigeria,NG
+LOCAL-0043,queen mary college lahore,PK
+LOCAL-0044,mwai kibaki referral hospital,KE
+LOCAL-0045,kiruddu national referral hospital,UG
+LOCAL-0046,federal medical centre onitsha,NG
+LOCAL-0047,systematic reviews network srn,
+LOCAL-0048,ministry of gender children and social protection,GH
+LOCAL-0049,probation and aftercare service,KE
+LOCAL-0050,directorate of occupational safety and health services,KE
+LOCAL-0051,uganda civil aviation authority,UG
+LOCAL-0052,pharmaceutical association of nigerian students pans,NG
+LOCAL-0053,nigerian red cross society,NG
+LOCAL-0054,community health nursing training college akim oda,GH
+LOCAL-0055,centre for injury prevention and research bangladesh ciprb,BD
+LOCAL-0056,evangel university akaeze,NG
+LOCAL-0057,modern college of arts science and commerce pune,IN
+LOCAL-0058,osun state hospital management board,NG
+LOCAL-0059,euracare multi specialist hospital,GH
+LOCAL-0060,ministry of trade agribusiness and industry,GH
+LOCAL-0061,asia pacific institute of information technology sri lanka,LK
+LOCAL-0062,"mai idris alooma polytechnic, geidam",NG
+LOCAL-0063,"federal medical centre (asaba, nigeria)",NG
+LOCAL-0064,yirgalem hospital medical college,ET
+LOCAL-0065,"shahaji law college, kolhapur",IN
+LOCAL-0066,chronic disease mate for africa (cdma),NG
+LOCAL-0067,everight diagnostic and laboratory services,NG
+LOCAL-0068,"st. xavier's college, maitighar",NP
+LOCAL-0069,"training, education and empowerment for neighborhood sustainability (teens uganda)",UG
+LOCAL-0071,"higher education department, government of the punjab",PK
+LOCAL-0072,"ministry of education, culture and higher education, somalia",SO
+LOCAL-0070,retired - csir water research institute (now csir ror id 03ad6kn10),GH
+LOCAL-0073,"ministry of lands, sri lanka",LK
+LOCAL-0074,"ministry of planning and international cooperation, guinea",GN
+LOCAL-0077,"ministry of basic and secondary education, the gambia",GM
+LOCAL-0078,"ministry of commerce and industry, somalia",SO
+LOCAL-0079,"ministry of defence, nigeria",NG
+LOCAL-0080,"ministry of economy and finance, madagascar",MG
+LOCAL-0081,"ministry of education, nigeria",NG
+LOCAL-0082,"ministry of natural resources and energy, eswatini",SZ
+LOCAL-0083,"ministry of gender, community development and social welfare, malawi",MW
+LOCAL-0084,"ministry of interior, bahrain",BH
+LOCAL-0085,"ministry of justice, nigeria",NG
+LOCAL-0086,"ministry of planning and international cooperation, somalia",SO
+LOCAL-0087,"ministry of posts, telecommunications and information technology, bangladesh",BD
+LOCAL-0088,"ministry of public health, dominican republic",DO
+LOCAL-0089,"ministry of secondary education, cameroon",CM
+LOCAL-0090,"ministry of youth and sports, somalia",SO
+LOCAL-0091,"ministry of health, south sudan",SS
+LOCAL-0092,"ministry of finance and economic development, somaliland",SO
+LOCAL-0093,ebonyi state ministry of health,NG
+LOCAL-0094,gombe state ministry of health,NG
+LOCAL-0095,jigawa state ministry of health,NG
+LOCAL-0096,kaduna state ministry of health,NG
+LOCAL-0097,kwara state ministry of health,NG
+LOCAL-0098,kwara state ministry of education and human capital development,NG
+LOCAL-0099,katsina state ministry of basic and secondary education,NG
+LOCAL-0100,kano state ministry of education,NG
+LOCAL-0101,anambra state ministry of health,NG
+LOCAL-0102,hirshabelle state ministry of health,SO
+LOCAL-0103,central bank of egypt,EG
+LOCAL-0075,retired (16 oct) - ministry merged into its ror record,
+LOCAL-0076,retired (16 oct) - ministry merged into its ror record,
+LOCAL-0104,"federal medical and dental college, islamabad",PK
+LOCAL-0105,college of cape town for tvet,ZA
+LOCAL-0106,mwanza college of health and allied sciences,TZ
+LOCAL-0107,webster university in tashkent,UZ
+LOCAL-0108,"national university, bangladesh",BD
+LOCAL-0109,ghana college of nurses and midwives,GH
+LOCAL-0110,"nursing and midwifery training college, kumasi",GH
+LOCAL-0111,"university of health sciences, lahore",PK
+LOCAL-0112,heimerer college,AL
+LOCAL-0113,universum international college,AL
+LOCAL-0114,government titumir college,BD
+LOCAL-0115,universidade técnica do atlântico,CV
+LOCAL-0116,myungsung christian medical college,ET
+LOCAL-0117,"nursing and midwifery training college, nalerigu",GH
+LOCAL-0118,"nursing and midwifery training college, esiama",GH
+LOCAL-0119,"nursing and midwifery training college, sefwi wiawso",GH
+LOCAL-0120,"nursing and midwifery training college, tepa",GH
+LOCAL-0121,atal bihari vajpayee medical university,IN
+LOCAL-0122,"college of pharmacy, medha",IN
+LOCAL-0123,dayananda sagar college of dental sciences,IN
+LOCAL-0124,dwaraka doss goverdhan doss vaishnav college,IN
+LOCAL-0125,east point college of pharmacy,IN
+LOCAL-0126,"geeta college of education, butana",IN
+LOCAL-0127,"government medical college, sawai madhopur",IN
+LOCAL-0128,"isb&m college of engineering, pune",IN
+LOCAL-0129,j.j. college of engineering and technology,IN
+LOCAL-0130,k.m.e. society's g. m. momin women's college,IN
+LOCAL-0131,malineni perumallu educational society group of institutions,IN
+LOCAL-0132,"pes modern college of arts, science and commerce, ganeshkhind",IN
+LOCAL-0133,"maulana azad college of arts, science and commerce, aurangabad",IN
+LOCAL-0134,psgr krishnammal college for women,IN
+LOCAL-0135,phek government college,IN
+LOCAL-0136,ssvps's bapusaheb shivajirao deore college of engineering,IN
+LOCAL-0137,sankar polytechnic college,IN
+LOCAL-0138,st. berchmans college,IN
+LOCAL-0139,st. joseph's college of commerce,IN
+LOCAL-0140,"st. edmund's college, shillong",IN
+LOCAL-0141,t.s. srinivasan centre for polytechnic college and advanced training,IN
+LOCAL-0142,"vivekananda college, thakurpukur",IN
+LOCAL-0143,villa marie college for women,IN
+LOCAL-0144,wainganga college of engineering and management,IN
+LOCAL-0145,excel college of pharmacy,IN
+LOCAL-0146,kisii national polytechnic,KE
+LOCAL-0147,retired - rift valley national polytechnic (now ror 012vk3585),KE
+LOCAL-0148,shamberere national polytechnic,KE
+LOCAL-0149,yemyung graduate university,KR
+LOCAL-0150,national health training college,LS
+LOCAL-0151,daeyang university,MW
+LOCAL-0152,malawi college of health sciences,MW
+LOCAL-0153,"adamawa state college of education, hong",NG
+LOCAL-0154,aminu saleh college of education,NG
+LOCAL-0155,"blessed martin's college of nursing sciences, ikwo",NG
+LOCAL-0156,"college of agriculture and animal science, wurno",NG
+LOCAL-0157,anambra state college of nursing sciences,NG
+LOCAL-0158,"evangel university, okpoto",NG
+LOCAL-0159,"ethical college of health sciences and technology, ilorin",NG
+LOCAL-0160,"federal college of agricultural produce technology, kano",NG
+LOCAL-0161,"federal college of education (technical), akoka",NG
+LOCAL-0162,"federal college of education, gwoza",NG
+LOCAL-0163,"federal college of horticultural technology, dadin kowa",NG
+LOCAL-0164,"federal university of agriculture, bassambiri",NG
+LOCAL-0165,isa mustapha agwai i polytechnic,NG
+LOCAL-0166,malikiya college of health and social sciences,NG
+LOCAL-0167,osiri university,NG
+LOCAL-0168,"osun state college of technology, esa-oke",NG
+LOCAL-0169,ramat polytechnic,NG
+LOCAL-0170,rivers state college of health science and management technology,NG
+LOCAL-0171,"shehu idris college of health sciences and technology, makarfi",NG
+LOCAL-0172,"seventh-day adventist college of nursing, ile-ife",NG
+LOCAL-0173,college of applied food and dairy technology (cafodat),NP
+LOCAL-0174,national law college,NP
+LOCAL-0175,shree college of technology,NP
+LOCAL-0176,azad jammu and kashmir medical college,PK
+LOCAL-0177,"aror university of art, architecture, design and heritage",PK
+LOCAL-0178,"f.g. degree college for women, multan cantt",PK
+LOCAL-0179,gambat institute of medical sciences,PK
+LOCAL-0180,"govt. allama iqbal graduate college, sialkot",PK
+LOCAL-0181,government college peshawar,PK
+LOCAL-0182,"government graduate college for women, gulberg, lahore",PK
+LOCAL-0183,"govt. islamia graduate college, railway road, lahore",PK
+LOCAL-0184,"international institute of technology, culture and health sciences, gujranwala",PK
+LOCAL-0185,"muhammad medical college, mirpurkhas",PK
+LOCAL-0186,niazi medical and dental college,PK
+LOCAL-0187,"rufaidah nursing college, peshawar",PK
+LOCAL-0188,punjab group of colleges,PK
+LOCAL-0189,yashfeen college of pharmacy and allied health sciences,PK
+LOCAL-0190,d. mendeleev university of chemical technology of russia,RU
+LOCAL-0191,east african christian college,RW
+LOCAL-0192,kepler college,RW
+LOCAL-0193,university of prince mugrin,SA
+LOCAL-0194,comboni college of science and technology,SD
+LOCAL-0195,abaarso tech university,SO
+LOCAL-0196,kilimanjaro christian medical university college,TZ
+LOCAL-0197,karamoja peace and technology university,UG
+LOCAL-0198,anwer khan modern medical college,BD
+LOCAL-0199,marine city nursing college,BD
+LOCAL-0200,st. lideta health sciences and business college,ET
+LOCAL-0201,united ford college,EG
+LOCAL-0202,apostolic voice university,GH
+LOCAL-0203,sann international college,NP
+LOCAL-0204,thames international college,NP
+LOCAL-0205,catholic university of rwanda,RW

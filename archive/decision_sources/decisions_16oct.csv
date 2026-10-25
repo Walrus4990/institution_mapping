@@ -1,0 +1,244 @@
+row,target,org_type,name,note
+17,04bpyvy69,TEACHING_HOSPITAL,Mekelle University Teaching Hospital,Ayder hospital is Mekelle University's teaching hospital
+80,NS,NOT_SPECIFIED,,city name only
+180,01y2mzv68,,,
+217,001szvq52,,,
+418,05wv2vq37,,,unit rolls up
+454,05ycegt40,,,Banasthali Vidyapith = Banasthali University
+533,009tnsj43,,,Newman University renamed Birmingham Newman University
+539,046sh6j17,,,
+567,03561p598,,,
+627,03cg80535,,,
+670,05b9pgt88,,,
+686,04vtx5s55,,,unit rolls up
+715,038ymyw44,,,
+716,0597d0j27,,,
+722,050gm3a53,,,
+760,036jakz62,,,
+769,05rk03822,,,College of Medicine University of Lagos rolls up
+807,038b8e254,,,unit rolls up
+817,03wx2rr30,,,College of Medicine at UCH = University of Ibadan
+846,04ahz4692,,,
+847,00nqqvk19,,COMSATS University Islamabad – Abbottabad Campus,campus in another town
+887,03ad6kn10,,,CSIR unit rolls up
+890,0581mrj66,,,
+891,05esh5w42,,,
+892,03ad6kn10,,CSIR – Food Research Institute,CSIR institute not in ROR: parent ID keeps own name
+895,011kpjv07,,,
+896,011kpjv07,,,
+898,03ad6kn10,,CSIR – Science and Technology Policy Research Institute,CSIR institute not in ROR: parent ID keeps own name
+947,04gzb2213,,,college rolls up
+976,03dmz0111,,,unit rolls up
+980,03mv2rd02,,,unit rolls up
+985,02c4zkr79,TEACHING_HOSPITAL,Ekiti State University Teaching Hospital,R1 teaching hospital
+1021,03a5x6z77,,,
+1034,04p2sbk06,,,
+1035,03dynh639,TEACHING_HOSPITAL,SIMAD University Teaching Hospital,Dr Sumait Hospital is SIMAD's teaching hospital
+1077,049ajby27,,,
+1083,01d0few86,,,
+1089,0318awh51,,,
+1127,04r3nef08,,,
+1154,04bpyvy69,,,EIT-M is part of Mekelle University
+1157,02x9fwx10,,,ESSTI renamed Space Science and Geospatial Institute
+1179,01fh86n78,,,
+1199,022zbs961,,,
+1201,00taa2s29,,,
+1235,01tqtaq02,,,
+1242,036s4j728,,,
+1319,0470nf974,,,
+1330,04ndqkb04,,,
+1436,04wqh1h93,,,
+1603,04r15fz20,TEACHING_HOSPITAL,Hawassa University Teaching Hospital,comprehensive specialized hospital = teaching hospital
+1624,02c6yhw44,,,
+1655,038y3sz68,,,
+1703,01y2dkd68,,,
+1718,00qaa6j11,,,member school rolls up
+1739,0095xcq10,,,
+1756,00s2dqx11,,,
+1759,03qp1eh12,,,
+1777,04dese585,,,
+1783,0398jd975,,,
+1828,04dese585,,,
+1838,04amwz106,,,
+1843,02caa0269,,,
+1874,044qmqe70,,,
+1883,00c5q9r49,,,
+1889,018zj0h25,,,
+1898,047448m94,,,
+1901,038ymyw44,,,
+1984,046aqw930,,,
+2049,05eer8g02,TEACHING_HOSPITAL,Jimma University Teaching Hospital,comprehensive specialized hospital = teaching hospital
+2143,042rjfn67,,,
+2185,03my81p15,,,
+2186,03my81p15,,,
+2195,050pcd452,,,
+2276,00nv6q035,,Khyber Medical University – Institute of Health Sciences Buner,campus in another town
+2287,02k949197,,,
+2316,00bbeqy02,,,extension centre rolls up
+2437,04ahz4692,,,
+2440,02wnqcb97,,,NHS trust -> NHS (UK rule)
+2445,05tj8pb04,,,
+2483,0188qm081,,,
+2502,01nbfne03,,,
+2517,03dmz0111,,,
+2534,00khnq787,,,unit rolls up
+2566,04636qj46,,,
+2602,010925853,,,
+2635,02qzk8434,,,
+2637,03fgtjr33,,,
+2669,NS,NOT_SPECIFIED,,place name only
+2700,02h28kk33,TEACHING_HOSPITAL,Vietnam Military Medical University Teaching Hospital,Military Hospital 103 is the university's hospital
+2743,044ed7z69,,,Ministry of Health (ROR name before renaming)
+2852,04mgxhr44,TEACHING_HOSPITAL,Mugda Medical College Teaching Hospital,R1 teaching hospital
+2863,02ee2kk58,,,
+2993,05xdwy846,,,
+3008,03a1hhg18,,,
+3025,03djmvy73,,,
+3028,00rnmt205,,,
+3032,045p44t13,,,
+3052,02hmjzt55,,,
+3101,041vsn055,,,
+3106,02s3atw84,,,
+3151,05sjgdh57,,,
+3152,05sjgdh57,,,
+3490,024m1xa82,,,
+3544,01j78b619,,,
+3562,00dvsyx28,,,Kogi State University renamed Prince Abubakar Audu University
+3640,00tqx3b24,,,
+3770,00w5bze11,,,
+3786,01absdg22,,,
+3791,04zfvcz90,,,
+3825,039594g80,,,
+3878,04kf25f32,,,
+3922,01ghxpd93,,,
+3970,03a872012,,,research station rolls up
+3974,03mw5cy89,,,
+4088,05yfc2w21,,,
+4105,04y5y0036,RESEARCH,,
+4136,042aqky30,,,
+4152,01rttah24,,,
+4203,00232ct28,,,club rolls up
+4293,03gzr6j88,,,
+4343,01j33fx63,,,
+4345,051jrjw38,,,
+4377,05388c580,GOVERNMENT,,UN agency (as WHO)
+4383,044r8r947,,,
+4415,008d6q968,,,
+4531,02wnqcb97,,,NHS trust -> NHS (UK rule)
+4539,03xc55g68,,,
+4559,03sf55932,,,
+4653,04mz5ra38,,,
+4659,03bea9k73,,,
+4897,01qv3ba61,,,
+4906,044g6d731,,,
+4924,02rzqza52,,,
+4932,011109p83,,,
+4935,02c6yhw44,,,
+4998,03rp50x72,,,
+5110,054d77k59,,,
+5125,056y4tg97,,,
+5148,03r8z3t63,,,
+5170,00286hs46,,,employer named first
+398,01tcy5w98,,,
+407,04bpyvy69,TEACHING_HOSPITAL,Mekelle University Teaching Hospital,Ayder hospital is Mekelle University's teaching hospital
+409,03aypnd11,TEACHING_HOSPITAL,Ayub Medical College Teaching Hospital,Ayub Medical Complex = teaching hospital of Ayub Medical College
+502,04k25m262,,,
+586,01xe6j451,,,
+588,032f13a22,,,
+983,03x2m4d16,,,unit rolls up
+1011,020a03t90,,,
+1072,03gzr6j88,,,school rolls up
+1130,04ntynb59,TEACHING_HOSPITAL,Enugu State University of Science and Technology Teaching Hospital,R1 teaching hospital
+1217,00xa57a59,,,faculty rolls up
+1227,03q0vrn42,,,
+1254,029rx2040,,,FMC Owo branch record
+1386,03q1x3h54,,,FMC Birnin Kudu branch record
+1371,05gefd119,,,
+1511,NS,NOT_SPECIFIED,,place name only
+1543,03wqgqd89,,,constituent institute rolls up
+1643,0088fqs38,,,HealthNet TPO (client decision)
+1733,NA,NOT_APPLICABLE,,no institution
+1744,03yprjh44,,,
+1870,03vj1qm15,,,
+2056,03j2ta742,,,school rolls up
+2071,0567v8t28,,,
+2121,NS,NOT_SPECIFIED,,place name only
+2199,00wawdr98,,,
+2508,038ymyw44,,,nursing campus of Institute of Medicine rolls up
+2686,0103mpa25,,,Chhatrapati Sambhajinagar = Aurangabad
+2978,00rnmt205,,,
+3040,05h7xpn20,,,
+3078,03w2j5y17,,,
+3405,05jt4c572,,,
+3529,01jt0e422,,,
+3633,04ke3vc41,,,
+3634,04ke3vc41,,,
+3645,0278jft56,TEACHING_HOSPITAL,Federal University Dutse Teaching Hospital,R1 teaching hospital
+3752,00wsrxw08,,,renamed Rwanda Meteorology Agency
+3792,04ewyef80,,,
+3831,004ymxd45,,,school rolls up
+3906,05aqahr97,,,
+3911,04efg9a07,,,
+4095,05adhha17,,,
+4274,02vyf1d37,,,
+4294,03c4shz64,,,UAE = Université Abdelmalek Essaâdi
+4392,036jakz62,,,
+4522,022yvqh08,,,
+4536,00t5e2y66,,,lab rolls up
+4538,04efg9a07,,,faculty rolls up
+4729,02wj89n04,,,faculty rolls up
+5231,03h8f2y52,,,
+391,01jaj8n65,,,
+3614,00jxshx33,,,South Valley University is the university in Qena
+1220,05sjrb944,,,faculty rolls up
+4358,050ktqq97,,,faculty rolls up
+5055,04efg9a07,,,USMBA = Sidi Mohamed Ben Abdellah University
+3683,04hfv3620,,,Benue State University renamed
+3686,04hfv3620,,,Benue State University renamed
+1253,026dr4n55,,,FMC Umuahia branch record
+4867,01sn1yx84,,,
+4887,005bw2d06,,,
+5191,007e69832,,,University of Abuja renamed Yakubu Gowon University
+2688,050850526,,,
+1331,02q5h6807,,,
+2418,043z5qa52,,,student body rolls up
+2419,043z5qa52,,,student body rolls up
+5033,023czzp12,,,
+1714,025a27r74,,,
+1582,01mxx0e62,,,
+4315,03ecpp171,,,UFLS is a member school of the University of Da Nang
+5061,052yjgk16,,,
+3525,003g49r03,,,
+2269,02k949197,,,
+3356,05enmgs39,,,
+3587,04c1dx793,,,
+3368,03w2j5y17,,,school rolls up
+2819,03dd8b657,,,constituent college rolls up
+1748,05nfkgg69,,,Université de Thiès renamed Iba Der Thiam
+1200,006sgpv47,,,faculty rolls up
+2533,00khnq787,,,unit rolls up
+618,0188qm081,,,unit rolls up
+3059,010xaa060,,,
+1114,00vzqmg54,,,international nonprofit (rule 4)
+1115,00vzqmg54,,,international nonprofit (rule 4)
+1735,NA,NOT_APPLICABLE,,no institution
+1732,NA,NOT_APPLICABLE,,no institution
+1586,NS,NOT_SPECIFIED,,place name only
+3448,NS,NOT_SPECIFIED,,place name only
+1644,0088fqs38,,,HealthNet TPO (client decision)
+740,04jhswv08,,,CIDACS is part of Fiocruz
+1712,04eehsy38,,,website of Technical University of Kenya
+2429,043z5qa52,,,
+2406,01xmrwb67,,,
+768,05rk03822,,,College of Medicine University of Lagos rolls up
+5129,05enmgs39,,,
+4400,04xkhqm66,,,UN agency -> headquarters record (rule 4)
+4398,006kxhp52,,,UN -> headquarters record (rule 4)
+5079,006kxhp52,,,UN (German) -> headquarters record (rule 4)
+2642,0506t0t42,,,international nonprofit (rule 4)
+3924,0524z5q72,,,website of SIUT
+3431,02kdm5630,,,
+2227,0161dyt30,,,
+1679,02e16g702,,,Hokudai = Hokkaido University
+1621,02nbb5780,,,
+4318,01r22mr83,,,

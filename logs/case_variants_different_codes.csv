@@ -1,0 +1,27 @@
+raw_institution,country,learners,canonical_name,institution_id,status,rule,evidence
+Kumasi Centre For Collaborative Research,GH,2,Kumasi Centre for Collaborative Research in Tropical Medicine,032d9sg77,coding complete,ROR-CLIENT,suggestion accepted
+KAFF UNIVERSITY,GH,1,KAAF University,03ykqg675,coding complete,ROR-SEARCH,web search: KAFF = KAAF University (Ghana)
+College of Agriculture,IN,1,College of Agriculture,,not identified,UNC-AMBIGUOUS,too ambiguous
+College of agriculture,IN,1,,,coding complete,NS,"rule 4.2: a type only (college of agriculture), not named"
+Vellore institute of technology,IN,1,Vellore Institute of Technology University,00qzypv28,coding complete,ROR-CLIENT,suggestion accepted
+Kemri Wellcome Trust Research Program,KE,1,KEMRI-Wellcome Trust Research Programme,03my81p15,coding complete,ROR-CLIENT,suggestion accepted
+apiit sri lanka,LK,1,Asia Pacific Institute of Information Technology Sri Lanka,LOCAL-0061,coding complete,LOCAL,"spellings grouped: local ID (verified, 2+ learners)"
+federal university of maiduguri,NG,1,University of Maiduguri,016na8197,coding complete,ROR-CLIENT,suggestion accepted
+DI SKIN HOSPITAL AND REFERRAL CENTER,NP,1,DI Skin Health and Referral Centre,LOCAL-0264,coding complete,LOCAL,"search: confirmed, not in ROR -> local ID (collegenp.com (Kathmandu))"
+Ministry of Education,SO,1,"Ministry of Education, Culture and Higher Education, Somalia",LOCAL-0072,coding complete,LOCAL,"spellings grouped: local ID (verified, 2+ learners)"
+Nelson mandela institution of science and technology,TZ,1,Nelson Mandela African Institution of Science and Technology,041vsn055,coding complete,ROR-CLIENT,suggestion accepted
+GSK Research organization,UG,1,GlaxoSmithKline (United Kingdom),01xsqw823,coding complete,ROR-ROLLUP,search: group rule: GSK -> parent company
+All NAtions Theological College and Seminary,UG,1,All NAtions Theological College and Seminary,,not identified,UNC-NOTFOUND,web search: not found
+Ministry of education and sports,UG,1,"Ministry of Education, Science, Technology and Sports",028zdff86,coding complete,ROR-ROLLUP,ministry rule
+Kumasi Centre for Collaborative Research,GH,3,Kumasi Centre for Collaborative Research,,not identified,UNC-NOTFOUND,"not decided by the rules; candidate for review: Kumasi Centre for Collaborative Research in Tropical Medicine (Kumasi, GH) [032d9sg77] (close spelling)"
+KEMRI wellcome Trust Research Program,KE,2,KEMRI wellcome Trust Research Program,,not identified,UNC-NOTFOUND,"not decided by the rules; candidate for review: KEMRI-Wellcome Trust Research Programme (Kilifi, KE) [03my81p15] (close spelling)"
+Federal university of maiduguri,NG,2,Federal university of maiduguri,,not identified,UNC-NOTFOUND,"not decided by the rules; candidate for review: University of Maiduguri (Maiduguri, NG) [016na8197] (close spelling)"
+Kaff University,GH,1,KAAF University,LOCAL-0788,coding complete,LOCAL,"web search: private university, spelt Kaff; not in ROR"
+Vellore Institute of Technology,IN,1,Vellore institute of technology,,not identified,UNC-NOTFOUND,"not decided by the rules; candidate for review: Vellore Institute of Technology University (Vellore, IN) [00qzypv28] (all words of the ROR name in the answer)"
+APIIT Sri Lanka,LK,1,Asia Pacific Institute of Information Technology (APIIT),LOCAL-0616,coding complete,LOCAL,"confirmed, not in ROR"
+DI Skin Hospital and Referral Center,NP,1,DI Skin Health and Referral Center,LOCAL-0840,coding complete,LOCAL,"web search: skin hospital (DISHARC), Kathmandu; not in ROR"
+Ministry of education,SO,1,Ministry of education,,not identified,UNC-ABROAD,"exact ROR name, but only a record in another country"
+Nelson Mandela institution of science and technology,TZ,1,Nelson mandela institution of science and technology,,not identified,UNC-NOTFOUND,"not decided by the rules; candidate for review: Nelson Mandela African Institution of Science and Technology (Arusha, TZ) [041vsn055] (close spelling)"
+All Nations Theological College and Seminary,UG,1,All Nations Theological College and Seminary,LOCAL-0812,coding complete,LOCAL,web search: theological college listed by the national council for higher education; not in ROR
+GSK Research Organization,UG,1,GSK Research organization,,not identified,UNC-NOTFOUND,review: name not identifiable
+Ministry of Education and Sports,UG,2,Ministry of Education and Sports,,not identified,UNC-ABROAD,government body abroad -> own country's body (needs online search)

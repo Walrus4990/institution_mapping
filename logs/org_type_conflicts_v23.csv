@@ -1,0 +1,10 @@
+local_id,name,org_type_v22_rows,org_type_new_decision,rulebook_3.3_step3_gives,used_until_decided,client_decision
+LOCAL-0207,Armed Forces Institute of Rehabilitation Medicine,RESEARCH,HOSPITAL,COMPANY_OR_NGO (no keyword),,21 Oct: rule 3.3 point 3 strictly
+LOCAL-0307,National Youth Service Corps,COMPANY_OR_NGO,GOVERNMENT,COMPANY_OR_NGO (no keyword),,21 Oct: rule 3.3 point 3 strictly
+LOCAL-0400,Bangladesh Institute of Nuclear Agriculture (BINA),COMPANY_OR_NGO,RESEARCH,COMPANY_OR_NGO (no keyword),,21 Oct: rule 3.3 point 3 strictly
+LOCAL-0417,Tazma Medical and Surgical Specialized Center,COMPANY_OR_NGO,HOSPITAL,"COMPANY_OR_NGO (no keyword: ""medical centre"" not one phrase)",,21 Oct: rule 3.3 point 3 strictly
+LOCAL-0506,STADIO Higher Education,COMPANY_OR_NGO,EDUCATION,COMPANY_OR_NGO (no keyword),,21 Oct: rule 3.3 point 3 strictly
+LOCAL-0579,Rawal Institute of Health Sciences,RESEARCH,EDUCATION,COMPANY_OR_NGO (no keyword),,21 Oct: rule 3.3 point 3 strictly
+LOCAL-0585,Tanzanian Training Centre for International Health,RESEARCH,EDUCATION,COMPANY_OR_NGO (no keyword),,21 Oct: rule 3.3 point 3 strictly
+LOCAL-0588,Clinique Research Development Limited,RESEARCH,COMPANY_OR_NGO,"RESEARCH (""research"")",,21 Oct: rule 3.3 point 3 strictly
+LOCAL-0061,Asia Pacific Institute of Information Technology Sri Lanka,EDUCATION,"RESEARCH (rules, other spelling)",COMPANY_OR_NGO (no keyword),,22 Oct: rule 3.3 point 3 strictly (same principle as 21 Oct)
