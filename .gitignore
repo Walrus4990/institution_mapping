@@ -1,4 +1,11 @@
-ROR/v2.14-2026-10-06-ror-data.csv
+# the full ROR dump (input of tools/reduce_ror_dump.py) and unzipped snapshots
+*-ror-data.csv
+data/external/ror/ror_orgs.csv
+data/external/ror/ror_names.csv
+# Python
 __pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
 # files more than two versions old (v22 and earlier); kept in git history (commit 9cb70ca)
 archive/old/
