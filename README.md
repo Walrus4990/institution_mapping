@@ -8,6 +8,7 @@ cannot be identified safely stays "not identified", with the reason recorded.
 
 The result is the workbook `output/institution_mapping_YYYY-MM-DD.xlsx`; the data pipeline reads its `mapping` sheet.
 The rules are in [`RULEBOOK.md`](RULEBOOK.md), what changed between versions in [`CHANGELOG.md`](CHANGELOG.md).
+For the person who looks after the mapping without running code: [`HIL.md`](HIL.md) (human in the loop).
 Current version: v25 (25 Oct 2026): 11,163 answers, 22,086 learners.
 
 ## Quick start
