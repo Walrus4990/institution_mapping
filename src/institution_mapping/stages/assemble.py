@@ -434,7 +434,9 @@ def run(ctx):
     a = Assembly(ctx)
     o = a.o
     raw = pd.read_csv(ctx.w("raw_with_clean.csv"), keep_default_na=False)
-    reg = pd.read_csv(ctx.r("local_ids.csv"), keep_default_na=False, dtype=str)[["local_id", "name_key", "country"]]
+    reg = pd.read_csv(ctx.registry("local_ids.csv"), keep_default_na=False, dtype=str)[
+        ["local_id", "name_key", "country"]
+    ]
     nh = pd.read_csv(ctx.w("norhed.csv"), dtype=str, keep_default_na=False)
     res = read_research(ctx)
     pairs = raw.groupby(["clean", "country"], as_index=False).learners.sum()

@@ -16,7 +16,7 @@ Kept: active organizations, plus inactive/withdrawn ones that name a successor
 (used only to redirect old names). All countries are kept, because users come
 from outside Asia and Africa too.
 
-Usage:  python3 tools/reduce_ror_dump.py   (with the dump next to it; copy ror_small.zip to data/external/ror/)
+Usage:  python3 tools/reduce_ror_dump.py   (with the dump next to it; copy ror_small.zip to coding/registries/ror/)
 """
 
 import csv

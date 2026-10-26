@@ -8,6 +8,43 @@ Version numbers: every release in which a row of the mapping is added or changes
 number (v24, v25, …). `output/` holds only the latest workbook, named with the date of its run; earlier versions are
 in the git history.
 
+## v26 – ROR and LOCAL used together; folders by role (26 Oct 2026)
+
+6 rows differ from v25 (`docs/releases/changes_log_v26.csv`): 4 change their code, 2 only their rule code or
+evidence text.
+
+Added
+- Rule 7.6: the ROR snapshot and the LOCAL register are used together. An answer that no rule and no person has
+  decided, and that is the name of exactly one LOCAL ID in the learner's country, gets that ID. A LOCAL ID in use
+  whose name is the name of exactly one ROR record in its country (the organisation has joined ROR) moves to that
+  record and is retired, automatically. The run stops if the name fits several ROR records, or if a not-identified
+  answer is the name of a LOCAL ID in its country (unless a person decided it is ambiguous).
+- Rule 7.4: a LOCAL name never equals a ROR name in its country; the town is added when they share a name.
+- `docs/TODO.md` item 3: the learner's city from the M&E pipeline, as evidence between same-name organisations.
+- Rule 1.4: the published mapping is the record of every answer coded so far. The input of a run carries forward
+  every answer of the published mapping that is no longer in the exports, so answers no longer drop out. An answer
+  leaves the mapping only by a decision with the new target `REMOVE`.
+- `python -m institution_mapping run OUT_DIR` builds the input and unzips ROR itself.
+
+Fixed (found by rule 7.6)
+- "Mater Misericordiae Hospital" (KE): LOCAL-0610, the hospital's ID in Kenya (it was left uncoded because ROR has
+  the name only abroad).
+- "Pharmacie Le Bon Samaritain" (RW): LOCAL-0884, like its two other spellings (ledger `D05638`).
+- LOCAL-0859 and LOCAL-0868 were organisations in ROR: their rows go to Baba Saheb Ambedkar Education University
+  (`03bw6pv11`) and WageIndicator Foundation (`02xs9jt02`), and the two IDs are retired (`D05640`, `D05641`).
+- "St. Joseph's Institute of Management" (IN) stays not identified, now as ambiguous: two institutes share the name
+  (`D05639`).
+
+Changed: folders by role
+- `input/`: the M&E pipeline's newest batch at the root; the Moodle exports in `input/historical_exports/`.
+  `release` removes older batches (their answers are in the published mapping).
+- `coding/`: `RULEBOOK.md`, `coding_rules.json` (was `data/rules/settings.json`), `decisions.csv` (was
+  `data/rules/ledger.csv`) and `registries/`: the ROR snapshot (`ror/ror_v2.14_2026-10-06.zip`, was
+  `data/external/ror/ror_small.zip`), the LOCAL register and the two tables that link codes.
+- `docs/`: people only (TODO, code quality, `reference/norhed_partners_ror_matching.xlsx`, `releases/`).
+- `archive/`: the previous version only (`v25/`); `data/`, `reports/` and `archive/v23/` are gone (in the git
+  history). `extra_rows_v23.csv` retired: its 5 answers are carried forward by the published mapping.
+
 ## v25 – client review and rulebook (25 Oct 2026)
 
 9 rows differ from v24 (`reports/changes_log_v25.csv`): 7 change their coding, 2 only their evidence text.

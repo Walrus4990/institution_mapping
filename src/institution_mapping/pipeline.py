@@ -1,17 +1,19 @@
 """Runs the whole mapping, stage by stage, and defines where every stage reads and writes.
 
-A run reads three things and writes only into OUT_DIR:
-  IN_DIR/raw.csv   the user-entered names (built by `python -m institution_mapping build-input`)
-  ROR_DIR          ror_orgs.csv and ror_names.csv (unzipped from data/external/ror/ror_small.zip)
-  data/rules/      the recorded decisions and parameters (ledger, LOCAL register, settings, ...)
-data/rules/ is copied to OUT_DIR/work/rules first: stages that issue LOCAL IDs update that copy, never the
-repository. `python -m institution_mapping release OUT_DIR` copies the result back (see README, "Releasing").
+A run reads three folders of the repository and writes only into OUT_DIR:
+  input/    the answers to code (build_input.py turns them, and the published mapping, into work/input/raw.csv)
+  coding/   what the code codes with: registries/ (the ROR snapshot, the LOCAL register and the tables that link
+            codes), coding_rules.json and decisions.csv
+  output/   the published mapping, read as the record of every answer coded so far
+coding/ is copied to OUT_DIR/work/coding first: stages that issue LOCAL IDs update that copy, never the repository.
+`python -m institution_mapping release OUT_DIR` copies the result back (see README, "Releasing").
 """
 
 import importlib
 import json
 import shutil
 import time
+import zipfile
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -22,7 +24,10 @@ from .core.ledger import Ledger
 from .core.register import Register
 
 REPO = Path(__file__).resolve().parents[2]
-RULES = REPO / "data" / "rules"
+INPUT = REPO / "input"
+CODING = REPO / "coding"
+REGISTRIES = CODING / "registries"
+OUTPUT = REPO / "output"
 
 # The stages in the order they run. Each is a module of institution_mapping.stages with a function run(ctx).
 # Stages 1-8 decide every answer by rule; stages 9-24 replay the recorded decision passes of 16-17 Oct 2026
@@ -78,17 +83,21 @@ class Run:
         return self.out_dir / "work"
 
     @property
-    def rules(self):
-        """This run's copy of data/rules (stages that issue LOCAL IDs update it)."""
-        return self.work / "rules"
+    def coding(self):
+        """This run's copy of coding/ (stages that issue LOCAL IDs update its LOCAL register)."""
+        return self.work / "coding"
 
     def w(self, name):
         """Path of an intermediate file (OUT_DIR/work/<name>)."""
         return str(self.work / name)
 
-    def r(self, name):
-        """Path of a rules file in this run's copy of data/rules."""
-        return str(self.rules / name)
+    def c(self, name):
+        """Path of a file in this run's copy of coding/ (coding_rules.json, decisions.csv)."""
+        return str(self.coding / name)
+
+    def registry(self, name):
+        """Path of a registry in this run's copy of coding/registries/ (local_ids.csv, local_parents.csv, ...)."""
+        return str(self.coding / "registries" / name)
 
     def o(self, name):
         """Path of a deliverable (OUT_DIR/<name>)."""
@@ -115,35 +124,53 @@ class Run:
 
     @cached_property
     def settings(self):
-        """settings.json: the rule parameters."""
-        with open(self.r("settings.json"), encoding="utf-8") as f:
+        """coding_rules.json: the rule parameters."""
+        with open(self.c("coding_rules.json"), encoding="utf-8") as f:
             return json.load(f)
 
     @cached_property
     def ledger(self):
-        """ledger.csv: the recorded decisions."""
-        return Ledger(self.r("ledger.csv"))
+        """decisions.csv: every decision taken by a person."""
+        return Ledger(self.c("decisions.csv"))
 
     def register(self):
         """The LOCAL register of this run (re-read: earlier stages may have issued IDs)."""
-        return Register(self.r("local_ids.csv"))
+        return Register(self.registry("local_ids.csv"))
 
 
-def run(in_dir, ror_dir, out_dir, rules=RULES, stages=None):
-    """Run the stages (all by default) into a fresh OUT_DIR/work."""
-    ctx = Run(Path(in_dir).resolve(), Path(ror_dir).resolve(), Path(out_dir).resolve())
+def unzip_ror(ror_dir):
+    """Unzip the ROR snapshot of coding/registries/ror/ (one zip file) into ror_dir."""
+    (snapshot,) = (REGISTRIES / "ror").glob("*.zip")
+    with zipfile.ZipFile(snapshot) as z:
+        z.extractall(ror_dir)
+    print("ROR snapshot:", snapshot.name)
+
+
+def run(out_dir, in_dir=None, ror_dir=None, coding=CODING, stages=None):
+    """Run the stages (all by default) into a fresh OUT_DIR/work. Without in_dir the input is built from input/ and
+    output/ (work/input/raw.csv); without ror_dir the ROR snapshot is unzipped into work/ror."""
+    out = Path(out_dir).resolve()
+    ror = Path(ror_dir).resolve() if ror_dir else out / "work" / "ror"
+    inp = Path(in_dir).resolve() if in_dir else out / "work" / "input"
+    ctx = Run(inp, ror, out)
     if stages is None:
         if ctx.work.exists():
             shutil.rmtree(ctx.work)
-        shutil.copytree(rules, ctx.rules)
+        shutil.copytree(coding, ctx.coding)
+        if not ror_dir:
+            unzip_ror(ror)
+        if not in_dir:
+            from .build_input import build  # build_input imports this module
+
+            build(ror, inp / "raw.csv")
         stages = STAGES
-    start_register = pd.read_csv(ctx.r("local_ids.csv"), dtype=str, keep_default_na=False)
+    start_register = pd.read_csv(ctx.registry("local_ids.csv"), dtype=str, keep_default_na=False)
     for name in stages:
         t0 = time.time()
         print(f"== stage {STAGES.index(name) + 1}: {name}", flush=True)
         importlib.import_module(f"institution_mapping.stages.{name}").run(ctx)
         print(f"   ({time.time() - t0:.0f} s)", flush=True)
-    end_register = pd.read_csv(ctx.r("local_ids.csv"), dtype=str, keep_default_na=False)
+    end_register = pd.read_csv(ctx.registry("local_ids.csv"), dtype=str, keep_default_na=False)
     new = end_register[~end_register.local_id.isin(start_register.local_id)]
     new[["local_id", "name", "country", "source"]].to_csv(ctx.o("new_local_ids.csv"), index=False)
     print(f"run complete: {ctx.o('institution_mapping_final.xlsx')} | new LOCAL IDs: {len(new)}")

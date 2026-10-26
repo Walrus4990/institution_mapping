@@ -1,4 +1,4 @@
-"""Add review and web-search decisions to ledger.csv (batch `decisions`, rulebook step 7), from a short worksheet.
+"""Add review and web-search decisions to decisions.csv (batch `decisions`, rulebook step 7), from a short worksheet.
 Usage: python tools/add_decisions.py GROUPS_CSV WORKSHEET ROR_DIR LEDGER_CSV DATE [--dry]
   GROUPS_CSV  output of group_uncoded.py with a `gid` column (row number)
   WORKSHEET   one decision per line, fields separated by " | ":

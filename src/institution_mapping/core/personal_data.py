@@ -1,4 +1,4 @@
-"""Personal data checks (rulebook step 0 and 8.8). The patterns are in settings.json, key `personal_data`."""
+"""Personal data checks (rulebook step 0 and 8.8). The patterns are in coding_rules.json, key `personal_data`."""
 
 import re
 

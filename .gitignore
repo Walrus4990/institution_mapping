@@ -1,7 +1,6 @@
 # the full ROR dump (input of tools/reduce_ror_dump.py) and unzipped snapshots
 *-ror-data.csv
-data/external/ror/ror_orgs.csv
-data/external/ror/ror_names.csv
+coding/registries/ror/*.csv
 # Python
 __pycache__/
 *.egg-info/

@@ -37,8 +37,8 @@ PIPELINE_PUNCT = re.compile(r"""[.,;:'"!?()\[\]{}/\\\-_@#$%^&*+=<>|~`]""")
 
 
 def pipeline_key(s):
-    """The pipeline's lookup key (rulebook 3.6; docs/notes_from_pipeline.md): lower case, accents removed, the listed
-    punctuation deleted (not replaced by a space), spaces trimmed and collapsed.
+    """The pipeline's lookup key (rulebook 3.6): lower case, accents removed, the listed punctuation deleted (not
+    replaced by a space), spaces trimmed and collapsed.
     "St. Xavier's College" -> "st xaviers college"."""
     if is_missing(s):
         return ""

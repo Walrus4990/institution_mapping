@@ -1,4 +1,4 @@
-"""ledger.csv: every decision taken by hand (web searches, reviewer, client and human-review decisions).
+"""decisions.csv: every decision taken by hand (web searches, reviewer, client and human-review decisions).
 
 Each row belongs to a batch. Batch `decisions` holds every decision taken since 18 Oct 2026 and is applied by
 stages/apply_decisions.py; the other batches are the passes of 13-17 Oct, replayed by stages/replay/.
@@ -11,12 +11,12 @@ import pandas as pd
 
 @lru_cache(maxsize=None)
 def _read(path):
-    """ledger.csv as text, read once per run."""
+    """decisions.csv as text, read once per run."""
     return pd.read_csv(path, keep_default_na=False, dtype=str)
 
 
 class Ledger:
-    """Read access to ledger.csv by batch."""
+    """Read access to decisions.csv by batch."""
 
     def __init__(self, path):
         self.path = path

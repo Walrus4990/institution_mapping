@@ -5,7 +5,7 @@ rules only: what changed when, and the figures of each version, are in `CHANGELO
 
 Every rule names the code that applies it (**Code:**, a module of `src/institution_mapping/`). Some rules need a
 person's judgement, such as a web search or a choice between candidates. For those, the person records the decision
-in `data/rules/ledger.csv` with its rationale, and the code applies the recorded decision (**Decided by:** a
+in `coding/decisions.csv` with its rationale, and the code applies the recorded decision (**Decided by:** a
 person, step 7). `tests/test_rulebook.py` checks that every **Code:** reference exists and that every rulebook
 section the code cites exists here.
 
@@ -17,7 +17,13 @@ outcome: a ROR ID, a LOCAL ID, NOT_APPLICABLE, NOT_SPECIFIED, type only, or not 
 1.2 A wrong ID is worse than no ID. IF no rule identifies the organisation safely THEN the row is not identified,
 with the reason in `evidence`.
 
-1.3 The same input and the same files in `data/rules/` always give the same output. Code: `pipeline.py`.
+1.3 The same input and the same files in `coding/` always give the same output. Code: `pipeline.py`.
+
+1.4 **The published mapping is the record of every answer coded so far.** The input of a run is: the exports in
+`input/historical_exports/`; every answer of the published mapping in `output/` that is not in them (with its
+learners), so that no answer drops out when an export no longer holds it; and the M&E pipeline's batches at the
+root of `input/`, of which only the answers new under the pipeline key (3.6) are added. An answer leaves the mapping
+only by a recorded decision with target `REMOVE` (9.2). Code: `build_input.py`.
 
 ## 2. Terms
 
@@ -25,7 +31,7 @@ with the reason in `evidence`.
 | --- | --- |
 | user-entered name | The answer as the learner typed it (column `raw_institution`). |
 | learner's country | The country the learner gave (column `country`, ISO 2-letter code). Empty if not given. |
-| ROR | Research Organization Registry, the reference database of organisations. The snapshot used is `data/external/ror/ror_small.zip`. |
+| ROR | Research Organization Registry, the reference database of organisations. The snapshot used is `coding/registries/ror/ror_v2.14_2026-10-06.zip`. |
 | ROR record | One organisation in ROR. Only active records are coded. |
 | ROR ID | The 9-character identifier of a ROR record (e.g. `01r22mr83`). |
 | ROR name | The display name of a ROR record. ROR also stores labels (other languages), aliases and acronyms. |
@@ -36,7 +42,7 @@ with the reason in `evidence`.
 | pipeline key | The answer after the pipeline's lookup normalisation (3.6). |
 | international organisation | An organisation with ROR records in several countries: an international NGO network, a UN or other intergovernmental body, a CGIAR research centre or a company group (6.4). |
 | personal data | An e-mail address, or a phone, ID, passport or student number, given as the answer (step 0). |
-| ledger | `data/rules/ledger.csv`: every decision taken by a person, each with its rationale (section 9). |
+| ledger | `coding/decisions.csv`: every decision taken by a person, each with its rationale (section 9). |
 
 ## 3. Output
 
@@ -87,7 +93,7 @@ Column names do not change. Columns marked **P** are read by the pipeline. Code:
 
 How org_type is set, first match wins:
 1. A teaching-hospital row (6.3) → TEACHING_HOSPITAL.
-2. An org_type recorded by a person for the ID (ledger batches `org_type` and `org_type_17oct`, or `settings.json`
+2. An org_type recorded by a person for the ID (ledger batches `org_type` and `org_type_17oct`, or `coding_rules.json`
    `org_type_overrides`) → that type.
 3. A ROR ID → the first type on the ROR record that maps: education → EDUCATION; healthcare → HOSPITAL; government
    → GOVERNMENT; facility → RESEARCH; nonprofit or company → COMPANY_OR_NGO. IF none maps (only other, funder,
@@ -98,7 +104,7 @@ How org_type is set, first match wins:
    rumah sakit, clinic, medical centre, eye centre, treatment centre, ear care, fistula → HOSPITAL; ministry,
    ministère, department, government, commission, authority, agency, board, badan, direction, judicial,
    coordinating mechanism → GOVERNMENT; research, recherche, investigación → RESEARCH; otherwise COMPANY_OR_NGO.
-5. A not-identified row → from the name by the keyword list in `settings.json` (`name_keywords`, first match:
+5. A not-identified row → from the name by the keyword list in `coding_rules.json` (`name_keywords`, first match:
    teaching hospital; management board, health service commission, ministry; hospital, clinic, medical centre,
    health centre, cancer centre; ministry, authority, agency, council, commission, government, board, bureau,
    department, directorate, district health, health office, county, municipal, local government; university,
@@ -177,7 +183,7 @@ written. The answer is removed IF
 A removed answer gets no row and appears in no file; the run reports only how many were removed. It is not coded,
 even when an e-mail's domain would identify the organisation. Numbers inside a name are not affected, because the
 whole answer must match ("21 September University", "461 NAF Hospital" stay). People's names are not removed: they
-cannot be told apart from organisations named after people. The patterns are `settings.json` `personal_data`, the
+cannot be told apart from organisations named after people. The patterns are `coding_rules.json` `personal_data`, the
 same as the pipeline's. Code: `stages/prepare.py`, `core/personal_data.py`.
 
 **Step 1 – Clean.** HTML decoded, `&` → "and", spaces collapsed, dots, commas and spaces at the end dropped, lower
@@ -233,7 +239,7 @@ coded name. These are: the listed phrases (none, n/a, nil, no, nothing, no affil
 self-employed, freelance, independent researcher or consultant, consultant, private practice, petty business,
 unemployed, retired, job seeker and the like, in several languages: `stages/non_institutions.py` `NA_EXACT`,
 `NA_PATTERNS`); the answers a person judged so (ledger batch `na_judged_13oct`); sentences such as "I am not in an
-institution" or "I have no organisation" (`settings.json` `not_applicable_patterns`); and an answer without an ID
+institution" or "I have no organisation" (`coding_rules.json` `not_applicable_patterns`); and an answer without an ID
 that contains "not affiliated", "no affiliation" or "unaffiliated". A keyword in such an answer ("organization")
 does not give it a type. A real organisation is never NOT_APPLICABLE. Code: `stages/non_institutions.py`
 (`classify`), `stages/rules_engine.py` (`generic_answers`, `decide_all`), `stages/finalise.py` (`open_rows`).
@@ -241,14 +247,14 @@ does not give it a type. A real organisation is never NOT_APPLICABLE. Code: `sta
 4.2 **NOT_SPECIFIED.** IF the answer implies an organisation but does not name it THEN org_type NOT_SPECIFIED, no
 ID, no coded name. These are: the listed answers (roles such as student and scholar; kinds such as institution,
 organization, research, public, private, academic; "other", "yes", "unsure", "confidential", "not available"; codes
-and junk such as "x", "test", "gg": `stages/non_institutions.py` `NS_EXACT`, and `settings.json` `generic_exact`:
+and junk such as "x", "test", "gg": `stages/non_institutions.py` `NS_EXACT`, and `coding_rules.json` `generic_exact`:
 university, education, school, faculty of science and the like, TVET, college of agriculture …); an answer of
 punctuation or digits only (`NS_PATTERNS`); a bare country name. A person decides the same for other roles,
 sectors, bare place names, people's names, and faculty or department names without their university (step 7).
 Code: `stages/non_institutions.py` (`classify`), `stages/rules_engine.py` (`generic_exact`).
 
 4.3 **Type only.** IF the answer is only a kind of organisation (hospital, private, public, government or general
-hospital, teaching hospital, government, gov, govt, NGO, pharmacy, consultancy: `settings.json`
+hospital, teaching hospital, government, gov, govt, NGO, pharmacy, consultancy: `coding_rules.json`
 `generic_keep_type_no_name`) THEN no ID, no coded name, org_type = that kind, rule TYPE. A named organisation that
 is not an academic institution gets its type from the keyword list (3.3 point 5) and goes on to step 5, unless ROR
 may hold it (its acronym, or all its distinctive words in a ROR name of the learner's country); IF no later step
@@ -258,7 +264,7 @@ identifies it THEN it is not identified with that type. Code: `stages/non_instit
 **Step 5 – Rules for the remaining spellings (rules engine and typo pass).** Applied to rows not yet decided, in this
 order. Code: `stages/rules_engine.py` (`Engine.RULES`, in this order), `stages/typo_pass.py`,
 `stages/replay/word_order.py`.
-1. Named organisation clusters: the spellings of one organisation listed in `settings.json` `name_clusters` get its
+1. Named organisation clusters: the spellings of one organisation listed in `coding_rules.json` `name_clusters` get its
    ROR record, or its LOCAL ID (section 7).
 2. A ministry of health named without its country → the learner's country's ministry (6.5).
 3. An NHS body named by a learner in the United Kingdom → National Health Service (10.1).
@@ -324,7 +330,8 @@ Helpers for the search: `tools/check_against_ledger.py`, `tools/ror_candidates.p
 5. The run stops IF a row breaks one of: a rule code outside 3.5; a not-identified row without an UNC code, or an
    UNC code on a decided row; an ID without a ROR or LOCAL code, or such a code without an ID; a ROR code on a LOCAL
    ID or the reverse; `id_kind` or `ror_url` not matching the ID; a coded name on a NOT_APPLICABLE, NOT_SPECIFIED or
-   type-only row; two answers of one group (3.6) with different codes.
+   type-only row; two answers of one group (3.6) with different codes; a LOCAL ID whose name is the name of a
+   ROR record in its country, or a not-identified answer that is the name of a LOCAL ID in its country (7.6).
 6. Personal data: the step 0 patterns run again on every text cell of the mapping and of every sheet (ROR IDs,
    LOCAL IDs and dates excepted); IF any matches THEN the run stops.
 
@@ -349,15 +356,15 @@ Code: `stages/exact_names.py`, `stages/contained_names.py`, `stages/rules_engine
   answers; names made only of generic and descriptive words ("College of Agriculture", "European University",
   "Southwest University"). The word lists are `core/text.py` `SPECIFIC_GENERIC`, `SPECIFIC_DESCRIPTIVE`, and
   `NGO_GENERIC` for NGO and company names (association, foundation, society, network, services, company …).
-- **International organisation:** a record listed in `settings.json` `international` (intergovernmental bodies,
+- **International organisation:** a record listed in `coding_rules.json` `international` (intergovernmental bodies,
   online universities, named NGOs), or a ROR nonprofit or company record that is not also an education or
   healthcare record, followed by 6.4.
-- **Country exception:** a record that `settings.json` `country_exceptions` allows for the learner's country (10.1).
+- **Country exception:** a record that `coding_rules.json` `country_exceptions` allows for the learner's country (10.1).
 - **Recorded decision:** a decision whose rationale cites rule 5.2 (step 7).
 
 Never abroad, whatever the name: a close spelling (step 5 is in-country only); a one-word answer (acronym, short
 name) or a generic name coded to an NGO or company record, unless that record was checked by a person
-(`settings.json` `abroad_checked`); a government body (an answer naming a ministry or agency without a country
+(`coding_rules.json` `abroad_checked`); a government body (an answer naming a ministry or agency without a country
 means the learner's own country's body, 6.5). Code: `core/text.py` (`specific`), `stages/rules_engine.py`
 (`allowed`, `checked_abroad`, `exact_name`), `stages/apply_decisions.py` (`ror_outcome`).
 
@@ -397,7 +404,7 @@ centres and hubs are coded to the organisation that runs them, also when it is i
 
 6.2 **Campuses and colleges in another town** keep their name on the parent's ID: "<ROR name> – <Town>
 College/Campus" (e.g. "Rwanda Polytechnic – Musanze College"). The town is a city of a ROR record in the country, or
-one of `settings.json` `known_places`, and not the parent's own city; a campus in the parent's own town rolls up
+one of `coding_rules.json` `known_places`, and not the parent's own city; a campus in the parent's own town rolls up
 (6.1). A university's branch campus in another country is its own institution (its own ROR record or LOCAL ID).
 Code: `stages/assemble.py` (`unit_name`).
 
@@ -423,7 +430,7 @@ of its country offices or one of its programmes:
   (7.3).
 - No parent is added (3.2).
 - The records of each organisation and the record that stands for it are listed, with the reason, in
-  `data/rules/international_networks.csv` (built by `tools/make_networks.py`); an organisation not in the list is
+  `coding/registries/international_networks.csv` (built by `tools/make_networks.py`); an organisation not in the list is
   decided the same way by a person (step 7).
 - Not one organisation, so not covered: national Red Cross and Red Crescent societies (each its own ID); a
   separately registered national affiliate without its own ROR record (its own LOCAL ID).
@@ -454,7 +461,7 @@ without its own ROR record carries the council's ROR ID with its own name, like 
 
 6.7 **Organisations run by an NGO.** IF an organisation (a hospital or clinic) is run by an NGO AND has no ROR record
 of its own THEN it keeps its own LOCAL ID; IF the NGO has a ROR record THEN the NGO's ROR ID, followed by the NGO's
-own ROR parents, goes in `ror_parent_ids` of its rows. The pairs are listed in `data/rules/local_parents.csv` (name,
+own ROR parents, goes in `ror_parent_ids` of its rows. The pairs are listed in `coding/registries/local_parents.csv` (name,
 country, the NGO's ROR ID, reason). Code: `stages/finalise.py` (`parent_ids`).
 
 ## 7. LOCAL IDs
@@ -474,10 +481,26 @@ active in several countries keeps one LOCAL ID in every country (ledger `org_cou
 empty). Code: `core/register.py`, `stages/apply_decisions.py`.
 
 7.4 **Name.** The organisation's own current name from its website or the official source: the full name, not an
-acronym.
+acronym. A LOCAL name never equals the name of a ROR record in the same country: IF the organisation shares its name
+with one THEN its town is added ("St. Mary's Hospital, Mumias").
+
+7.6 **ROR and LOCAL IDs are used together.** The two registries are searched together, so that an organisation
+gets the same ID however it is reached:
+- IF an answer that no rule and no person has decided is the current or former name of exactly one active LOCAL ID
+  in the learner's country (or of an international one, 7.3) THEN that LOCAL ID (rule code LOCAL).
+- IF a LOCAL ID in use has the current or former name of exactly one active ROR record in its country THEN the
+  organisation is in ROR (7.4): its rows move to that ROR record and the LOCAL ID is retired (7.5), automatically.
+  This happens when ROR adds an organisation that had a LOCAL ID.
+- The run stops IF a LOCAL ID in use has the name of several ROR records in its country, or IF a not-identified
+  answer is the name of a LOCAL ID in its country, unless a person decided it is ambiguous (UNC-AMBIGUOUS). A person
+  then compares the LOCAL ID's source with the ROR records (city, website) and records which it is; IF the evidence
+  does not tell THEN the answer is not identified as ambiguous (5.4).
+
+Code: `core/register.py` (`names_in`), `stages/apply_decisions.py` (`retire_locals_in_ror`, `code_local_names`),
+`stages/finalise.py` (`registry_conflicts`).
 
 7.5 **Numbering and retirement.** LOCAL IDs are numbered from LOCAL-0001 and are permanent. The register
-`data/rules/local_ids.csv` holds the ID, name, former names, the organisation's country, status (active or
+`coding/registries/local_ids.csv` holds the ID, name, former names, the organisation's country, status (active or
 retired), what replaced a retired ID and why, and the source. A new ID is the highest number ever issued + 1. A LOCAL
 ID is retired (decided by a person) when the organisation turns out to have a ROR record, or when it duplicates an
 older LOCAL ID (same organisation, whatever the spelling, word order, renaming, or acronym versus full name). Its
@@ -508,7 +531,7 @@ capitals keep (or get) their capitals (aiims → AIIMS); small words inside a na
 ## 9. Decisions taken by a person
 
 9.1 **The ledger.** Every decision taken by a person (web search results with their sources, reviewer, client and
-human-review decisions) is a row of `data/rules/ledger.csv`, keyed by user-entered name and learner's country, with
+human-review decisions) is a row of `coding/decisions.csv`, keyed by user-entered name and learner's country, with
 its rationale. Each row belongs to a batch: batch `decisions` holds every new decision; the other batches are the
 decision passes of 13-17 Oct 2026, applied by `stages/replay/` with the conventions of their day. The workbook's
 research log lists every row. Code: `core/ledger.py`.
@@ -517,10 +540,11 @@ research log lists every row. Code: `core/ledger.py`.
 `source`, `note`, `rationale_type`, `rationale`, `extra`, and optionally `rule_code` and `evidence_text`.
 - `target`: a ROR ID; `TH:<ROR ID>` (teaching hospital on its university's record, `name` required); `LOCAL`
   (`name` required, `org_country` = the organisation's country, `*` for an international organisation); `NS`; `NA`;
-  `TYPE:<org_type>`; `UNC` (stays not identified, the reason in `note`).
+  `TYPE:<org_type>`; `UNC` (stays not identified, the reason in `note`); `REMOVE` (the answer leaves the mapping,
+  1.4).
 - An org_type for every row of an ID is batch `org_type` (`target` = the ID).
 
-9.3 **How decisions are applied**, in ledger order, then 3.6 and 6.4:
+9.3 **How decisions are applied**, in ledger order, then rules 7.6, 3.6 and 6.4:
 - A decision is refused and reported (`OUT_DIR/decisions_report.csv`), never half-applied, IF it has no rationale;
   OR the row is already decided and `extra` does not say `override`; OR it names a ROR record abroad that 5.2 does
   not allow; OR it is `LOCAL` or `TH:` without a name; OR the ROR record is not active.
@@ -535,7 +559,7 @@ answers.
 
 ## 10. Rule settings for named organisations
 
-10.1 **Settings.** These rules name organisations and are set in `data/rules/settings.json`:
+10.1 **Settings.** These rules name organisations and are set in `coding/coding_rules.json`:
 - `international`: records used for learners in any country (5.2, 6.4): WHO, Africa CDC, UNICEF, UNDP, HealthNet
   TPO, University of the People, WorldQuant (University) and International Open University.
 - `country_exceptions`: UNISA (University of South Africa) is also used for learners in Eswatini.

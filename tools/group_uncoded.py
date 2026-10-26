@@ -1,7 +1,7 @@
 """Before the web search (rulebook step 7): group the uncoded rows so that similar answers are searched together.
 Usage: python tools/group_uncoded.py MAPPING_FINAL_CSV LEDGER_CSV CANDIDATES_CSV OUT_CSV [SKIP_PAIRS_CSV]
   MAPPING_FINAL_CSV  mapping_final.csv of a run
-  LEDGER_CSV         data/rules/ledger.csv: rows already decided for this name and country are left out
+  LEDGER_CSV         coding/decisions.csv: rows already decided for this name and country are left out
   CANDIDATES_CSV     output of tools/ror_candidates.py for the same rows (ROR candidates in the learner's country)
   SKIP_PAIRS_CSV     optional: raw_institution,country pairs to leave out (e.g. the rows of an earlier mapping)
 Groups, in this order:

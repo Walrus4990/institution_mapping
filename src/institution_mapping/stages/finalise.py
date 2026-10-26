@@ -22,7 +22,7 @@ import pandas as pd
 
 from ..core.personal_data import personal_data_in_table
 from ..core.ror import Ror
-from ..core.text import same_answer_groups, strip_accents, words
+from ..core.text import key, same_answer_groups, strip_accents, words
 from .rule_codes import DESCRIPTION, evidence, rule_code
 
 COLUMNS = [
@@ -145,8 +145,35 @@ def same_answer_conflicts(m):
     return differs.reindex(groups).fillna(False).values
 
 
-def check(m):
-    """Stop the run on a row that breaks the rulebook's consistency rules, listing the rows (rulebook 3.4-3.6, 8.9)."""
+def registry_conflicts(m, ror, reg):
+    """Rule 7.6: ROR and the LOCAL register are used together. Returns two row masks:
+    rows on a LOCAL ID whose current or former name is the name of an active ROR record in the same country, and
+    not-identified rows whose answer is the name of a LOCAL ID in their country (unless decided UNC-AMBIGUOUS)."""
+    n = ror.names
+    n = n[n.ror_id.isin(ror.active) & (n.name_kind != "acronym")]
+    ror_keys = {(key(name), ror.cc(rid)) for rid, name in zip(n.ror_id, n.name)}
+    act = reg.df[reg.df.status == "active"]
+    dup = {
+        r.local_id
+        for r in act.itertuples(index=False)
+        for x in [r.name] + [y for y in r.other_names.split(" | ") if y]
+        if (key(x), r.country) in ror_keys
+    }
+    on_dup = m.institution_id.isin(dup)
+    names = {}
+    open_local = []
+    for r in m.itertuples(index=False):
+        if r.status != "uncoded" or r.rule == "UNC-AMBIGUOUS":
+            open_local.append(False)
+            continue
+        if r.country not in names:
+            names[r.country] = reg.names_in(r.country)
+        open_local.append(key(r.raw_institution) in names[r.country])
+    return on_dup, pd.Series(open_local, index=m.index)
+
+
+def check(m, ror, reg):
+    """Stop the run on a row that breaks the rulebook's consistency rules, listing the rows (rulebook step 8)."""
     kind = m.institution_id.map(lambda x: "" if not x else ("LOCAL" if x.startswith("LOCAL-") else "ROR"))
     url = m.apply(lambda r: f"https://ror.org/{r.institution_id}" if r.id_kind == "ROR" else "", axis=1)
     checks = {
@@ -162,6 +189,9 @@ def check(m):
         "NA/NS/TYPE row with a coded name": m.rule.isin(["NA", "NS", "TYPE"]) & (m.canonical_name != ""),
         "same answer (rule 3.6) with different codes": same_answer_conflicts(m),
     }
+    on_dup, open_local = registry_conflicts(m, ror, reg)
+    checks["LOCAL ID with the name of a ROR record in its country (rule 7.6)"] = on_dup
+    checks["not identified, but the name of a LOCAL ID in its country (rule 7.6)"] = open_local
     bad = {k: m.index[v].tolist()[:10] for k, v in checks.items() if v.any()}
     for k, v in checks.items():
         if v.any():
@@ -192,14 +222,14 @@ def run(ctx):
     m["evidence"] = m.rule.map(evidence)
     names = o.display_name
     m["rule"] = [rule_code(r, names) for r in m.itertuples(index=False)]
-    local_parents = pd.read_csv(ctx.r("local_parents.csv"), dtype=str, keep_default_na=False)
+    local_parents = pd.read_csv(ctx.registry("local_parents.csv"), dtype=str, keep_default_na=False)
     parent_ids(m, ror, ctx.register(), local_parents)
     for recorded, col in (("rule_code", "rule"), ("evidence_text", "evidence")):
         if recorded in m:
             k = m[recorded] != ""
             m.loc[k, col] = m.loc[k, recorded]
     m["rule_description"] = m.rule.map(DESCRIPTION)
-    check(m)
+    check(m, ror, ctx.register())
     assert set(m.status) <= set(STATUS_OUT), set(m.status) - set(STATUS_OUT)
     m["status"] = m.status.map(STATUS_OUT)
     hits = personal_data_in_table(m[COLUMNS], ctx.settings["personal_data"], "mapping")

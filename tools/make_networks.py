@@ -1,9 +1,10 @@
-"""Build data/rules/international_networks.csv: the ROR records of one international organisation (NGO network, UN body,
-CGIAR centre, company group) and the record that stands for the whole organisation (rulebook 6.4, client 22 Oct 2026).
+"""Build coding/registries/international_networks.csv: the ROR records of one international organisation (NGO
+network, UN body, CGIAR centre, company group) and the record that stands for the whole organisation (rulebook
+6.4, client 22 Oct 2026).
 Members = active ROR records of the same organisation in other countries (name pattern only; parent links are not used,
 because they also lead to universities and hospitals of the same network).
 
-Usage: python tools/make_networks.py ROR_DIR data/rules/international_networks.csv
+Usage: python tools/make_networks.py ROR_DIR coding/registries/international_networks.csv
 """
 
 import sys

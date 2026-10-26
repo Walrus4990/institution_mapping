@@ -1,7 +1,7 @@
 """T1: a run's workbook equals tests/reference/reference_output.xlsx (the output of this code version) cell for cell.
 
 Needs a run (IM_RUN_DIR). After an intended change of the output, `python -m institution_mapping release` replaces the
-reference; the changed rows are listed in the release's changes log (reports/).
+reference; the changed rows are listed in the release's changes log (docs/releases/).
 """
 
 import sys
