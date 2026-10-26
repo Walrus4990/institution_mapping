@@ -11,7 +11,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 PACKAGE = REPO / "src" / "institution_mapping"
-RULEBOOK = (REPO / "RULEBOOK.md").read_text(encoding="utf-8")
+RULEBOOK = (REPO / "coding" / "RULEBOOK.md").read_text(encoding="utf-8")
 
 
 def rulebook_sections():
@@ -71,4 +71,4 @@ def cited_sections():
 
 @pytest.mark.parametrize(("file", "citation"), cited_sections())
 def test_cited_section_exists(file, citation):
-    assert citation in rulebook_sections(), f"{file} cites {citation}, which is not in RULEBOOK.md"
+    assert citation in rulebook_sections(), f"{file} cites {citation}, which is not in coding/RULEBOOK.md"

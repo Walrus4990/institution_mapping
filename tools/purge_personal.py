@@ -1,5 +1,5 @@
 """Delete rows holding personal data (rulebook step 0 patterns) from every CSV/XLSX under the given folders.
-Usage: python tools/purge_personal.py data/rules/settings.json FOLDER...   (step 0 clean-up of stored files)
+Usage: python tools/purge_personal.py coding/coding_rules.json FOLDER...   (step 0 clean-up of stored files)
 Prints only file names and counts, never the rows removed.
 """
 

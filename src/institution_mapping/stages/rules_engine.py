@@ -4,7 +4,7 @@ The engine runs twice: first on the spellings the reviewer decided on 14 Oct (le
 validate the rules against the reviewer (work/validation_result.csv), then on every open spelling.
 Inputs it decides: the fuzzy-stage spellings, the named organisations stage 4 typed by keyword, and the spellings
 stage 3 matched in some of their countries only (work/engine_input.csv).
-Reads  work/ outputs of stages 1-5, settings.json, the research views written from the ledger (research.csv,
+Reads  work/ outputs of stages 1-5, coding_rules.json, the research views written from the ledger (research.csv,
        research_deepdive.csv, decisions_expected.csv) and the LOCAL register
 Writes work/engine_input.csv, work/validation_engine.csv, work/validation_result.csv, work/full_engine.csv:
        clean, country, id_kind, institution_id, canonical_name, org_type, rule, pending, suggestion_id
@@ -168,7 +168,7 @@ class Engine:
         return self.country_exception(i, cc)
 
     def country_exception(self, i, cc):
-        """True if settings.json lets learners of this country use this foreign record."""
+        """True if coding_rules.json lets learners of this country use this foreign record."""
         return any(i == e["ror_id"] and cc in e["countries"] for e in self.S["country_exceptions"])
 
     def tidy(self, clean):

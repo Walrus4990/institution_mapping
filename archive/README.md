@@ -2,14 +2,13 @@
 
 Kept for history and provenance only. Nothing here is read by the code.
 
-Rule (25 Oct 2026): the repository keeps the current version and the one before it. Files of older versions are moved
-to `archive/old/`, which is git-ignored; they stay in the git history (initial commit `9cb70ca`).
+Rule: the repository keeps the current version and the one before it. Files of older versions go to `archive/old/`,
+which is git-ignored; they stay in the git history.
 
-| Folder / file | What it is | Replaced by |
+| File | What it is | Replaced by |
 |---|---|---|
-| `v23/RULEBOOK_v23.md` | The v23 rulebook. | `RULEBOOK.md` |
-| `v23/reference_output_v23.xlsx` | The v23 delivered mapping (T1 reference of the v23 code). | `tests/reference/reference_output.xlsx`, `output/` |
-| `v23/changes_log_v23.csv` | v22 rows whose ID or status changed in v23. | `reports/changes_log_v24.csv` |
-| `v23/institution_mapping_final_diff.csv` | v23 development diff (`tools/compare_workbooks.py` output). | – |
-| `v23/org_type_conflicts_v23.csv`, `v23/review_suggested_rows_v23.csv`, `v23/case_variants_different_codes.csv` | v23 review logs (client decisions of 21–22 Oct, recorded in the ledger). | `ledger.csv` |
-| `old/` (git-ignored) | v20–v22: rulebook v20, the 14–17 Oct decision files, generators, register snapshots, stale outputs, v21/v22 test diffs, the 19 Oct review logs. Every decision in them is in `data/rules/ledger.csv`. | `data/rules/ledger.csv`, `data/rules/local_ids.csv` |
+| `v25/changes_log_v25.csv` | the rows v25 changed from v24 | `docs/releases/changes_log_v26.csv` |
+| `v25/codes_to_check_v24.csv` | the judgement calls put to the person in the loop, with their answers (applied in v25) | `coding/decisions.csv` (ledger `D05637`) |
+| `v25/QA_REPORT_v24.md` | the v24 QA of code, rules and mapping, with the questions and answers | `coding/RULEBOOK.md`, `CHANGELOG.md` |
+| `v25/notes_from_pipeline.md` | the notes exchanged with the M&E pipeline team (23 Oct 2026; acted on in v24) | `HIL.md` |
+| `old/` (git-ignored) | v24 and earlier: the v23 files, the v24 changes log and outcome lists, `extra_rows_v23.csv` (5 answers of the v23 input, now carried by the published mapping), v20-v22 decision files and generators | `coding/decisions.csv`, `coding/registries/local_ids.csv`, `output/` |

@@ -21,7 +21,7 @@ the institution mapping decides:
   are left uncoded, with the reason written down.
 
 Most answers are decided by fixed rules: the same answer always gets the same code. The rules are in
-`RULEBOOK.md`. The rest need a person: a web search, or a judgement where reasonable people could disagree. Every
+`coding/RULEBOOK.md`. The rest need a person: a web search, or a judgement where reasonable people could disagree. Every
 such decision is written down with its reason and source, so it is never asked twice.
 
 ## The cycle, step by step
@@ -29,18 +29,19 @@ such decision is written down with its reason and source, so it is never asked t
 ### 1. You deposit the new answers
 
 When the M&E pipeline produces a list of institution answers it could not find in the mapping, save it in this
-folder of the repository:
+folder of the repository, directly in the folder (not in a subfolder):
 
-**`data/raw/pipeline_feedback/`**
+**`input/`**
 
 - Name it `unmapped_institutions_YYYY-MM-DD.xlsx`, with the date it was produced (e.g.
   `unmapped_institutions_2026-11-02.xlsx`). The name must start exactly like this, or it will not be read.
 - It needs three columns, as in the earlier file: `raw institution`, `country` (two-letter code such as `KE`),
   `learners`.
-- Keep the earlier files in the folder; do not delete or edit them. Answers already seen are recognised and not
-  counted twice.
+- An earlier batch may still be there: leave it. The operator's release removes it once its answers are in the
+  published mapping, which keeps every answer ever coded. Answers already seen are recognised and not counted
+  twice.
 
-New exports from the client's Moodle go in `data/raw/client/`, replacing the old file of the same name.
+New Moodle exports go in `input/historical_exports/`, replacing the old file of the same name.
 
 On GitHub: open the folder, choose **Add file → Upload files**, drag the file in, and choose **Commit changes**.
 
@@ -96,7 +97,7 @@ recorded as **client decisions**, with your wording as the reason, and the mappi
 
 The operator may also ask about a **rule** rather than a single answer, for example "should every faculty named
 without its university be NOT_SPECIFIED?". A rule change applies to all answers, old and new; it is written into
-`RULEBOOK.md` and listed in `CHANGELOG.md`.
+`coding/RULEBOOK.md` and listed in `CHANGELOG.md`.
 
 ### 5. You collect the final file and share it
 
@@ -111,24 +112,24 @@ columns, or edit the file by hand. Corrections go through step 4, so they are ke
 
 The **read me** sheet explains every column and code. The version number is its first line (e.g. "Institution
 mapping – v25"). A new version number means that at least one answer was added or coded differently. What changed
-is in `CHANGELOG.md`, and the changed rows are listed in `reports/changes_log_vNN.csv`.
+is in `CHANGELOG.md`, and the changed rows are listed in `docs/releases/changes_log_vNN.csv`.
 
 ## Where everything is
 
 | What | Where |
 |---|---|
-| New answers from the M&E pipeline (you put them here) | `data/raw/pipeline_feedback/` |
-| New Moodle exports from the client (you put them here) | `data/raw/client/` |
+| New answers from the M&E pipeline (you put them here) | `input/` |
+| New Moodle exports (you put them here) | `input/historical_exports/` |
 | Judgement calls for you to answer | `docs/qa/codes_to_check_vNN.csv` |
 | The final mapping to share with the M&E pipeline | `output/institution_mapping_YYYY-MM-DD.xlsx` |
-| What changed in each version | `CHANGELOG.md`, `reports/changes_log_vNN.csv` |
-| The rules | `RULEBOOK.md` |
-| Every decision taken by a person, with its reason | `data/rules/ledger.csv` (also the **research log** sheet of the final file) |
-| Notes exchanged with the M&E pipeline team | `docs/notes_from_pipeline.md` |
+| What changed in each version | `CHANGELOG.md`, `docs/releases/changes_log_vNN.csv` |
+| The rules | `coding/RULEBOOK.md` |
+| Every decision taken by a person, with its reason | `coding/decisions.csv` (also the **research log** sheet of the final file) |
+| The lists of organisations and codes: ROR and the LOCAL IDs | `coding/registries/` |
 
 ## What you never need to do
 
 - Run code or install anything.
-- Edit `data/rules/` or the code: the operator records your decisions there.
+- Edit `coding/` or the code: the operator records your decisions there.
 - Remove personal data from the pipeline's file: the mapping does this before anything is saved.
 - Check that ROR codes exist: the code accepts only active ROR records and refuses a decision without a reason.

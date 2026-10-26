@@ -1,7 +1,7 @@
 """Before any web search: which answers of a raw-names file are already decided, or already searched?
 Usage: python tools/check_against_ledger.py RAW_NAMES_CSV LEDGER_CSV [MAPPING_FINAL_CSV] OUT_CSV
   RAW_NAMES_CSV      columns 'raw institution', 'country', 'learners' (as IN_DIR/raw.csv)
-  LEDGER_CSV         data/rules/ledger.csv
+  LEDGER_CSV         coding/decisions.csv
   MAPPING_FINAL_CSV  optional: mapping_final.csv of a run on this file, to list only rows that ended uncoded
 Each row gets `ledger_status`:
   same_country   a decision for this user-entered name (or its cleaned spelling) and country exists: do NOT search

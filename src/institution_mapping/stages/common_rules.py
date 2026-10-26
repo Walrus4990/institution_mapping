@@ -15,7 +15,7 @@ class KeywordTypes:
         self.patterns = settings["name_keywords"]
 
     def type(self, text):
-        """org_type from the keyword lists in settings.json, '' if none fits."""
+        """org_type from the keyword lists in coding_rules.json, '' if none fits."""
         t = key(text)
         return next((typ for pat, typ in self.patterns if re.search(pat, t)), "")
 

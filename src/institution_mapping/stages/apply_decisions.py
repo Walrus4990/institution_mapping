@@ -1,7 +1,7 @@
 """Applies the decisions recorded in ledger batch `decisions`, then rules 3.6 and 6.4.
 
 This is the one way to add a decision (rulebook step 7): a web search, a review or a client decision becomes a row
-of ledger.csv in batch `decisions` (see tools/add_decisions.py). The replay stages apply the passes of 16-17 Oct
+of decisions.csv in batch `decisions` (see tools/add_decisions.py). The replay stages apply the passes of 16-17 Oct
 with their own conventions and take no new decisions.
 
 A decision row: raw_institution, country, target, name, org_type, org_country, source/note, rationale_type,
@@ -17,7 +17,7 @@ Safeguards (a decision that fails one is refused and reported in decisions_repor
   - it needs a rationale (rationale_type other than 'none recorded'): a source, a rule, or a named client decision;
   - it applies only to a row that is still uncoded, unless extra contains 'override' (a deliberate correction);
   - a ROR record in another country than the learner's is refused unless rule 5.2 allows it (an international
-    organisation in settings.json, a ROR nonprofit or company record, or "rule 5.2" in the rationale);
+    organisation in coding_rules.json, a ROR nonprofit or company record, or "rule 5.2" in the rationale);
   - a LOCAL decision reuses the organisation's existing LOCAL ID (register lookup by name and country).
 """
 
@@ -28,7 +28,7 @@ import pandas as pd
 from ..core.org_types import type_from_name
 from ..core.ror import Ror
 from ..core.table import coded_lookups, ensure_columns, id_fields, set_row
-from ..core.text import pipeline_key, same_answer_groups
+from ..core.text import key, pipeline_key, same_answer_groups
 
 DEFAULT_CODE = {"NS": "NS", "NA": "NA", "UNC": "UNC-NOTFOUND", "LOCAL": "LOCAL"}
 OUTCOME = [
@@ -192,6 +192,42 @@ class Decisions:
         self.note(r, "applied")
 
 
+def code_local_names(m, reg, typ):
+    """Rulebook 7.6: a not-identified answer that no person has decided, and that is the current or former name of
+    exactly one active LOCAL ID in the learner's country, gets that ID: ROR and the LOCAL register are searched
+    together. Returns the number of rows coded."""
+    names, n = {}, 0
+    todo = m[
+        (m.status == "uncoded")
+        & (m.institution_id == "")
+        & (m.decision_applied == "")
+        & ~m.org_type.isin(["NOT_APPLICABLE", "NOT_SPECIFIED"])
+    ]
+    for i, r in todo.iterrows():
+        if r.country not in names:
+            names[r.country] = reg.names_in(r.country)
+        ids = names[r.country].get(key(r.raw_institution), set())
+        if len(ids) != 1:
+            continue
+        lid = next(iter(ids))
+        name = reg.df.loc[reg.df.local_id == lid, "name"].iloc[0]
+        rule = f"rule 7.6: the name of LOCAL ID {lid} ({name}) in the learner's country"
+        set_row(
+            m,
+            i,
+            **id_fields(lid),
+            canonical_name=name,
+            status="final",
+            org_type=typ.get(lid) or type_from_name(name),
+            rule=rule,
+            rule_code="LOCAL",
+            evidence_text=rule,
+            decision_applied="local name",
+        )
+        n += 1
+    return n
+
+
 def code_same_answers(m):
     """Rulebook 3.6: answers in one country that clean to the same text or have the same pipeline key are the same
     answer. An open row (uncoded or suggested) takes the outcome of its decided twins IF they agree on one ID (or,
@@ -276,9 +312,10 @@ def run(ctx):
     decisions = Decisions(m, ror, reg, set(ctx.settings["international"]["ror_ids"]))
     for _, r in d.iterrows():
         decisions.apply(r)
+    print("rule 7.6 answers coded to the LOCAL ID of their name:", code_local_names(m, reg, decisions.typ))
     print("rule 3.6 same-answer twins coded:", code_same_answers(m))
-    if os.path.exists(ctx.r("international_networks.csv")):
-        net = pd.read_csv(ctx.r("international_networks.csv"), dtype=str, keep_default_na=False)
+    if os.path.exists(ctx.registry("international_networks.csv")):
+        net = pd.read_csv(ctx.registry("international_networks.csv"), dtype=str, keep_default_na=False)
         print("rule 6.4 international organisations:", roll_up_networks(m, net, ror, decisions.canon), "rows moved")
     reg.save()
     ctx.write(__name__, m)

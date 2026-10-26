@@ -51,9 +51,10 @@ distinct operators. All other modules rank A or B.
 
 - Layout: `src/` package (PyPA), code / data / docs / tests / reports separated (Wilson et al., "Good enough
   practices in scientific computing"; Noble, "A quick guide to organizing computational biology projects"),
-  `data/raw` kept as received and `data/external` for third-party data (Cookiecutter Data Science).
+  `input/` for what people bring, `coding/` for what the code codes with (rules, decisions and the ROR and LOCAL
+  registries side by side), `output/` for the one deliverable (Cookiecutter Data Science, adapted).
 - One entry point (`python -m institution_mapping`), one list of stages (`pipeline.STAGES`), one context object for
   paths (`pipeline.Run`), so no stage hard-codes a file location.
 - README for orientation (what, quick start, map of the repository); history in `CHANGELOG.md` (Keep a Changelog);
-  the rules in `RULEBOOK.md`.
+  the rules in `coding/RULEBOOK.md`.
 - Automated checks: ruff (lint and format), radon (complexity, maintainability), interrogate (docstrings), pytest.

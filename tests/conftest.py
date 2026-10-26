@@ -1,5 +1,5 @@
-"""Shared fixtures. Tests that need a run set IM_RUN_DIR (a run's OUT_DIR) and IM_ROR_DIR (the unzipped ROR snapshot);
-without them they are skipped. See README.md, "Testing"."""
+"""Shared fixtures. Tests that need a run set IM_RUN_DIR (a run's OUT_DIR); the ROR snapshot is the one that run
+unzipped (OUT_DIR/work/ror) unless IM_ROR_DIR names another. Without IM_RUN_DIR they are skipped (README, "Testing")."""
 
 import json
 import os
@@ -7,12 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from institution_mapping.pipeline import RULES
+from institution_mapping.pipeline import CODING
 
 
 @pytest.fixture(scope="session")
 def settings():
-    return json.loads((RULES / "settings.json").read_text(encoding="utf-8"))
+    return json.loads((CODING / "coding_rules.json").read_text(encoding="utf-8"))
 
 
 def _env_dir(name):
@@ -28,5 +28,5 @@ def run_dir():
 
 
 @pytest.fixture(scope="session")
-def ror_dir():
-    return _env_dir("IM_ROR_DIR")
+def ror_dir(run_dir):
+    return Path(os.environ.get("IM_ROR_DIR") or run_dir / "work" / "ror")

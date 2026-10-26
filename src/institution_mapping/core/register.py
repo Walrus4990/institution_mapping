@@ -48,6 +48,16 @@ class Register:
         self.new.append(dict(local_id=lid, name=name, country=cc, source=source))
         return lid
 
+    def names_in(self, cc):
+        """{name key: {active LOCAL IDs}} for country cc, current and former names; IDs without a country
+        (international organisations, rule 7.3) count in every country."""
+        out = {}
+        act = self.df[(self.df.status == "active") & self.df.country.isin([cc, ""])]
+        for r in act.itertuples(index=False):
+            for n in [r.name] + [x for x in r.other_names.split(" | ") if x]:
+                out.setdefault(key(n), set()).add(r.local_id)
+        return out
+
     def status(self, lid):
         """active or retired."""
         return self.df.loc[self._row(lid), "status"].iloc[0]

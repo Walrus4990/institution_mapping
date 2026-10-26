@@ -297,7 +297,7 @@
  ],
  "_known_places": "R1: towns of named colleges/campuses that ROR lists no organisation in (extend as needed)",
  "_org_type_map": "moved to common.ROR_TYPE (one copy for all scripts)",
- "_decision_overrides": "moved to ledger.csv (batch overrides_14oct): they are case decisions, not rules",
+ "_decision_overrides": "moved to decisions.csv (batch overrides_14oct): they are case decisions, not rules",
  "personal_data": {
   "_rule": "rulebook step 0 (22 Oct 2026): an answer is removed before coding IF it contains an e-mail address, OR it is only digits and separators with 6+ digits, OR it is 1-3 letters followed by 6+ digits. Same patterns as the pipeline (ADR institution_coding, decision 9).",
   "email_anywhere": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",

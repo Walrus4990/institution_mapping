@@ -9,7 +9,7 @@ import shutil
 import pandas as pd
 import pytest
 
-from institution_mapping.pipeline import RULES, Run
+from institution_mapping.pipeline import CODING, Run
 from institution_mapping.stages import apply_decisions
 
 
@@ -136,14 +136,14 @@ CASES = [  # (id, decision, expected result)
 @pytest.fixture(scope="module")
 def applied(run_dir, ror_dir, tmp_path_factory):
     ctx = Run(None, ror_dir, tmp_path_factory.mktemp("decisions"))
-    shutil.copytree(RULES, ctx.rules)
+    shutil.copytree(CODING, ctx.coding)
     shutil.copyfile(
         Run(None, None, run_dir).previous_mapping("apply_decisions"), ctx.previous_mapping("apply_decisions")
     )
-    ledger = pd.read_csv(ctx.r("ledger.csv"), keep_default_na=False, dtype=str)
+    ledger = pd.read_csv(ctx.c("decisions.csv"), keep_default_na=False, dtype=str)
     ledger = ledger[ledger.batch != "decisions"]  # only the test's own decisions
     test_rows = [decision(i, ledger.columns, **d) for i, d, _ in CASES]
-    pd.concat([ledger, pd.DataFrame(test_rows)]).to_csv(ctx.r("ledger.csv"), index=False)
+    pd.concat([ledger, pd.DataFrame(test_rows)]).to_csv(ctx.c("decisions.csv"), index=False)
     apply_decisions.run(ctx)
     report = pd.read_csv(ctx.o("decisions_report.csv"), keep_default_na=False, dtype=str).set_index("id")
     m = pd.read_csv(ctx.mapping("apply_decisions"), keep_default_na=False, dtype=str)

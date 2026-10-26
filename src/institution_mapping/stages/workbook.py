@@ -1,7 +1,7 @@
 """The delivered workbook (OUT/institution_mapping_final.xlsx).
 
 Sheets: read me (counts as live formulas over the mapping sheet, and what every column and code means), mapping,
-organisations (one row per ID), local IDs (in use), retired local IDs, research log (every decision in ledger.csv).
+organisations (one row per ID), local IDs (in use), retired local IDs, research log (every decision in decisions.csv).
 The run stops before saving if any sheet holds personal data (rulebook step 8, point 6).
 """
 
@@ -87,7 +87,7 @@ OTHER_SHEETS = [
     ("retired local IDs", "LOCAL IDs no longer used, what replaced them and why. Their numbers are never reused."),
     (
         "research log",
-        "Every decision taken by hand, from ledger.csv: web searches (with source), reviewer, client and "
+        "Every decision taken by hand, from decisions.csv: web searches (with source), reviewer, client and "
         "human-review decisions. One row per decision: date, batch (the pass it was taken in), the "
         "user-entered name and country (or the cleaned spelling for 14-15 Oct research), the decision, "
         "and what it rests on (rationale_type: source, rule, client decision, reviewer decision, searched "
@@ -253,7 +253,7 @@ def add_sheet(wb, name, df):
 def run(ctx):
     m = ctx.read_previous(__name__, dtype=str)
     m["learners"] = m.learners.astype(int)
-    register = pd.read_csv(ctx.r("local_ids.csv"), keep_default_na=False, dtype=str)
+    register = pd.read_csv(ctx.registry("local_ids.csv"), keep_default_na=False, dtype=str)
     coded = m[m.institution_id != ""]
     sheets = {
         "mapping": m,
