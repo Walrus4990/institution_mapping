@@ -86,3 +86,56 @@ def test_remove_decision(tmp_path, monkeypatch):
     ).to_csv(coding / "decisions.csv", index=False)
     monkeypatch.setattr(build_input, "CODING", coding)
     assert build_input.removed_answers() == {("A", "KE")}
+
+
+class FakeRor:
+    """The parts of core.ror.Ror that rule 7.6 uses."""
+
+    def __init__(self, records):
+        self.records = records  # {ror_id: (name, country)}
+        self.active = set(records)
+        self.names = pd.DataFrame(
+            [(rid, name, "display") for rid, (name, _) in records.items()], columns=["ror_id", "name", "name_kind"]
+        )
+
+    def cc(self, rid):
+        return self.records[rid][1]
+
+    def name(self, rid):
+        return self.records[rid][0]
+
+    def org_type(self, rid):
+        return "HOSPITAL"
+
+
+def test_retire_locals_in_ror(tmp_path):
+    from institution_mapping.stages.apply_decisions import retire_locals_in_ror
+
+    reg = register(tmp_path)
+    m = mapping(
+        [
+            dict(
+                raw_institution="Mater",
+                country="KE",
+                institution_id="LOCAL-0001",
+                id_kind="LOCAL",
+                status="final",
+                org_type="HOSPITAL",
+            )
+        ]
+    )
+    # one ROR record with LOCAL-0001's former name in Kenya: the rows move, the LOCAL ID is retired
+    moved = retire_locals_in_ror(m, reg, FakeRor({"0aaaaaa01": ("Mater Misericordiae Hospital", "KE")}))
+    assert moved == {"LOCAL-0001": "0aaaaaa01"}
+    assert m.at[0, "institution_id"] == "0aaaaaa01" and m.at[0, "id_kind"] == "ROR"
+    assert reg.status("LOCAL-0001") == "retired" and reg.replaced_by("LOCAL-0001") == "0aaaaaa01"
+
+
+def test_several_ror_records_are_not_switched(tmp_path):
+    from institution_mapping.stages.apply_decisions import retire_locals_in_ror
+
+    reg = register(tmp_path)
+    m = mapping([dict(raw_institution="Mater", country="KE", institution_id="LOCAL-0001", status="final")])
+    two = FakeRor({"0aaaaaa01": ("Mater Hospital", "KE"), "0aaaaaa02": ("Mater Hospital", "KE")})
+    assert retire_locals_in_ror(m, reg, two) == {}  # left for the stop in stage finalise
+    assert m.at[0, "institution_id"] == "LOCAL-0001"

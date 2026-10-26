@@ -192,6 +192,49 @@ class Decisions:
         self.note(r, "applied")
 
 
+def ror_names_in(ror):
+    """{(name key, country): {active ROR IDs}} over display names, labels and aliases."""
+    n = ror.names
+    n = n[n.ror_id.isin(ror.active) & (n.name_kind != "acronym")]
+    out = {}
+    for rid, name in zip(n.ror_id, n.name):
+        out.setdefault((key(name), ror.cc(rid)), set()).add(rid)
+    return out
+
+
+def retire_locals_in_ror(m, reg, ror):
+    """Rulebook 7.6: a LOCAL ID in use whose current or former name is the name of exactly one active ROR record in its
+    country is that organisation (a LOCAL ID only stands in for an organisation without a ROR record, and no LOCAL
+    name equals a ROR name in its country, 7.4): its rows move to the ROR record and the LOCAL ID is retired. A name
+    held by several ROR records is left for the check in stage finalise. Returns {LOCAL ID: ROR ID}."""
+    names = ror_names_in(ror)
+    act = reg.df[(reg.df.status == "active") & reg.df.local_id.isin(set(m.institution_id)) & (reg.df.country != "")]
+    moved = {}
+    for r in act.itertuples(index=False):
+        hits = set().union(
+            *(names.get((key(x), r.country), set()) for x in [r.name] + [y for y in r.other_names.split(" | ") if y])
+        )
+        if len(hits) != 1:
+            continue
+        rid = hits.pop()
+        rule = f"rule 7.6: {r.local_id} ({r.name}) is in ROR as {ror.name(rid)}; the LOCAL ID is retired"
+        for i in m.index[m.institution_id == r.local_id]:
+            set_row(
+                m,
+                i,
+                **id_fields(rid),
+                canonical_name=ror.name(rid),
+                rule=rule,
+                rule_code="ROR-SEARCH",
+                evidence_text=rule,
+            )
+            if m.at[i, "org_type"] != "TEACHING_HOSPITAL":
+                m.at[i, "org_type"] = ror.org_type(rid) or m.at[i, "org_type"]
+        reg.retire(r.local_id, rid, "organisation is in ROR (rule 7.6)")
+        moved[r.local_id] = rid
+    return moved
+
+
 def code_local_names(m, reg, typ):
     """Rulebook 7.6: a not-identified answer that no person has decided, and that is the current or former name of
     exactly one active LOCAL ID in the learner's country, gets that ID: ROR and the LOCAL register are searched
@@ -312,6 +355,7 @@ def run(ctx):
     decisions = Decisions(m, ror, reg, set(ctx.settings["international"]["ror_ids"]))
     for _, r in d.iterrows():
         decisions.apply(r)
+    print("rule 7.6 LOCAL IDs in ROR, retired:", retire_locals_in_ror(m, reg, ror))
     print("rule 7.6 answers coded to the LOCAL ID of their name:", code_local_names(m, reg, decisions.typ))
     print("rule 3.6 same-answer twins coded:", code_same_answers(m))
     if os.path.exists(ctx.registry("international_networks.csv")):

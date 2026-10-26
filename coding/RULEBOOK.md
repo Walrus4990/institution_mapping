@@ -481,18 +481,23 @@ active in several countries keeps one LOCAL ID in every country (ledger `org_cou
 empty). Code: `core/register.py`, `stages/apply_decisions.py`.
 
 7.4 **Name.** The organisation's own current name from its website or the official source: the full name, not an
-acronym.
+acronym. A LOCAL name never equals the name of a ROR record in the same country: IF the organisation shares its name
+with one THEN its town is added ("St. Mary's Hospital, Mumias").
 
 7.6 **ROR and LOCAL IDs are used together.** The two registries are searched together, so that an organisation
 gets the same ID however it is reached:
 - IF an answer that no rule and no person has decided is the current or former name of exactly one active LOCAL ID
   in the learner's country (or of an international one, 7.3) THEN that LOCAL ID (rule code LOCAL).
-- The run stops IF a LOCAL ID in use has the name of an active ROR record in its country (the organisation is in
-  ROR: its rows go to the ROR ID and the LOCAL ID is retired, 7.5), or IF a not-identified answer is the name of a
-  LOCAL ID in its country, unless a person decided it is ambiguous (UNC-AMBIGUOUS).
+- IF a LOCAL ID in use has the current or former name of exactly one active ROR record in its country THEN the
+  organisation is in ROR (7.4): its rows move to that ROR record and the LOCAL ID is retired (7.5), automatically.
+  This happens when ROR adds an organisation that had a LOCAL ID.
+- The run stops IF a LOCAL ID in use has the name of several ROR records in its country, or IF a not-identified
+  answer is the name of a LOCAL ID in its country, unless a person decided it is ambiguous (UNC-AMBIGUOUS). A person
+  then compares the LOCAL ID's source with the ROR records (city, website) and records which it is; IF the evidence
+  does not tell THEN the answer is not identified as ambiguous (5.4).
 
-Code: `core/register.py` (`names_in`), `stages/apply_decisions.py` (`code_local_names`), `stages/finalise.py`
-(`registry_conflicts`).
+Code: `core/register.py` (`names_in`), `stages/apply_decisions.py` (`retire_locals_in_ror`, `code_local_names`),
+`stages/finalise.py` (`registry_conflicts`).
 
 7.5 **Numbering and retirement.** LOCAL IDs are numbered from LOCAL-0001 and are permanent. The register
 `coding/registries/local_ids.csv` holds the ID, name, former names, the organisation's country, status (active or

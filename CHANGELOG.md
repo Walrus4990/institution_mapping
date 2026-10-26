@@ -15,9 +15,12 @@ evidence text.
 
 Added
 - Rule 7.6: the ROR snapshot and the LOCAL register are used together. An answer that no rule and no person has
-  decided, and that is the name of exactly one LOCAL ID in the learner's country, gets that ID. The run stops if a
-  LOCAL ID in use has the name of a ROR record in its country, or if a not-identified answer is the name of a
-  LOCAL ID in its country (unless a person decided it is ambiguous).
+  decided, and that is the name of exactly one LOCAL ID in the learner's country, gets that ID. A LOCAL ID in use
+  whose name is the name of exactly one ROR record in its country (the organisation has joined ROR) moves to that
+  record and is retired, automatically. The run stops if the name fits several ROR records, or if a not-identified
+  answer is the name of a LOCAL ID in its country (unless a person decided it is ambiguous).
+- Rule 7.4: a LOCAL name never equals a ROR name in its country; the town is added when they share a name.
+- `docs/TODO.md` item 3: the learner's city from the M&E pipeline, as evidence between same-name organisations.
 - Rule 1.4: the published mapping is the record of every answer coded so far. The input of a run carries forward
   every answer of the published mapping that is no longer in the exports, so answers no longer drop out. An answer
   leaves the mapping only by a decision with the new target `REMOVE`.
