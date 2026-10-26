@@ -4,7 +4,13 @@ What changed between versions of the mapping and of the code. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): newest first; each version says what was added, changed or
 removed. Rule numbers refer to `RULEBOOK.md`; ledger IDs (`Dnnnnn`) to `data/rules/ledger.csv`.
 
-## v24.1 – client review and rulebook (25 Oct 2026)
+Version numbers: every release in which a row of the mapping is added or changes its coding gets the next whole
+number (v24, v25, …). `output/` holds only the latest workbook, named with the date of its run; earlier versions are
+in the git history.
+
+## v25 – client review and rulebook (25 Oct 2026)
+
+9 rows differ from v24 (`reports/changes_log_v25.csv`): 7 change their coding, 2 only their evidence text.
 
 Changed
 - `RULEBOOK.md` holds the rules only, each with the code that applies it (**Code:** lines; `tests/test_rulebook.py`

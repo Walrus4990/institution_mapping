@@ -10,8 +10,10 @@ from . import build_input, pipeline
 
 def release(out_dir, date):
     """Copy a run's results into the repository: the LOCAL register (IDs issued by the run become permanent,
-    rulebook 7.5), the workbook (output/) and the regression reference (tests/reference/)."""
+    rulebook 7.5), the workbook (output/ holds only the latest one) and the regression reference (tests/reference/)."""
     out = pipeline.Run(None, None, Path(out_dir).resolve())
+    for old in (pipeline.REPO / "output").glob("institution_mapping_*.xlsx"):
+        old.unlink()  # one deliverable: the previous version is in the git history
     workbook = out.o("institution_mapping_final.xlsx")
     targets = [
         (out.r("local_ids.csv"), pipeline.RULES / "local_ids.csv"),

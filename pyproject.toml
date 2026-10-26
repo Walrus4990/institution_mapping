@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "institution_mapping"
-version = "24"
+version = "25"
 description = "Maps the institution names learners typed to ROR IDs, LOCAL IDs and an org_type"
 requires-python = ">=3.10"
 dependencies = ["pandas>=2.0", "openpyxl>=3.1"]

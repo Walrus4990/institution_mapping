@@ -8,7 +8,7 @@ cannot be identified safely stays "not identified", with the reason recorded.
 
 The result is the workbook `output/institution_mapping_YYYY-MM-DD.xlsx`; the data pipeline reads its `mapping` sheet.
 The rules are in [`RULEBOOK.md`](RULEBOOK.md), what changed between versions in [`CHANGELOG.md`](CHANGELOG.md).
-Current version: v24 (25 Oct 2026): 11,163 answers, 22,086 learners.
+Current version: v25 (25 Oct 2026): 11,163 answers, 22,086 learners.
 
 ## Quick start
 
@@ -133,7 +133,10 @@ python tools/compare_workbooks.py /tmp/im/out/institution_mapping_final.xlsx tes
 python -m institution_mapping release /tmp/im/out      # register -> data/rules/, workbook -> output/ and tests/reference/
 ```
 
-Then add the version to `CHANGELOG.md`, set `VERSION` in `src/institution_mapping/__init__.py` and commit.
+`output/` holds one workbook only: `release` replaces the previous one (it stays in the git history). IF a row was
+added or changed its coding THEN the release gets the next version number: set `VERSION` in
+`src/institution_mapping/__init__.py` before the run (it is the workbook's title), add the version to
+`CHANGELOG.md` and list the changed rows in `reports/changes_log_vNN.csv`. Then commit.
 
 ## Testing and code quality
 
