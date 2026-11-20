@@ -392,6 +392,10 @@ candidate is left:
 5. With a ROR ID.
 6. The one named first.
 
+A university and its teaching hospital named together are one organisation, coded as the teaching hospital alone
+(6.3): its own ROR record IF it has one (e.g. "UoN / KNH" (KE) → Kenyatta National Hospital), ELSE the university's
+ID with the teaching hospital's coded name.
+
 Evidence: "two organisations named; coded X (<the test that decided>); not coded: Y". Code:
 `stages/contained_names.py` (sends the answer to step 7), `stages/apply_decisions.py`.
 
@@ -573,9 +577,15 @@ order, with the reason and the alternative:
    names a church, a mission or an NGO: part of its owner, or its own organisation?
 4. `two organisations`: rule 5.5 chose one of two organisations named.
 
-Rows a person has decided already (a client or human-review decision) are left out. The person in the loop answers
-each row (HIL.md step 4), in the chat with the operator AI or in the spreadsheet; the answer is recorded as a client
-decision (9.2), with the person's words as the rationale. Code: `judgement_calls.py` (`draft`, `this_round`).
+Rows a person has decided already (a client or human-review decision) are left out. Each row also carries the rules
+its proposal rests on and its precedent: the organisations the answer may name, with the number of answers coded to
+each, how answers sharing its distinctive words were coded, the decisions a person took on such answers, and the ROR
+links between these organisations (`precedents`). The proposal put to the person is the code the rulebook gives,
+which may differ from the run's code; it is consistent with the precedent, or says why not. One row is put at a time.
+The person in the loop (on the client path, the client) answers each row (HIL.md step 4), in the chat or in the
+spreadsheet; the answer is recorded as a client decision (9.2), with the person's words as the rationale. An answer
+that departs from the rulebook or from the precedent for every such answer is a rule change, made in this rulebook,
+not a decision for one row. Code: `judgement_calls.py` (`draft`, `this_round`), `precedents.py` (`Precedents`).
 
 9.6 **A client session's decisions.** A client's session (11.8) records its decisions in its own decisions file,
 `input/decisions_<date>_<file>.csv`, in the ledger's columns and numbered `<file name>-0001`, ... A run applies the

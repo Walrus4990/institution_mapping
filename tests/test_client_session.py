@@ -131,3 +131,48 @@ def test_the_sheet_is_coded_again_with_the_session_mapping(tmp_path):
     out = (tmp_path / "survey_coded.csv").read_text(encoding="utf-8-sig").splitlines()
     assert out[1].endswith("Brand New Institute,LOCAL-9999,no,coded")
     assert "session mapping: session.xlsx" in (tmp_path / "survey_coding_log.txt").read_text(encoding="utf-8")
+
+
+class FakeRorIndex:
+    """ROR candidates by acronym, as search.RorIndex.candidates gives them."""
+
+    orgs = pd.DataFrame({"display_name": ["Kenyatta National Hospital"]}, index=["053sj8m08"])
+
+    def candidates(self, raw, cc):
+        return {"053sj8m08": (90, "acronym KNH")} if "KNH" in raw and cc == "KE" else {}
+
+
+def test_precedents_show_the_organisations_earlier_codes_and_ror_links():
+    from institution_mapping.precedents import Precedents
+
+    columns = ["raw_institution", "country", "institution_id", "canonical_name", "status", "org_type"]
+    done = "coding complete"
+    m = pd.DataFrame(
+        [
+            ["Kenyatta National Hospital", "KE", "053sj8m08", "Kenyatta National Hospital", done, "HOSPITAL"],
+            ["KNH Nairobi", "KE", "053sj8m08", "Kenyatta National Hospital", done, "HOSPITAL"],
+            ["University of Nairobi", "KE", "02y9nww90", "University of Nairobi", done, "EDUCATION"],
+            ["Nairobi Hospital", "KE", "", "", "not identified", "HOSPITAL"],
+        ],
+        columns=columns,
+    )
+    led = ledger_rows(["D00001"]).assign(
+        raw_institution="KNH staff",
+        rationale_type="client decision",
+        target="053sj8m08",
+        rationale="the client: the hospital",
+    )
+    orgs = pd.DataFrame({"ror_id": ["053sj8m08", "02y9nww90"], "parent_ids": ["", ""]})
+    p = Precedents(m, led, orgs, FakeRorIndex())
+    found = p.organisations("UoN / KNH", "KE", proposed="02y9nww90")
+    assert found == [
+        ("02y9nww90", "University of Nairobi", "proposed", 1, 1),
+        ("053sj8m08", "Kenyatta National Hospital", "acronym KNH", 2, 2),
+    ]
+    text = "\n".join(p.report("UoN / KNH", "KE", "02y9nww90"))
+    assert "'knh' in KE: 1 answers" in text and "no ROR link between these organisations" in text
+    assert "decided by a person: 'KNH staff' (KE) -> 053sj8m08 [client decision]" in text
+    orgs.loc[1, "parent_ids"] = "053sj8m08"
+    assert "053sj8m08 is a ROR parent of 02y9nww90" in Precedents(m, led, orgs, FakeRorIndex()).summary(
+        "UoN / KNH", "KE", "02y9nww90"
+    )

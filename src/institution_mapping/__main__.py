@@ -1,5 +1,8 @@
-"""Command line: python -m institution_mapping COMMAND (see README.md). The operator's commands: build-input, run,
-worklist, judgement-calls, take-in, release; the client path's (rulebook 11): code-sheet, submit, save-key."""
+"""Command line: python -m institution_mapping COMMAND (see README.md).
+
+The operator's commands: build-input, run, worklist, judgement-calls, precedents, take-in, release; the client path's
+(rulebook 11): code-sheet, submit, save-key.
+"""
 
 import argparse
 import datetime
@@ -8,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import build_input, changes, code_sheet, judgement_calls, pipeline, submit, worklist
+from . import build_input, changes, code_sheet, judgement_calls, pipeline, precedents, submit, worklist
 from .core.ledger import decision_files, take_in
 
 
@@ -74,6 +77,11 @@ def operator_commands(sub):
     )
     j.add_argument("out_dir")
     j.add_argument("--all", action="store_true", help="every row, not only the new or changed ones")
+    q = sub.add_parser("precedents", help="how similar answers were coded before, for a judgement call (rule 9.5)")
+    q.add_argument("out_dir", help="a run's folder (for the ROR links), or - for none")
+    q.add_argument("answer")
+    q.add_argument("country", nargs="?", default="")
+    q.add_argument("--proposed", default="", help="the ID proposed for the answer")
 
 
 def client_commands(sub):
@@ -100,6 +108,7 @@ def client_commands(sub):
     u.add_argument("list_file", help="the list written by code-sheet: unmapped_institutions_<date>_<file>.xlsx")
     u.add_argument("--run", help="the folder the session ran the mapping into: its new LOCAL IDs go with the list")
     u.add_argument("--check-only", action="store_true", help="only check the list and the key; send nothing")
+    u.add_argument("--note", default="", help="a note to the maintainer for the description (no person's name)")
     u.add_argument("--key-file", default=submit.KEY_FILE, help=f"where the key is saved (default {submit.KEY_FILE})")
     u.add_argument("--repo", default=submit.GITHUB_REPO, help=f"owner/name (default {submit.GITHUB_REPO})")
     k = sub.add_parser("save-key", help="save the key for submit once: from the maintainer's file, or from stdin")
@@ -145,8 +154,9 @@ COMMANDS = {  # command -> function of the parsed arguments; a returned number i
     "worklist": lambda a: worklist.run(a.out_dir),
     "take-in": take_in_decisions,
     "judgement-calls": lambda a: judgement_calls.run(a.out_dir, every_row=a.all),
+    "precedents": lambda a: precedents.run(None if a.out_dir == "-" else a.out_dir, a.answer, a.country, a.proposed),
     "code-sheet": code_a_sheet,
-    "submit": lambda a: submit.submit(a.list_file, a.run, a.key_file, a.repo, check_only=a.check_only),
+    "submit": lambda a: submit.submit(a.list_file, a.run, a.key_file, a.repo, check_only=a.check_only, note=a.note),
     "save-key": lambda a: submit.save_key(a.file, a.key_file, a.repo),
 }
 

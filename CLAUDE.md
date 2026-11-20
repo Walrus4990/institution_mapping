@@ -47,11 +47,16 @@ It adds a list and a decisions file to `input/` and, if the client's session iss
 ### Judgement calls, in the chat (HIL.md step 4)
 1. `python -m institution_mapping judgement-calls OUT_DIR` drafts `OUT_DIR/judgement_calls.csv` (rule 9.5). Read
    it first: drop a flag that is plainly not a judgement call, and add one the code missed.
-2. Go through it with the person in the loop **in the chat**, one call at a time (several at once only if they
-   ask): what the learner typed and their country, the proposed organisation, why it is a judgement call, and the
-   alternative, in plain language with no code terms. Accept any wording: "yes", what to do instead, or a question.
-3. A question is answered (search if needed) before anything is recorded. An answer that changes a rule rather than
-   one row is a rule change: say so and agree it with them first.
+2. Go through it with the person in the loop **in the chat**, one answer per message, never two. Before each, read the
+   rules the row names (`rules`) and its precedent (`precedent`; in full: `precedents OUT_DIR "answer" CC
+   --proposed ID`), and propose the code the rulebook gives (it may differ from the run's code: say so). The message
+   gives, in plain language with no code terms: what the learner typed and their country, the proposal and the rule it
+   follows (with its number), how similar answers were coded before, why consistency matters, and one closed question
+   ("Shall I code it so?"), never an open one.
+3. A question from them is answered (search if needed) before anything is recorded. A correction that departs from
+   the rule or the precedent: say so, and ask whether it is about this answer only or about every answer of this kind;
+   for every answer of this kind it is a rule change, agreed with them and made in the rulebook, not a one-row
+   decision.
 4. Record each answer as a decision in `coding/decisions.csv`, batch `decisions`, `rationale_type`
    `client decision`, the person's words as `rationale` (`extra` `override` where it changes a decided row). Then
    run again from `apply_decisions`.

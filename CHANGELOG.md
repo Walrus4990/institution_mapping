@@ -48,6 +48,14 @@ Added
 - `tools/add_decisions.py`: `--to` (a session's decisions file), `override` as a ninth worksheet field, and the
   rationale types `client decision` and `human-review decision`. The judgement-call draft numbers its rows (`gid`), so
   the tool records the answers from it.
+- Rule 9.5: judgement calls are put one answer per message, as a closed question: the code the rulebook gives, the
+  rule it follows, how similar answers were coded before, and why consistency matters. A correction meant for every
+  answer of its kind is a rule change, not a one-row decision. The draft gains the columns `rules` and `precedent`;
+  `precedents OUT_DIR "answer" CC` shows the organisations an answer may name (with the answers coded to each), how
+  answers sharing its words were coded, a person's earlier decisions on them, and the ROR links between them.
+  `submit --note` passes a client's point on a rule to the maintainer.
+- Rule 5.5: a university and its teaching hospital named together are coded as the teaching hospital (6.3): its own
+  ROR record if it has one ("UoN / KNH" → Kenyatta National Hospital).
 - `LICENSE` (MIT, the code) and README "Licence" (CC BY 4.0, the mapping data; ROR's data is CC0).
 - `docs/trial_data.xlsx`: 20 made-up answers with the flaws of a real export, for trying the client path.
 

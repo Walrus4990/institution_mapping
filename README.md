@@ -169,6 +169,7 @@ src/institution_mapping/      the code (a Python package)
   worklist.py                 after a run: what became of each list's answers, and what is left to search
   search.py                   the search's preparation: decided before?, ROR candidates, groups (used by worklist)
   judgement_calls.py          the draft list of judgement calls (rule 9.5)
+  precedents.py               how similar answers were coded before, for each judgement call (rule 9.5)
   changes.py                  the release's changes log and version check
   build_input.py              the input of a run, from input/ and the published mapping (rule 1.4)
   core/                       shared building blocks
@@ -252,9 +253,11 @@ run's `OUT_DIR/work`, which is quicker when only decisions changed.
 5. Run again (`--from-stage apply_decisions`) and read `OUT_DIR/decisions_report.csv`. A decision is refused without
    a rationale, on a decided row without `override`, for a ROR record abroad that rule 5.2 does not allow, or for
    `LOCAL` without a name. `worklist` again shows what is left.
-6. Draft the judgement calls (rulebook 9.5) and go through them with the person in the loop (`CLAUDE.md`):
+6. Draft the judgement calls (rulebook 9.5) and go through them with the person in the loop, one answer per message
+   (`CLAUDE.md`); `precedents` shows how similar answers were coded before:
    ```
    python -m institution_mapping judgement-calls OUT_DIR
+   python -m institution_mapping precedents OUT_DIR "answer" CC --proposed ID
    ```
 
 ## Releasing

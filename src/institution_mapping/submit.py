@@ -245,8 +245,8 @@ def published_register(gh, base, new, log):
     return text, answer["sha"]
 
 
-def pr_text(t, d, new):
-    """The pull request's description: counts only, no answer text."""
+def pr_text(t, d, new, note=""):
+    """The pull request's description: counts only, no answer text, and the session's note to the maintainer."""
     countries = t.groupby("country").size().sort_values(ascending=False)
     shown = ", ".join(f"{c or 'no country'} {n}" for c, n in countries.head(15).items())
     return (
@@ -257,6 +257,7 @@ def pr_text(t, d, new):
         + "\n\nMerging adds the list and the decisions file to `input/` and the LOCAL IDs to the register. Before the "
         + "next release, `python -m institution_mapping take-in` moves the decisions into `coding/decisions.csv` "
         + "(rulebook 9.6)."
+        + (f"\n\nNote from the session: {note}" if note else "")
     )
 
 
@@ -268,7 +269,7 @@ def put(gh, path, what, content, branch, sha=None):
     call(gh, "PUT", f"/contents/{urllib.parse.quote(path)}", what.lower(), body)
 
 
-def send(gh, pkg, log, check_only=False):
+def send(gh, pkg, log, check_only=False, note=""):
     """Branch, files, pull request (or, with check_only, every check without sending). Returns the pull request's
     web address."""
     repo = call(gh, "GET", "", "checking the key")
@@ -296,12 +297,12 @@ def send(gh, pkg, log, check_only=False):
         "POST",
         "/pulls",
         "opening the pull request",
-        {"title": f"Client list {path.name}", "head": branch, "base": base, "body": pr_text(t, d, new)},
+        {"title": f"Client list {path.name}", "head": branch, "base": base, "body": pr_text(t, d, new, note)},
     )
     return pr["html_url"]
 
 
-def submit(list_file, run_dir=None, key_file=KEY_FILE, repo=GITHUB_REPO, check_only=False, github=None):
+def submit(list_file, run_dir=None, key_file=KEY_FILE, repo=GITHUB_REPO, check_only=False, github=None, note=""):
     """Check the list, the session's decisions and new LOCAL IDs (and the key) and, unless check_only, send them.
     Adds to the coding log beside the list. Returns 0, or 1 if something stopped it (see the log)."""
     path = Path(list_file).resolve()
@@ -317,7 +318,7 @@ def submit(list_file, run_dir=None, key_file=KEY_FILE, repo=GITHUB_REPO, check_o
             raise cs.Stop("the session recorded decisions: give the folder the mapping was run into (--run OUT_DIR)")
         new = new_local_ids(run_dir, log)
         gh = github or GitHub(read_key(key_file), repo)
-        url = send(gh, (path, t, d, new), log, check_only)
+        url = send(gh, (path, t, d, new), log, check_only, note)
         if url:
             log.info("sent: the pull request is %s", url)
         log.info("done")

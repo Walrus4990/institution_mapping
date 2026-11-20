@@ -248,3 +248,11 @@ def test_the_key_is_never_in_the_log(copy):
     key_file.write_text(KEY, encoding="utf-8")
     sm.submit(a_list(copy), key_file=key_file, github=FakeGitHub())
     assert KEY not in log_of(copy)
+
+
+def test_a_note_to_the_maintainer_goes_into_the_description(copy):
+    gh = FakeGitHub()
+    assert sm.submit(a_list(copy), github=gh, note="Should a university with its hospital be the hospital?") == 0
+    assert gh.calls[-1][2]["body"].endswith(
+        "Note from the session: Should a university with its hospital be the hospital?"
+    )

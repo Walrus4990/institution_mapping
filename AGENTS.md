@@ -115,24 +115,47 @@ commands, `COPY` is that copy's folder, `RUN` a folder outside it for the run (f
    ```
    and check `RUN\decisions_report.csv`: every decision should be `applied`. A refused one says why; correct it.
 
-8. **Judgement calls, with the client:**
+8. **Judgement calls, with the client.**
    ```
    python -m institution_mapping judgement-calls "RUN"
    ```
-   writes `RUN\judgement_calls.csv`: the answers with more than one reasonable reading, each with the reason and the
-   alternative. Go through them with the client one at a time: what was typed and the country, the organisation
-   proposed, why it is a judgement call, and the alternative. Accept any answer: "yes", what to do instead, or a
-   question (answer it, searching if needed, before recording anything). Record every answer, "yes" included, with
-   `tools/add_decisions.py`, using `RUN\judgement_calls.csv` in place of the worklist: `RATIONALE_TYPE`
-   `client decision`, the client's words as `NOTE`, and `override` as a ninth field. Then run the last stages again
-   (as in step 7).
+   writes `RUN\judgement_calls.csv`: the answers with more than one reasonable reading, each with the reason, the
+   alternative, the rules that apply (`rules`) and how similar answers were coded before (`precedent`).
+   `python -m institution_mapping precedents "RUN" "ANSWER" CC --proposed ID` shows one answer's precedent in full.
+
+   **Prepare each one before you ask.** Read the rules it names in `coding/RULEBOOK.md` and its precedent, and work
+   out the code the rulebook gives. That is your proposal. It may differ from the code in the draft; if so, say so.
+
+   **Ask about one answer per message, never two.** Each message gives, in plain words:
+   - what the learner typed, and their country;
+   - your proposal, and the rule it follows, with its number ("rule 6.3: a teaching hospital that has its own record
+     is coded to that record");
+   - how similar answers were coded before ("the 4 earlier answers from Kenya that name this hospital are coded to
+     it");
+   - why consistency matters: the same kind of answer gets the same kind of code everywhere, or the mapping cannot be
+     relied on;
+   - one closed question: "Shall I code it so?" Never an open question such as "which should it be?".
+
+   The client confirms or corrects. IF a correction departs from the rule or from the precedent, say so, and ask
+   whether it is about this one answer (they know this case, or can name a source) or about every answer of this kind.
+   About this one answer: record it. About every answer of this kind: that is a rule change, which only the maintainer
+   makes; record the code the rulebook gives, and pass the client's point on in step 10 (`--note`).
+
+   Record every answer, "yes" included, with `tools/add_decisions.py`, using `RUN\judgement_calls.csv` in place of
+   the worklist: `RATIONALE_TYPE` `client decision`, the rule and the client's words as `NOTE`, and `override` as a
+   ninth field. Then run the last stages again (as in step 7).
+
+   Answers that are not judgement calls (for example: searched, not found) are not asked: you report them in step 9.
 
 9. **Give the client their sheet back, fully coded:** code it again with the session's mapping:
    ```
    python -m institution_mapping code-sheet "FILE" --column ... --mapping "RUN\institution_mapping_final.xlsx"
    ```
    (the same options as in step 3). `<file>_coded.xlsx` now holds every answer: coded, or not identified with the
-   reason. Tell the client how many rows are coded and give them the file. Their own file is not changed.
+   reason. Tell the client how many rows are coded and give them the file. Their own file is not changed. Then report
+   the answers that stay not identified, with what was searched for each. If the client knows one of them and can name
+   a source, take it up one answer per message: record a decision with that source (step 7), run again, and code the
+   sheet again.
 
 10. **Send what the session added to the maintainer.**
     - The key: if it is not saved yet, ask the client for the small file with the key that the maintainer sent them,
@@ -140,7 +163,9 @@ commands, `COPY` is that copy's folder, `RUN` a folder outside it for the run (f
       instead, pass it on standard input (`... | python -m institution_mapping save-key`), and never repeat it, write
       it anywhere else or ask for it again. Tell them it is saved and they will not need it again.
     - Send: `python -m institution_mapping submit "LIST" --run "RUN"`. It sends the list, the decisions file and any
-      new LOCAL IDs, and adds what it did to the log. Tell the client it was sent to the maintainer, who adds it to the
+      new LOCAL IDs, and adds what it did to the log. IF the client asked for a rule to change (step 8), add
+      `--note "..."`: the point in one or two sentences, without any person's name; it goes into the description the
+      maintainer reads. Tell the client it was sent to the maintainer, who adds it to the
       mapping for everyone.
     - If it stops because **the published mapping has changed since this session started**, the new LOCAL IDs could
       clash. Do steps 1 and 5 again in a new folder, with the same list and the session's decisions file copied into
