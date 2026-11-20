@@ -42,18 +42,23 @@ class GitHub:
     def __init__(self, key, repo=GITHUB_REPO):
         self.key, self.repo = key, repo
 
+    def headers(self, json_body):
+        """The headers of a call; a call that sends data declares it as JSON (GitHub refuses it otherwise)."""
+        h = {
+            "Authorization": f"Bearer {self.key}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "institution-mapping-submit",
+        }
+        return h | ({"Content-Type": "application/json"} if json_body else {})
+
     def request(self, method, path, body=None):
         """(HTTP status, answer as JSON) of one call; Stop if GitHub cannot be reached."""
         req = urllib.request.Request(
             f"{API}/repos/{self.repo}{path}",
             data=None if body is None else json.dumps(body).encode("utf-8"),
             method=method,
-            headers={
-                "Authorization": f"Bearer {self.key}",
-                "Accept": "application/vnd.github+json",
-                "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "institution-mapping-submit",
-            },
+            headers=self.headers(body is not None),
         )
         try:
             with urllib.request.urlopen(req, timeout=60) as r:

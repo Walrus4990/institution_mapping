@@ -256,3 +256,9 @@ def test_a_note_to_the_maintainer_goes_into_the_description(copy):
     assert gh.calls[-1][2]["body"].endswith(
         "Note from the session: Should a university with its hospital be the hospital?"
     )
+
+
+def test_data_sent_to_github_is_declared_as_json():
+    gh = sm.GitHub(KEY)
+    assert gh.headers(True)["Content-Type"] == "application/json" and "Content-Type" not in gh.headers(False)
+    assert gh.headers(False)["Authorization"] == f"Bearer {KEY}"
