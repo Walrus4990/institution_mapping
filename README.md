@@ -18,15 +18,23 @@ Current version: v26 (26 Oct 2026): 11,163 answers, 22,086 learners.
   in the loop's guide is [`HIL.md`](HIL.md); the operator's steps are below, from "Quick start".
 - **Client path.** You code the institution column of your own spreadsheet with the published mapping, with an AI
   assistant on your computer. Your file stays on your computer. Answers the mapping does not know yet are listed in a
-  separate file, which you send to the maintainer of the mapping; they are coded in its next version.
+  separate file, which the assistant sends to the maintainer of the mapping; they are coded in its next version.
 
 ## Coding your own spreadsheet
 
-**What you need**
-- This repository on your computer: on its GitHub page choose **Code → Download ZIP**, and unzip it. You do not need
-  a GitHub account.
-- Python 3.10 or later, and an AI assistant that can run commands on your computer. The assistant's instructions
-  are in [`AGENTS.md`](AGENTS.md).
+You need an AI assistant that can run programs on your computer, and Python on that computer. You do not need to
+download anything yourself, know this website, or have a GitHub account: the assistant does the technical part.
+
+**Each time**
+1. Open your AI assistant, paste the email you received from the maintainer of the mapping, and attach your file.
+2. Answer its questions. It checks your file first and tells you if anything needs fixing.
+3. You get back a copy of your file with four columns added.
+4. If some answers are new to the mapping, the assistant shows you the list. Tell it if any of them is a person's
+   name; it removes those and sends the rest to the maintainer. They are coded in the next version of the mapping:
+   code your file again then.
+
+The first time, the assistant also saves a key that lets it send that list. The maintainer sends you the key
+separately, as a small file. Keep it to yourself.
 
 **Your file**
 - An Excel workbook (`.xlsx`) or a CSV file. An old `.xls` file: open it in Excel and save it as "Excel Workbook".
@@ -36,18 +44,13 @@ Current version: v26 (26 Oct 2026): 11,163 answers, 22,086 learners.
   an answer is coded only when it means the same organisation in every country.
 - Close the file in Excel before you start.
 
-**What to ask the assistant**, for example: "Open this folder, read AGENTS.md, and code the institution column of
-my file C:\data\survey.xlsx. The institution is in the column Institution, the country in the column Country."
-The assistant checks the file first and tells you if anything needs fixing.
-
 **What you get back**, beside your file (your file itself is not changed):
 - `<file>_coded.xlsx`: a copy with four columns added: `canonical_name` (the organisation's name), `institution_id`
   (a ROR ID such as `02y9nww90`, which you can look up at `https://ror.org/02y9nww90`, or a LOCAL ID such as
   `LOCAL-0494` for an organisation that is not in ROR), `norhed` (`yes` if the organisation is a NORHED partner) and
   `coding_status`.
-- `unmapped_institutions_<date>_<file>.xlsx`, only if some answers are new to the mapping. Look it over and remove any
-  row that is a person's name, then send it to the maintainer of the mapping. When the next version of the mapping is
-  published, download the repository again and code your file again.
+- `unmapped_institutions_<date>_<file>.xlsx`, only if some answers are new to the mapping: the list that is sent to
+  the maintainer.
 - `<file>_coding_log.txt`: what the checks found, for the assistant.
 
 **What `coding_status` means**
@@ -65,6 +68,47 @@ The assistant checks the file first and tells you if anything needs fixing.
 | `no answer` | The cell is empty. |
 
 The rules of the client path are section 11 of [`coding/RULEBOOK.md`](coding/RULEBOOK.md).
+
+## For the maintainer: setting up a client
+
+**Setting up the submit key** (once; renew before it expires). The client's assistant sends its list with a key of
+yours that only works for this repository (rulebook 11.7).
+1. Protect the main branch: on GitHub, this repository's **Settings → Rules → Rulesets → New branch ruleset**. Target
+   the default branch; turn on "Require a pull request before merging" (0 approvals, so you can merge your own),
+   "Restrict deletions" and "Block force pushes"; leave the bypass list empty; set it to Active. Nothing then reaches
+   `main` without a pull request that you merge, also not with the key.
+2. Create the key: your **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new
+   token**. Repository access: only this repository. Permissions: Contents "Read and write", Pull requests "Read and
+   write". Expiration: for example 90 days.
+3. Save the key in a text file `institution_mapping_key.txt` and send it to the client **separately from the email
+   below**, so that it is not pasted into every chat. If it leaks, delete it on the same page and send a new one.
+
+The pull requests appear under your name, with the title "Client list unmapped_institutions_…". Merging one puts the
+list in `input/` for the next run (rulebook 1.4).
+
+**The email to the client.** The client pastes it into their AI assistant each time, so it is written for both:
+
+> Subject: Coding the institution names in your spreadsheets
+>
+> Dear …,
+>
+> You can now code the institution names in your own spreadsheets yourself: for each answer, the organisation's
+> name, its ID and whether it is a NORHED partner.
+>
+> Each time: open your AI assistant (one that can run programs on your computer), paste this whole email into the
+> chat and attach your Excel file. Then answer its questions. It checks your file first and tells you if anything
+> needs fixing; you get back a copy of your file with four columns added.
+>
+> Answers we do not know yet are collected in a short list. The assistant shows it to you and, once you have
+> confirmed that it holds no names of people, sends it to us. We add them to the next version: code your file
+> again then.
+>
+> The first time, the assistant asks for a small key file that lets it send the list to us. We send it to you
+> separately. Please keep it to yourself.
+>
+> For the AI assistant: follow `AGENTS.md` in the public repository https://github.com/Walrus4990/institution_mapping.
+> It tells you how to download the latest version, check and code the file, and send the list. The person does not
+> need to know anything about the repository.
 
 ## Quick start
 
@@ -111,6 +155,7 @@ src/institution_mapping/      the code (a Python package)
   pipeline.py                 the list of stages, in order, and where each reads and writes
   __main__.py                 command line: run, build-input, release, code-sheet
   code_sheet.py               the client path: a spreadsheet coded from the published mapping (rulebook 11)
+  submit.py                   the client path: the list of new answers sent as a pull request (11.7)
   build_input.py              the input of a run, from input/ and the published mapping (rule 1.4)
   core/                       shared building blocks
     text.py                   text keys: cleaning (step 1), pipeline key (3.6), word lists
@@ -151,17 +196,21 @@ run's `OUT/work`, which is quicker when only decisions changed.
 
 ## Coding new answers
 
-1. Put the new pipeline batch at the root of `input/` (a new export in `input/historical_exports/`) and run. Old
+1. Put the new pipeline batch at the root of `input/` (a client's list arrives there when you merge its pull
+   request; a new export goes in `input/historical_exports/`) and run. Old
    answers come out as before: the published mapping carries every earlier answer, the decisions and the register
    every earlier decision and ID.
-2. List what still needs a web search, without repeating a search already done:
+2. See what became of the new answers, and prepare the search for what is left:
    ```
-   python tools/check_against_ledger.py OUT_DIR/work/input/raw.csv coding/decisions.csv OUT_DIR/mapping_final.csv need_search.csv
+   python -m institution_mapping worklist OUT_DIR
    ```
-   `same_country` = already decided; `other_country` = decided for a learner elsewhere, read that first;
-   `not_in_ledger` and uncoded = search it.
-3. Prepare the search: `tools/ror_candidates.py` (ROR candidates per answer), `tools/group_uncoded.py` (similar
-   answers grouped, so one search decides them all), `tools/find_ror.py` (look up ROR records by words).
+   It prints, per list in `input/`, how many answers were coded by rules, by a recorded decision, searched before,
+   or are left to search, and writes `OUT_DIR/worklist.csv`: the answers to search, with ROR candidates in the
+   learner's country, similar answers grouped so that one search decides them all (`cluster`), whether a decision
+   exists for a learner in another country (`ledger_status` `other_country`: read it first), and a row number `gid`.
+   It chains `tools/check_against_ledger.py`, `tools/ror_candidates.py` and `tools/group_uncoded.py`, which still
+   work on their own; `tools/find_ror.py` looks up ROR records by words during the search.
+3. Search the web for each group: "learner's country + answer".
 4. Record each result as a row of `coding/decisions.csv` with `batch` = `decisions` (by hand, or from a short
    worksheet with `tools/add_decisions.py`):
 
@@ -178,8 +227,14 @@ run's `OUT/work`, which is quicker when only decisions changed.
    | `rule_code`, `evidence_text` | optional: as they should appear in the output |
 
    An org_type for all rows of an ID goes in batch `org_type` (`target` = the ID, `org_type`, rationale).
-5. Run again and read `OUT_DIR/decisions_report.csv`. A decision is refused without a rationale, on a decided row
-   without `override`, for a ROR record abroad that rule 5.2 does not allow, or for `LOCAL` without a name.
+   `tools/add_decisions.py OUT_DIR/worklist.csv WORKSHEET ...` reads the worklist's `gid` and `cluster` as they are.
+5. Run again (`--from-stage apply_decisions`) and read `OUT_DIR/decisions_report.csv`. A decision is refused without
+   a rationale, on a decided row without `override`, for a ROR record abroad that rule 5.2 does not allow, or for
+   `LOCAL` without a name. `worklist` again shows what is left.
+6. Draft the judgement calls (rulebook 9.5) and go through them with the person in the loop (`CLAUDE.md`):
+   ```
+   python -m institution_mapping judgement-calls OUT_DIR
+   ```
 
 ## Releasing
 
@@ -189,12 +244,14 @@ python tools/compare_workbooks.py /tmp/im/out/institution_mapping_final.xlsx tes
 python -m institution_mapping release /tmp/im/out      # register -> coding/registries/, workbook -> output/ and tests/reference/
 ```
 
-`output/` holds one workbook only: `release` replaces the previous one, and removes the older pipeline batches from
-`input/` (their answers are in the published mapping; both stay in the git history). IF a row was
-added or changed its coding THEN the release gets the next version number: set `VERSION` in
-`src/institution_mapping/__init__.py` before the run (it is the workbook's title), add the version to
-`CHANGELOG.md` and list the changed rows in `docs/releases/changes_log_vNN.csv` (the previous one goes to the
-archive). Then commit.
+`release` first compares the new workbook with the published one. IF a row was added, removed or coded
+differently THEN the release needs the next version number: set `VERSION` in `src/institution_mapping/__init__.py`
+before the run (it is the workbook's title); `release` stops if the number does not fit what changed. It then
+writes the changed rows to `docs/releases/changes_log_vNN.csv`, moves the previous version's changes log and
+judgement-call list to `archive/vNN-1/` and older archive folders to `archive/old/` (git-ignored). `output/` holds one
+workbook only: `release` replaces the previous one, and removes the older batches from `input/` (their answers are in
+the published mapping; both stay in the git history). Add the version to `CHANGELOG.md`, update `archive/README.md`,
+and commit.
 
 ## Testing and code quality
 

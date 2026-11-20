@@ -18,8 +18,8 @@ Start with `README.md` (repository map, how a run works), `coding/RULEBOOK.md` (
 ## Conventions
 - The output must not change unless a rule or decision is meant to change it. Check with the reference workbook.
 - Any added or changed row is a new version, numbered in sequence (v26, v27; no v26.1): set `VERSION` in
-  `src/institution_mapping/__init__.py`, add a `CHANGELOG.md` entry, list the changed rows in
-  `docs/releases/changes_log_vNN.csv`, then `python -m institution_mapping release OUT_DIR`.
+  `src/institution_mapping/__init__.py` before the run; `release` checks the number, writes
+  `docs/releases/changes_log_vNN.csv` and archives the previous one (see "Releasing" below).
 - `output/` holds one workbook. `archive/` holds only the previous version; older material leaves the repository
   (it stays in the git history).
 - No accumulation of small files: every answer lives in the published mapping (rule 1.4), every person's decision
@@ -28,3 +28,35 @@ Start with `README.md` (repository map, how a run works), `coding/RULEBOOK.md` (
 - Every change of rule goes into `coding/RULEBOOK.md` with its `Code:` line; `tests/test_rulebook.py` checks the
   references both ways.
 - The person in the loop does not run code. Write to them in plain language, with no code terms.
+
+## Procedures
+
+### A new list in `input/` (a client list merged, or a pipeline batch)
+1. Run the mapping (in the background), then `python -m institution_mapping worklist OUT_DIR`.
+2. Search what `OUT_DIR/worklist.csv` lists, one search per cluster; record the results with
+   `tools/add_decisions.py` (README, "Coding new answers"); run again from `apply_decisions`; repeat `worklist`.
+
+### Judgement calls, in the chat (HIL.md step 4)
+1. `python -m institution_mapping judgement-calls OUT_DIR` drafts `OUT_DIR/judgement_calls.csv` (rule 9.5). Read
+   it first: drop a flag that is plainly not a judgement call, and add one the code missed.
+2. Go through it with the person in the loop **in the chat**, one call at a time (several at once only if they
+   ask): what the learner typed and their country, the proposed organisation, why it is a judgement call, and the
+   alternative, in plain language with no code terms. Accept any wording: "yes", what to do instead, or a question.
+3. A question is answered (search if needed) before anything is recorded. An answer that changes a rule rather than
+   one row is a rule change: say so and agree it with them first.
+4. Record each answer as a decision in `coding/decisions.csv`, batch `decisions`, `rationale_type`
+   `client decision`, the person's words as `rationale` (`extra` `override` where it changes a decided row). Then
+   run again from `apply_decisions`.
+5. If they prefer a spreadsheet, copy the draft to `docs/qa/codes_to_check_vNN.csv`; their answers come back in its
+   `answer` column.
+
+### Releasing (step 7)
+The operator AI does all of it; the maintainer only merges the pull request.
+1. IF `worklist` or the decisions changed a row THEN set `VERSION` to the next number before the final run.
+2. Final run; tests with `IM_RUN_DIR`; `tools/compare_workbooks.py` shows every changed cell: check that each change
+   is meant (a decision or a rule change).
+3. `python -m institution_mapping release OUT_DIR`. It stops on a version number that does not fit, and writes the
+   changes log and the archive moves itself.
+4. Add the `CHANGELOG.md` entry (what changed and why, the number of rows) and update `archive/README.md`.
+5. Commit, push, and open a pull request for the maintainer to merge; merging publishes the new mapping. Clients
+   get it the next time they code a file.

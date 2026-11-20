@@ -558,6 +558,23 @@ Code: `stages/apply_decisions.py`.
 9.4 **Human-review case decisions** apply only to the named rows; they are not rules and are never applied to other
 answers.
 
+9.5 **Judgement calls.** After the decisions are applied, code drafts the list of judgement calls
+(`OUT_DIR/judgement_calls.csv`): the coded rows of this round (new, or with another ID or status than in the
+published mapping) that have more than one reasonable reading. Each row gets the first flag that applies, in this
+order, with the reason and the alternative:
+1. `acronym`: coded from an acronym (rule code ROR-ACRONYM, a decision whose evidence names an acronym, or an answer
+   of 2-5 capitals): other organisations may share it.
+2. `abroad`: the organisation's country (in ROR, or in the LOCAL register) is not the learner's, and the ID is not
+   one that is used for learners in any country by rule (5.2, 6.4, 10.1): a programme, network, country office or
+   branch?
+3. `owner`: an organisation run by an NGO (6.7), or a hospital, clinic, college, school or institute whose answer
+   names a church, a mission or an NGO: part of its owner, or its own organisation?
+4. `two organisations`: rule 5.5 chose one of two organisations named.
+
+Rows a person has decided already (a client or human-review decision) are left out. The person in the loop answers
+each row (HIL.md step 4), in the chat with the operator AI or in the spreadsheet; the answer is recorded as a client
+decision (9.2), with the person's words as the rationale. Code: `judgement_calls.py` (`draft`, `this_round`).
+
 ## 10. Rule settings for named organisations
 
 10.1 **Settings.** These rules name organisations and are set in `coding/coding_rules.json`:
@@ -593,7 +610,7 @@ message names that row); OR the institution column has no answers. Problems that
 several sheets (the first is used), no country column, country values not recognised, rows without a country,
 personal data (step 0), and the columns of 11.3 already in the sheet (they are overwritten in the copy). Every
 finding is one line of the log `<file>_coding_log.txt` beside the outputs (`ERROR`, `WARNING` or `INFO`), written for
-the AI assistant; the log holds no answer text. `--check-only` runs the checks alone. Code: `code_sheet.py`
+the AI assistant; the log holds no answer text; sending the list (11.7) adds to it. `--check-only` runs the checks alone. Code: `code_sheet.py`
 (`check`, `open_sheet`, `resolve_countries`).
 
 11.3 **Lookup.** A copy of the sheet, `<file>_coded.xlsx` (or `.csv`), gets four columns: `canonical_name`,
@@ -634,3 +651,14 @@ number of rows of the sheet; a row without a recognised country has an empty cou
 `country needed` rows, and answers already in the mapping (not identified ones included). Step 0 removes e-mail
 addresses and numbers only: the person looks the list over for people's names before sending it. Code:
 `code_sheet.py` (`unmapped_table`, `write_outputs`).
+
+11.7 **Sending the list.** The list goes to the repository as a pull request that adds it to `input/`; the
+maintainer merges it, and the client needs no GitHub account. First the list is checked: its name
+(`unmapped_institutions_<date>_<file>.xlsx`), its three columns, every row in their form (an answer; a two-letter code
+or nothing; a whole number of learners), and no personal data (step 0). A list that fails is not sent. Then the key is
+checked, and that no list of the same name is in `input/` already (it was sent before). A branch
+`client-list/<list name>` (numbered IF it exists) gets the list, and the pull request is opened; its description holds
+counts only, no answer text. The key is a GitHub access key of the maintainer's, limited to this repository (README,
+"Setting up the submit key"). It is saved once on the person's computer, in their own user folder, never in the
+repository folder, and it is never printed or written to the log. `--check-only` checks the list and the key and sends
+nothing. Code: `submit.py` (`check_list`, `send`, `save_key`).

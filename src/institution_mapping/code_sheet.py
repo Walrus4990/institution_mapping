@@ -396,8 +396,7 @@ def write_outputs(job, codes, missing, out, stem, log):
         log.info("every answer was found in the mapping: there is no list to send back")
         return
     t = unmapped_table(missing)
-    safe = re.sub(r"[^A-Za-z0-9_-]+", "_", stem)
-    path = out / f"unmapped_institutions_{datetime.date.today().isoformat()}_{safe}.xlsx"
+    path = out / f"unmapped_institutions_{datetime.date.today().isoformat()}_{safe_stem(stem)}.xlsx"
     t.to_excel(path, sheet_name="unmapped", index=False)
     log.info(
         "answers not in the mapping: %d rows, %d different answers, listed in %s (send this file to the "
@@ -419,13 +418,24 @@ class _Counter(logging.Handler):
         self.n[record.levelname] += 1
 
 
-def open_log(path):
-    """The log for the AI assistant: one line per finding, 'LEVEL message', written anew at each run."""
+def safe_stem(stem):
+    """A file name part with letters, digits, '_' and '-' only: names the list (11.6) and the log (11.2)."""
+    return re.sub(r"[^A-Za-z0-9_-]+", "_", stem)
+
+
+def log_path(folder, stem):
+    """The log beside the outputs: <file>_coding_log.txt. The submit command adds to the same log."""
+    return Path(folder) / f"{safe_stem(stem)}_coding_log.txt"
+
+
+def open_log(path, mode="w"):
+    """The log for the AI assistant: one line per finding, 'LEVEL message'. Written anew by each coding run
+    (mode 'w'); the submit command adds to it (mode 'a')."""
     log = logging.getLogger(LOGGER)
     log.handlers.clear()
     log.setLevel(logging.INFO)
     log.propagate = False
-    handler = logging.FileHandler(path, mode="w", encoding="utf-8")
+    handler = logging.FileHandler(path, mode=mode, encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(levelname)s %(message)s"))
     counter = _Counter()
     log.addHandler(handler)
@@ -433,13 +443,20 @@ def open_log(path):
     return log, counter
 
 
+def close_log(log):
+    """Close the log's file, so that the next command can open it again."""
+    for h in list(log.handlers):
+        h.close()
+        log.removeHandler(h)
+
+
 def run(file, column, country_column=None, sheet=None, header_row=1, out_dir=None, check_only=False):
     """Check the file and, unless check_only, code it. Returns 0, or 1 if a check stopped it (see the log)."""
     path = Path(file).resolve()
     out = Path(out_dir).resolve() if out_dir else path.parent
     out.mkdir(parents=True, exist_ok=True)
-    log_path = out / f"{path.stem}_coding_log.txt"
-    log, counter = open_log(log_path)
+    log_file = log_path(out, path.stem)
+    log, counter = open_log(log_file)
     status = 0
     try:
         log.info("file: %s | %s", path, "checks only" if check_only else "checks and coding")
@@ -456,11 +473,9 @@ def run(file, column, country_column=None, sheet=None, header_row=1, out_dir=Non
         log.error("%s", e)
         status = 1
     finally:
-        for h in list(log.handlers):
-            h.close()
-            log.removeHandler(h)
+        close_log(log)
     print(
         f"{'stopped' if status else 'done'}: {counter.n['ERROR']} errors, {counter.n['WARNING']} warnings. "
-        f"Log: {log_path}"
+        f"Log: {log_file}"
     )
     return status
