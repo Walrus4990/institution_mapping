@@ -23,6 +23,8 @@ OWNER_WORDS = re.compile(
 RUN_BY_KIND = re.compile(r"hospital|clinic|health cent|dispensary|college|school|institute", re.I)
 ACRONYM = re.compile(r"[A-Z][A-Z0-9&.\-]{1,4}")  # a short answer in capitals: KNH, UDSM, MUHAS
 NOT_ROLLED = "its own organisation (its own LOCAL ID)"
+# codes abroad that are a reading of the answer, not its own name: roll-ups, searches, LOCAL IDs (9.5, 2)
+ABROAD_RULES = {"ROR-ROLLUP", "LOCAL-ROLLUP", "ROR-SEARCH", "LOCAL"}
 
 
 def acronym(r):
@@ -36,7 +38,7 @@ def acronym(r):
 def abroad(r, home, international):
     """9.5 (2): coded to an organisation whose country is not the learner's."""
     where = home.get(r.institution_id, "")
-    if r.institution_id and r.country and where and where != r.country and r.institution_id not in international:
+    if r.rule in ABROAD_RULES and r.country and where and where != r.country and r.institution_id not in international:
         return (
             f"the organisation is in {where}, the learner in {r.country} (a programme, network, country office or "
             "branch?); alternative: not identified, or an organisation in the learner's country"

@@ -564,9 +564,10 @@ published mapping) that have more than one reasonable reading. Each row gets the
 order, with the reason and the alternative:
 1. `acronym`: coded from an acronym (rule code ROR-ACRONYM, a decision whose evidence names an acronym, or an answer
    of 2-5 capitals): other organisations may share it.
-2. `abroad`: the organisation's country (in ROR, or in the LOCAL register) is not the learner's, and the ID is not
-   one that is used for learners in any country by rule (5.2, 6.4, 10.1): a programme, network, country office or
-   branch?
+2. `abroad`: the row was rolled up, found by a search or given a LOCAL ID (rule codes ROR-ROLLUP, LOCAL-ROLLUP,
+   ROR-SEARCH, LOCAL), the organisation's country (in ROR, or in the LOCAL register) is not the learner's, and the ID
+   is not one that is used for learners in any country by rule (5.2, 6.4, 10.1): a programme, network, country office
+   or branch? An answer that is the name of an organisation abroad (ROR-EXACT and the like) is not flagged.
 3. `owner`: an organisation run by an NGO (6.7), or a hospital, clinic, college, school or institute whose answer
    names a church, a mission or an NGO: part of its owner, or its own organisation?
 4. `two organisations`: rule 5.5 chose one of two organisations named.

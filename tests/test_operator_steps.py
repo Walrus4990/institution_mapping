@@ -61,6 +61,7 @@ def test_judgement_call_flags():
                 "two organisations named; coded University of Nairobi (EDUCATION); not coded: KNH",
             ],
             ["Makerere University", "UG", "8", "Makerere University", "03dmz0111", "EDUCATION", DONE, "ROR-EXACT"],
+            ["Harvard University", "KE", "2", "Harvard University", "03vek6s52", "EDUCATION", DONE, "ROR-EXACT"],
             ["MIT", "ET", "1", "Mekelle University", "04bpyvy69", "EDUCATION", DONE, "ROR-CLIENT"],
             ["xyz", "KE", "1", "", "", "", "not identified", "UNC-NOTFOUND"],
         ]
@@ -75,7 +76,9 @@ def test_judgement_call_flags():
         "St Mary's Mission Hospital": "owner",
         "Bharatpur Eye Hospital": "owner",
         "UoN and KNH": "two organisations",
-    }  # WHO: international by rule; Makerere: plain; MIT: decided by a person already; xyz: not coded
+    }
+    # not flagged: WHO (international by rule), Makerere (plain), Harvard (its own name), MIT (decided by a person
+    # already), xyz (not coded)
     assert d.columns.tolist() == judgement_calls.COLUMNS and (d.answer == "").all()
     assert "alternative" in d.set_index("raw_institution").at["St Mary's Mission Hospital", "why_check"]
 
