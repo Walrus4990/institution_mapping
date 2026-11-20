@@ -53,7 +53,8 @@ out = out.drop(columns="_pk")
 if MAP:
     f = pd.read_csv(MAP, keep_default_na=False, dtype=str)[["raw_institution", "country", "status", "rule"]]
     out = out.merge(f, on=["raw_institution", "country"], how="left")
-    out["needs_search"] = (out.status == "uncoded") & (out.ledger_status == "not_in_ledger")
+    # not identified (an earlier mapping may say "uncoded")
+    out["needs_search"] = out.status.isin(["uncoded", "not identified"]) & (out.ledger_status == "not_in_ledger")
 out.drop(columns="k").to_csv(OUT, index=False)
 print(
     out.ledger_status.value_counts().to_dict(),

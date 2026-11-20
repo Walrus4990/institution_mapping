@@ -8,6 +8,36 @@ Version numbers: every release in which a row of the mapping is added or changes
 number (v24, v25, …). `output/` holds only the latest workbook, named with the date of its run; earlier versions are
 in the git history.
 
+## Unreleased
+
+The published mapping is unchanged.
+
+Added
+- The client path (rulebook section 11): `python -m institution_mapping code-sheet FILE --column ...` checks a
+  spreadsheet, then adds `canonical_name`, `institution_id`, `norhed` and `coding_status` to a copy of it from the
+  published mapping, and lists the answers the mapping does not know in the format of the pipeline's batches, to go
+  into `input/`. It makes no new code. A log beside the outputs tells the AI assistant what the checks found.
+- Rule 11.5: NORHED is `yes` when the ID is on the NORHED partner list (`core/norhed.py`).
+- `AGENTS.md`: the client path's instructions for an AI assistant, written for a client who knows nothing about
+  the repository (the assistant downloads, installs and runs everything, and is brief with returning clients);
+  `README.md`: the person's guide ("Two ways of working", "Coding your own spreadsheet"), and for the maintainer the
+  submit key's setup and the email to a client.
+- Rule 11.7: `submit` sends the list of new answers as a pull request that adds it to `input/`, with a key of the
+  maintainer's limited to this repository; `save-key` saves the key once in the person's user folder. The client
+  needs no GitHub account.
+- `worklist OUT_DIR`: after a run, what became of the answers of the lists in `input/` (coded by rules, by a
+  decision, searched before, left to search), and the answers to search with ROR candidates and groups, in one file
+  that `tools/add_decisions.py` reads (it chains the three search tools).
+- Rule 9.5: `judgement-calls OUT_DIR` drafts the list of judgement calls (acronyms, organisations abroad, organisations
+  run by a church or an NGO, two organisations named). The operator AI goes through it with the person in the loop in
+  the chat (`CLAUDE.md`, `HIL.md` step 4).
+- `release` compares the new workbook with the published one: it stops if the version number does not fit what
+  changed, writes `docs/releases/changes_log_vNN.csv` and moves the previous version's files to `archive/`.
+
+Fixed
+- `tools/check_against_ledger.py` never marked an answer as needing a search: it looked for the old status label
+  "uncoded".
+
 ## v26 – ROR and LOCAL used together; folders by role (26 Oct 2026)
 
 6 rows differ from v25 (`docs/releases/changes_log_v26.csv`): 4 change their code, 2 only their rule code or

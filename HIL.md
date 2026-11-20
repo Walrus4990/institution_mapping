@@ -67,33 +67,31 @@ the result down with its source: in ROR, confirmed to exist but not in ROR (a LO
 
 ### 4. You make the judgement calls
 
-Some answers have more than one reasonable reading. The operator does not guess: they collect these in a list for
-you, **`docs/qa/codes_to_check_vNN.csv`** (NN is the version number), which opens in Excel. Each row shows:
-
-| Column | What it is |
-|---|---|
-| `raw_institution`, `country` | what the learner typed, and their country |
-| `institution_id`, `coded_name` | the code the operator proposes |
-| `why_check` | why it is a judgement call, and the alternative |
+Some answers have more than one reasonable reading. The operator does not guess: the code drafts a list of these
+judgement calls, and the operator goes through it **with you in the chat**, one at a time. For each, you see what
+the learner typed and their country, the code proposed, and why it is a judgement call, with the alternative.
 
 Typical judgement calls:
 
 - an acronym that fits several organisations ("MIT" from a learner in Ethiopia);
-- a country office of an international NGO that has no ROR record of its own: code it to the NGO or give it its
-  own LOCAL code?
-- a programme or student network run by a university in another country;
+- a country office of an international NGO, or a programme or student network run by a university in another
+  country: code it to that organisation, or not?
 - a hospital or college run by a church, an NGO or a ministry: part of its owner, or an organisation in its own
   right?
 - an answer naming two organisations.
 
-**How to answer:** fill in the first column of each row:
+**How to answer**, in your own words:
 
-- `y` if the proposal is right;
-- what to do instead, in a few words ("use local", "uncoded", "code to X");
-- or a question ("is this the same as the NGO Caritas?"). The operator will look into it and come back to you.
+- "yes" if the proposal is right;
+- what to do instead ("use local", "leave it uncoded", "code it to X");
+- or a question ("is this the same as the NGO Caritas?"). The operator looks into it and comes back to you before
+  anything is recorded.
 
-Save the file and upload it to the same place (step 1 explains how), or send it to the operator. Your answers are
-recorded as **client decisions**, with your wording as the reason, and the mapping is run again.
+Your answers are recorded as **client decisions**, with your wording as the reason, and the mapping is run again.
+
+If you prefer a spreadsheet, ask for one: the same list as **`docs/qa/codes_to_check_vNN.csv`** (NN is the version
+number), which opens in Excel. Write your answer in its first column, `answer`, and upload it to the same place
+(step 1 explains how) or send it to the operator.
 
 The operator may also ask about a **rule** rather than a single answer, for example "should every faculty named
 without its university be NOT_SPECIFIED?". A rule change applies to all answers, old and new; it is written into
@@ -120,7 +118,7 @@ is in `CHANGELOG.md`, and the changed rows are listed in `docs/releases/changes_
 |---|---|
 | New answers from the M&E pipeline (you put them here) | `input/` |
 | New Moodle exports (you put them here) | `input/historical_exports/` |
-| Judgement calls for you to answer | `docs/qa/codes_to_check_vNN.csv` |
+| Judgement calls for you to answer | in the chat with the operator, or `docs/qa/codes_to_check_vNN.csv` |
 | The final mapping to share with the M&E pipeline | `output/institution_mapping_YYYY-MM-DD.xlsx` |
 | What changed in each version | `CHANGELOG.md`, `docs/releases/changes_log_vNN.csv` |
 | The rules | `coding/RULEBOOK.md` |
