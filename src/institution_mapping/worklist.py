@@ -97,8 +97,11 @@ def run(out_dir):
             raise SystemExit(f"{out / need} is missing: run the mapping into {out} first")
     ledger = pd.read_csv(CODING / "decisions.csv", dtype=str, keep_default_na=False)
     b, m = classify(out, ledger)
-    if b.empty:
-        print("the run holds no answers from a list in input/")
+    if b.empty:  # empty files, so that an earlier run's are not taken for this one's
+        empty = pd.DataFrame(columns=["list", "outcome", "answers", "learners"])
+        empty.to_csv(out / "worklist_report.csv", index=False)
+        pd.DataFrame(columns=["gid"]).to_csv(out / "worklist.csv", index=False)
+        print("the run holds no answers from a list in input/: nothing to search")
         return
     r = report(b)
     r.to_csv(out / "worklist_report.csv", index=False)
