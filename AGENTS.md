@@ -152,7 +152,7 @@ commands, `COPY` is that copy's folder, `RUN` a folder outside it for the run (f
    python -m institution_mapping code-sheet "FILE" --column ... --mapping "RUN\institution_mapping_final.xlsx"
    ```
    (the same options as in step 3). `<file>_coded.xlsx` now holds every answer: coded, or not identified with the
-   reason. Tell the client how many rows are coded and give them the file. Their own file is not changed. Then report
+   reason; an answer the client took off the list is marked "not coded: left off the list". `LIST` stays as it is. Tell the client how many rows are coded and give them the file. Their own file is not changed. Then report
    the answers that stay not identified, with what was searched for each. If the client knows one of them and can name
    a source, take it up one answer per message: record a decision with that source (step 7), run again, and code the
    sheet again.

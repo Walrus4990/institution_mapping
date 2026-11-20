@@ -28,6 +28,7 @@ import pandas as pd
 
 RATIONALE_TYPES = {"source", "rule", "searched, not found", "reason given", "client decision", "human-review decision"}
 ROR_ID = re.compile(r"0[a-z0-9]{8}")
+BY_A_PERSON = {"client decision", "human-review decision"}  # a ROR ID they set has rule code ROR-CLIENT
 
 
 def gids(spec, last_cc, groups):
@@ -98,7 +99,7 @@ def decision(did, r, fields, date):
         date=date,
         rationale_type=rtype,
         rationale=note or source,
-        rule_code="",
+        rule_code="ROR-CLIENT" if ROR_ID.fullmatch(rid) and rtype in BY_A_PERSON else "",  # rulebook 3.5
         evidence_text=note or source,
     )
 

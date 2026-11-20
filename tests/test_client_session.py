@@ -113,6 +113,7 @@ def test_add_decisions_writes_the_session_file_with_overrides(tmp_path, capsys):
     d = pd.read_csv(to, dtype=str, keep_default_na=False)
     assert d.id.tolist() == ["decisions_2026-11-20_trial-0001", "decisions_2026-11-20_trial-0002"]
     assert d.extra.tolist() == ["", "override"] and d.columns.tolist() == COLUMNS
+    assert d.rule_code.tolist() == ["", "ROR-CLIENT"]  # a ROR ID set by a client (rulebook 3.5)
     assert len(pd.read_csv(ledger)) == 1  # the ledger is not touched
 
 
@@ -131,6 +132,19 @@ def test_the_sheet_is_coded_again_with_the_session_mapping(tmp_path):
     out = (tmp_path / "survey_coded.csv").read_text(encoding="utf-8-sig").splitlines()
     assert out[1].endswith("Brand New Institute,LOCAL-9999,no,coded")
     assert "session mapping: session.xlsx" in (tmp_path / "survey_coding_log.txt").read_text(encoding="utf-8")
+
+
+def test_with_the_session_mapping_no_list_is_written(tmp_path):
+    columns = ["raw_institution", "country", "learners", "canonical_name", "institution_id", "org_type", "status"]
+    wb = openpyxl.Workbook()
+    wb.active.title = "mapping"
+    wb.active.append(columns)
+    wb.save(tmp_path / "session.xlsx")
+    sheet = tmp_path / "survey.csv"
+    sheet.write_text("Institution,Country\nJane Doe,KE\n", encoding="utf-8")
+    assert code_sheet.run(sheet, "Institution", "Country", mapping=tmp_path / "session.xlsx") == 0
+    out = (tmp_path / "survey_coded.csv").read_text(encoding="utf-8-sig").splitlines()
+    assert out[1].endswith(code_sheet.LEFT_OFF) and not list(tmp_path.glob("unmapped_institutions_*"))
 
 
 class FakeRorIndex:

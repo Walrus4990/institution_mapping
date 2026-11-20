@@ -648,6 +648,7 @@ The mapping is the published one; at the end of a session (11.8) it is the sessi
 | `type only (<org_type>)` | the mapping row is coding complete without an ID | none |
 | `not identified` | the mapping row is not identified | none |
 | `not in mapping` | no mapping row: the answer is listed (11.6) | none |
+| `not coded: left off the list` | with a session's mapping (11.8): no row, because the client took it off the list (a person's name); no list is written | none |
 | `country needed` | no country, and the answer has different outcomes in different countries (11.4) | none |
 | `personal data, not coded` | the answer is personal data (step 0) | none |
 | `no answer` | the cell is empty | none |

@@ -69,6 +69,7 @@ separately, as a small file. Keep it to yourself.
 | `type only (...)` | Only the kind of organisation is known, for example `type only (HOSPITAL)`. |
 | `not identified` | The mapping knows this answer but could not identify it safely. |
 | `not in mapping` | The answer is new to the mapping (only before the assistant has coded the new answers). |
+| `not coded: left off the list` | You told the assistant this answer is a person's name, so it was not coded. |
 | `country needed` | The answer means different organisations in different countries: add the country. |
 | `personal data, not coded` | The answer is an e-mail address or an ID or phone number. |
 | `no answer` | The cell is empty. |
