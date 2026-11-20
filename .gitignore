@@ -6,5 +6,5 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-# files more than two versions old (v22 and earlier); kept in git history (commit 9cb70ca)
+# archive folders older than the previous version (release moves them here)
 archive/old/

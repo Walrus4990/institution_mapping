@@ -1,51 +1,58 @@
-"""Delete rows holding personal data (rulebook step 0 patterns) from every CSV/XLSX under the given folders.
+"""Delete rows holding personal data (rulebook step 0 patterns) from every CSV and XLSX file under the given folders.
+
 Usage: python tools/purge_personal.py coding/coding_rules.json FOLDER...   (step 0 clean-up of stored files)
-Prints only file names and counts, never the rows removed.
+A row goes IF one of its cells, or one " | "-separated part of a cell, is personal data; ROR IDs, LOCAL IDs and
+dates never are. Prints only file names and counts, never the rows removed.
 """
 
+import csv
 import json
 import os
 import sys
-import csv
-from institution_mapping.core.personal_data import DATE_RE, ROR_ID_RE, personal_data
+
 import openpyxl
 
-with open(sys.argv[1], encoding="utf-8") as fh:
-    PD = json.load(fh)["personal_data"]
+from institution_mapping.core.personal_data import cell_has_personal_data
 
 
-def bad(v):
-    if not isinstance(v, str) or not v.strip():
-        return False
-    for p in [v] + v.split(" | "):
-        p = p.strip()
-        if ROR_ID_RE.fullmatch(p) or DATE_RE.fullmatch(p) or p.startswith("LOCAL-"):
-            continue
-        if personal_data(p, PD):
-            return True
-    return False
+def purge_csv(path, patterns):
+    """Rewrite a CSV file without its rows that hold personal data; the number of rows removed."""
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:
+        rows = list(csv.reader(fh))
+    keep = [r for r in rows if not any(cell_has_personal_data(v, patterns) for v in r)]
+    if len(keep) < len(rows):
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            csv.writer(fh, lineterminator="\n").writerows(keep)
+    return len(rows) - len(keep)
 
 
-for folder in sys.argv[2:]:
-    for root, _, files in os.walk(folder):
-        for fn in files:
-            f = os.path.join(root, fn)
-            if fn.endswith(".csv"):
-                with open(f, encoding="utf-8-sig", errors="replace", newline="") as fh:
-                    rows = list(csv.reader(fh))
-                keep = [r for r in rows if not any(bad(v) for v in r)]
-                if len(keep) < len(rows):
-                    with open(f, "w", encoding="utf-8", newline="") as fh:
-                        csv.writer(fh, lineterminator="\n").writerows(keep)
-                    print(f, "rows removed:", len(rows) - len(keep))
-            elif fn.endswith(".xlsx"):
-                wb = openpyxl.load_workbook(f)
-                n = 0
-                for ws in wb:
-                    for r in range(ws.max_row, 1, -1):
-                        if any(bad(c.value) for c in ws[r]):
-                            ws.delete_rows(r)
-                            n += 1
+def purge_xlsx(path, patterns):
+    """Save a workbook without its rows (below the first) that hold personal data; the number of rows removed."""
+    wb = openpyxl.load_workbook(path)
+    n = 0
+    for ws in wb:
+        for r in range(ws.max_row, 1, -1):
+            if any(cell_has_personal_data(c.value, patterns) for c in ws[r]):
+                ws.delete_rows(r)
+                n += 1
+    if n:
+        wb.save(path)
+    return n
+
+
+def main(argv):
+    """Purge every CSV and XLSX file under the folders; print each file changed and its count."""
+    with open(argv[0], encoding="utf-8") as fh:
+        patterns = json.load(fh)["personal_data"]
+    for folder in argv[1:]:
+        for root, _, files in os.walk(folder):
+            for fn in files:
+                path = os.path.join(root, fn)
+                purge = purge_csv if fn.endswith(".csv") else purge_xlsx if fn.endswith(".xlsx") else None
+                n = purge(path, patterns) if purge else 0
                 if n:
-                    wb.save(f)
-                    print(f, "rows removed:", n)
+                    print(path, "rows removed:", n)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

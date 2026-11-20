@@ -1,37 +1,22 @@
-#!/usr/bin/env python3
-"""
-Shrink the ROR v2 data dump to what the institution-mapping task needs.
+"""Shrink the ROR v2 data dump to the snapshot the mapping reads (coding/registries/ror/, rulebook section 2).
 
-Reads  v2.14-2026-10-06-ror-data.csv  (the schema_v2 CSV from Zenodo) from the
-same folder as this script and writes, into that same folder:
-
-  ror_orgs.csv   one row per organization:
-                 ror_id, display_name, status, types, country, country_code,
-                 city, domains, website, parent_ids, successor_ids
-  ror_names.csv  one row per name: ror_id, name, name_kind
-                 (display / label / alias / acronym), language prefix removed
-  ror_small.zip  both files compressed together. Attach this zip.
-
-Kept: active organizations, plus inactive/withdrawn ones that name a successor
-(used only to redirect old names). All countries are kept, because users come
-from outside Asia and Africa too.
-
-Usage:  python3 tools/reduce_ror_dump.py   (with the dump next to it; copy ror_small.zip to coding/registries/ror/)
+Usage: python tools/reduce_ror_dump.py DUMP_CSV OUT_ZIP
+  DUMP_CSV  the schema v2 CSV of a ROR data dump (Zenodo), e.g. v2.14-2026-10-06-ror-data.csv
+  OUT_ZIP   the snapshot, named after its release, e.g. coding/registries/ror/ror_v2.14_2026-10-06.zip
+The zip holds
+  ror_orgs.csv   one row per organisation: ror_id, display_name, status, types, country, country_code, city, domains,
+                 website, parent_ids, successor_ids
+  ror_names.csv  one row per name: ror_id, name, name_kind (display / label / alias / acronym), language prefix
+                 removed
+Kept: every active organisation, in every country, and inactive or withdrawn ones that name a successor (used only
+to redirect old names). Remove the previous snapshot from coding/registries/ror/: a run reads the only zip there.
 """
 
 import csv
-import os
+import io
 import re
 import sys
 import zipfile
-
-INPUT_NAME = "v2.14-2026-10-06-ror-data.csv"
-
-# Optional size controls. Leave as None to keep everything.
-# KEEP_TYPES example:    {"education", "healthcare", "facility", "government", "nonprofit", "funder"}
-# KEEP_COUNTRIES example: {"NG", "PK", "IN", "KE", "GH", "ET", "UG", "TZ", "NO", "GB"}
-KEEP_TYPES = None
-KEEP_COUNTRIES = None
 
 COLS = {
     "id": "id",
@@ -48,7 +33,6 @@ COLS = {
     "website": "links.type.website",
     "relationships": "relationships",
 }
-
 LANG_PREFIX = re.compile(r"^\s*(no_lang_code|[a-z]{2,3}(?:[_-][A-Za-z]+)*)\s*:\s+")
 ROR_URL = re.compile(r"https?://ror\.org/([0-9a-z]{9})")
 REL_TYPES = ("parent", "child", "related", "successor", "predecessor")
@@ -60,15 +44,18 @@ def split_multi(value):
 
 
 def first(value):
+    """The first value of a multi-value cell ('' if none)."""
     parts = split_multi(value)
     return parts[0] if parts else ""
 
 
 def clean_name(value):
+    """A name without its language prefix ("en: ...")."""
     return LANG_PREFIX.sub("", value).strip()
 
 
 def short_id(url):
+    """The 9-character ROR ID of a ROR URL."""
     m = ROR_URL.search(url or "")
     return m.group(1) if m else (url or "").strip()[-9:]
 
@@ -99,96 +86,86 @@ def relations(cell):
     return out
 
 
-folder = os.path.dirname(os.path.abspath(__file__))
-src = os.path.join(folder, INPUT_NAME)
-orgs_path = os.path.join(folder, "ror_orgs.csv")
-names_path = os.path.join(folder, "ror_names.csv")
-zip_path = os.path.join(folder, "ror_small.zip")
-csv.field_size_limit(2**31 - 1)
+def read_dump(path):
+    """The dump's rows; stops if a column of COLS is missing."""
+    csv.field_size_limit(2**31 - 1)
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        missing = [c for c in COLS.values() if c not in reader.fieldnames]
+        if missing:
+            sys.exit("Missing columns: " + ", ".join(missing))
+        return list(reader)
 
-if not os.path.exists(src):
-    sys.exit(f"Can't find {INPUT_NAME} next to this script.")
 
-with open(src, newline="", encoding="utf-8-sig") as f:
-    reader = csv.DictReader(f)
-    missing = [c for c in COLS.values() if c not in reader.fieldnames]
-    if missing:
-        sys.exit("Missing columns: " + ", ".join(missing))
-    rows_in = list(reader)
-
-print(f"Read {len(rows_in)} records.")
-print("Sample relationships cells (to check the format):")
-for r in [r for r in rows_in if r[COLS["relationships"]]][:3]:
-    print("  " + r[COLS["relationships"]][:160])
-print()
-
-orgs, names = [], []
-counts = {"active": 0, "inactive_with_successor": 0}
-for r in rows_in:
-    status = r[COLS["status"]].strip()
-    types = split_multi(r[COLS["types"]].replace(",", ";"))
-    cc = first(r[COLS["country_code"]])
-    rel = relations(r[COLS["relationships"]])
-
-    if status == "active":
-        counts["active"] += 1
-    elif rel["successor"]:
-        counts["inactive_with_successor"] += 1
-    else:
-        continue
-    if KEEP_TYPES and not (set(types) & KEEP_TYPES):
-        continue
-    if KEEP_COUNTRIES and cc not in KEEP_COUNTRIES:
-        continue
-
-    rid = short_id(r[COLS["id"]])
-    display = clean_name(first(r[COLS["display"]]))
-    orgs.append(
-        {
-            "ror_id": rid,
-            "display_name": display,
-            "status": status,
-            "types": ";".join(types),
-            "country": first(r[COLS["country"]]),
-            "country_code": cc,
-            "city": first(r[COLS["city"]]),
-            "domains": ";".join(split_multi(r[COLS["domains"]])),
-            "website": first(r[COLS["website"]]),
-            "parent_ids": ";".join(rel["parent"]),
-            "successor_ids": ";".join(rel["successor"]),
-        }
-    )
-    seen = set()
+def names_of(r, rid):
+    """The rows of ror_names.csv for one dump row: each name and kind once."""
+    out, seen = [], set()
     for kind in ("display", "label", "alias", "acronym"):
         for n in split_multi(r[COLS[kind]]):
             n = clean_name(n)
             if n and (n, kind) not in seen:
                 seen.add((n, kind))
-                names.append({"ror_id": rid, "name": n, "name_kind": kind})
+                out.append({"ror_id": rid, "name": n, "name_kind": kind})
+    return out
 
-orgs.sort(key=lambda x: (x["country"], x["display_name"]))
-with open(orgs_path, "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=list(orgs[0].keys()))
+
+def reduce(rows_in):
+    """(orgs, names, counts): the rows of ror_orgs.csv (sorted by country and name) and ror_names.csv."""
+    orgs, names = [], []
+    counts = {"active": 0, "inactive_with_successor": 0}
+    for r in rows_in:
+        status = r[COLS["status"]].strip()
+        rel = relations(r[COLS["relationships"]])
+        if status == "active":
+            counts["active"] += 1
+        elif rel["successor"]:
+            counts["inactive_with_successor"] += 1
+        else:
+            continue
+        rid = short_id(r[COLS["id"]])
+        orgs.append(
+            {
+                "ror_id": rid,
+                "display_name": clean_name(first(r[COLS["display"]])),
+                "status": status,
+                "types": ";".join(split_multi(r[COLS["types"]].replace(",", ";"))),
+                "country": first(r[COLS["country"]]),
+                "country_code": first(r[COLS["country_code"]]),
+                "city": first(r[COLS["city"]]),
+                "domains": ";".join(split_multi(r[COLS["domains"]])),
+                "website": first(r[COLS["website"]]),
+                "parent_ids": ";".join(rel["parent"]),
+                "successor_ids": ";".join(rel["successor"]),
+            }
+        )
+        names += names_of(r, rid)
+    orgs.sort(key=lambda x: (x["country"], x["display_name"]))
+    return orgs, names, counts
+
+
+def as_csv(rows, fieldnames):
+    """Rows as CSV text."""
+    buf = io.StringIO(newline="")
+    w = csv.DictWriter(buf, fieldnames=fieldnames)
     w.writeheader()
-    w.writerows(orgs)
-with open(names_path, "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=["ror_id", "name", "name_kind"])
-    w.writeheader()
-    w.writerows(names)
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    z.write(orgs_path, "ror_orgs.csv")
-    z.write(names_path, "ror_names.csv")
+    w.writerows(rows)
+    return buf.getvalue()
 
 
-def mb(p):
-    return os.path.getsize(p) / 1e6
+def main(argv):
+    """Read the dump, write the snapshot zip and print what was kept."""
+    dump, out_zip = argv[:2]
+    rows_in = read_dump(dump)
+    print(f"Read {len(rows_in)} records.")
+    orgs, names, counts = reduce(rows_in)
+    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.writestr("ror_orgs.csv", as_csv(orgs, list(orgs[0].keys())))
+        z.writestr("ror_names.csv", as_csv(names, ["ror_id", "name", "name_kind"]))
+    print(
+        f"Kept {len(orgs)} organisations ({counts['active']} active, {counts['inactive_with_successor']} inactive "
+        f"with a successor) and {len(names)} names -> {out_zip}"
+    )
 
 
-print(
-    f"Kept {len(orgs)} organizations "
-    f"({counts['active']} active, {counts['inactive_with_successor']} inactive with a successor, "
-    f"before any type/country filter) and {len(names)} names."
-)
-print(f"ror_orgs.csv  {mb(orgs_path):.1f} MB")
-print(f"ror_names.csv {mb(names_path):.1f} MB")
-print(f"ror_small.zip {mb(zip_path):.1f} MB  <- attach this one")
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,7 +1,8 @@
-"""The NORHED partner list (ADR institution_coding.md, decisions 5 and 7).
+"""The NORHED partner list (source: docs/reference/norhed_partners_ror_matching.xlsx).
 
 Used in the mapping only for rule 5.5 (a NORHED partner as tie-breaker, applied through recorded decisions) and to
-give partners that are not in ROR their LOCAL ID. The NORHED flag itself is set by the pipeline, not here.
+give partners that are not in ROR their LOCAL ID; the client path sets its `norhed` column from it (rule 11.5).
+The M&E pipeline sets its own NORHED flag.
 Row 67, University of Letters and Humanities, is a value of the Moodle NORHED dropdown that could not be identified:
 it has a LOCAL ID and no country. Columns: name as in the partner file and the dropdown, partner's country, ROR ID or
 LOCAL ID, ROR name.

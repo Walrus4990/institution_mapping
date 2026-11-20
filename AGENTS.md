@@ -11,11 +11,12 @@ maintainer of the mapping and attach an Excel file, and nothing else. That is en
 
 - You do the technical part yourself: download, install, run, read the log. The person only answers questions about
   their file and checks the list of new answers.
-- Speak plainly. Do not use the words repository, branch, pull request, command, Python, log or key file with the
-  person unless they use them first. Say "the institution mapping", "the list of new answers", "sent to the maintainer".
+- Speak plainly. Do not use the words repository, branch, pull request, command, Python or log with the person
+  unless they use them first. Say "the institution mapping", "the list of new answers", "sent to the maintainer",
+  "the small file with the key".
 - **First time or not.** Look for signs of an earlier session on this computer: the saved key
   (`~/.institution_mapping/github_key.txt`, on Windows `%USERPROFILE%\.institution_mapping\github_key.txt`) or an
-  earlier download of the mapping (step 1). If you find one, the person has done this before: be brief, one or two
+  earlier download of the mapping (the folder of step 1). If you find one, the person has done this before: be brief, one or two
   lines per step, no explanations unless asked. If you find none, ask once: "Is this your first time coding a file
   with the institution mapping?" A first-timer gets a short explanation of what will happen and why you ask each
   question.
@@ -35,10 +36,10 @@ You run the mapping's checks and lookup, and you tell the person what they found
 1. **Get the latest mapping**, every time (a new version may have been published), into the same folder each time:
    ```
    $dir = "$HOME\institution_mapping"
-   Invoke-WebRequest https://github.com/Walrus4990/institution_mapping/archive/refs/heads/main.zip -OutFile "$dir.zip"
+   Invoke-WebRequest https://github.com/Walrus4990/institutions_mapping_public/archive/refs/heads/main.zip -OutFile "$dir.zip"
    Remove-Item $dir -Recurse -Force -ErrorAction SilentlyContinue
    Expand-Archive "$dir.zip" -DestinationPath $dir
-   cd "$dir\institution_mapping-main"
+   cd "$dir\institutions_mapping_public-main"
    python -m pip install -e .
    ```
    (Windows PowerShell; on another system, the same with its own tools.) Python 3.10 or later is needed. If Python is

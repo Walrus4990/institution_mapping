@@ -20,7 +20,8 @@ with the reason in `evidence`.
 1.3 The same input and the same files in `coding/` always give the same output. Code: `pipeline.py`.
 
 1.4 **The published mapping is the record of every answer coded so far.** The input of a run is: the exports in
-`input/historical_exports/`; every answer of the published mapping in `output/` that is not in them (with its
+`input/historical_exports/`, if any (all three, or none); every answer of the published mapping in `output/` that is
+not in them (with its
 learners), so that no answer drops out when an export no longer holds it; and the batches at the root of `input/`
 (the M&E pipeline's, and the lists of the client path, 11.6), of which only the answers new under the pipeline key
 (3.6) are added. An answer leaves the mapping

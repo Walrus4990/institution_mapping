@@ -4,15 +4,6 @@ Working columns: raw_institution, country, learners, canonical_name (the coded n
 (ROR | LOCAL | empty), ror_url, org_type, status (final | uncoded | suggested), rule (how the row was decided).
 """
 
-import pandas as pd
-
-ID_COLUMNS = ("institution_id", "id_kind", "ror_url")
-
-
-def read_mapping(path):
-    """A mapping CSV written by a stage (institution_id always read as text)."""
-    return pd.read_csv(path, keep_default_na=False, dtype={"institution_id": str})
-
 
 def id_kind(rid):
     """'ROR', 'LOCAL' or '' for an ID."""

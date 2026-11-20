@@ -95,6 +95,7 @@ class Sheet:
         log.info("sheet: %s | header row: %d | rows below it: %d", self.sheet_name or "-", header_row, self.n_data())
 
     def _read_xlsx(self, log):
+        """The rows of the chosen sheet (default: the first, with a warning if there are several)."""
         wb = openpyxl.load_workbook(self.path, data_only=True)
         if self.sheet_name is None:
             self.sheet_name = wb.sheetnames[0]
@@ -105,6 +106,7 @@ class Sheet:
         return [list(r) for r in wb[self.sheet_name].iter_rows(values_only=True)]
 
     def _read_csv(self, log):
+        """The rows of a CSV file: separator detected, UTF-8 or else Windows text (with a warning)."""
         try:
             d = pd.read_csv(self.path, header=None, dtype=str, keep_default_na=False, sep=None, engine="python")
         except UnicodeDecodeError:
@@ -154,6 +156,7 @@ class Sheet:
             self._write_xlsx(out_path, codes)
 
     def _write_xlsx(self, out_path, codes):
+        """The copy as a workbook: the client's cells and formulas kept, the ADDED columns written."""
         wb = openpyxl.load_workbook(self.path)  # not data_only: the client's formulas are kept
         ws = wb[self.sheet_name]
         free = max(len(self.header), ws.max_column) + 1
@@ -167,6 +170,7 @@ class Sheet:
         wb.save(out_path)
 
     def _write_csv(self, out_path, codes):
+        """The copy as a CSV file in the encoding it was read with, the ADDED columns written."""
         rows = [list(r) for r in self.rows]
         cols = []
         for name in ADDED:
@@ -415,6 +419,7 @@ class _Counter(logging.Handler):
         self.n = Counter()
 
     def emit(self, record):
+        """Count one log line."""
         self.n[record.levelname] += 1
 
 

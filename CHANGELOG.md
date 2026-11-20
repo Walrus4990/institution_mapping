@@ -2,7 +2,7 @@
 
 What changed between versions of the mapping and of the code. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): newest first; each version says what was added, changed or
-removed. Rule numbers refer to `RULEBOOK.md`; ledger IDs (`Dnnnnn`) to `data/rules/ledger.csv`.
+removed. Rule numbers refer to `RULEBOOK.md`; ledger IDs (`Dnnnnn`) to `coding/decisions.csv`. Paths in older entries are those of their day.
 
 Version numbers: every release in which a row of the mapping is added or changes its coding gets the next whole
 number (v24, v25, …). `output/` holds only the latest workbook, named with the date of its run; earlier versions are
@@ -33,6 +33,25 @@ Added
   the chat (`CLAUDE.md`, `HIL.md` step 4).
 - `release` compares the new workbook with the published one: it stops if the version number does not fit what
   changed, writes `docs/releases/changes_log_vNN.csv` and moves the previous version's files to `archive/`.
+
+- `LICENSE` (MIT, the code) and README "Licence" (CC BY 4.0, the mapping data; ROR's data is CC0).
+- `docs/trial_data.xlsx`: 20 made-up answers with the flaws of a real export, for trying the client path.
+
+Changed
+- The repository is public: `Walrus4990/institutions_mapping_public`, starting at v26 without the earlier history.
+  Not published: the Moodle exports and the pipeline batch of 22 Oct (their answers are in the published mapping),
+  and the v25 archive (QA report, notes to the pipeline team, judgement-call answers).
+- Rule 1.4: the exports in `input/historical_exports/` are optional; without them, the published mapping carries
+  every earlier answer, with its learners. A run without them gives the same mapping.
+- The search tools' logic is in `search.py` (used by `worklist`); `tools/check_against_ledger.py`,
+  `tools/ror_candidates.py` and `tools/group_uncoded.py` run it from the command line. Every tool has a `main()`,
+  and `tools/reduce_ror_dump.py` takes the dump and the snapshot's name as arguments. Candidates with equal scores
+  are listed in the order of their ROR IDs, so the list no longer changes between runs.
+
+Removed
+- Unused code (`table.read_mapping`, `table.ID_COLUMNS`, the snapshot tool's unused size options), the column
+  `norhed_partner` from `tools/compare_workbooks.py` (dropped from the output in v23) and `requirements.txt` (the
+  dependencies are in `pyproject.toml`).
 
 Fixed
 - `tools/check_against_ledger.py` never marked an answer as needing a search: it looked for the old status label
@@ -247,8 +266,7 @@ Rulebook notes of v23 (moved from the rulebook)
 ## v22 and earlier (13-21 Oct 2026)
 
 The rules engine (13-15 Oct), the typo pass and the decision passes of 16-17 Oct, rule 3a (17 Oct) and the
-decision applier (18 Oct). Their files are in the git history (initial commit `9cb70ca`); the v23 files are in
-`archive/v23/`.
+decision applier (18 Oct). Their files are not in this repository, which starts at v26.
 
 Rulebook notes (moved from the rulebook)
 - Rule 3a (owner, not organisation) and the present rule 5.5 (two organisations named) were added on 17 Oct 2026 and
