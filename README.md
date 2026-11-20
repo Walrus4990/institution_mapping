@@ -149,7 +149,8 @@ coding/                       what the code codes with
     local_parents.csv         the ROR parent of organisations run by an NGO (6.7)
 output/                       the published mapping: one workbook, replaced at each release
 docs/                         for people only, never read by the code: TODO, code quality, reference material,
-                              the current release's changed rows (releases/)
+                              the current release's changed rows (releases/), trial_data.xlsx (made-up answers
+                              with the flaws of a real export, for trying the client path)
 archive/                      the previous version (v24); older versions are in the git history
 src/institution_mapping/      the code (a Python package)
   pipeline.py                 the list of stages, in order, and where each reads and writes
