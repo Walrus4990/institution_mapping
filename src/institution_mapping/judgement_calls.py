@@ -14,7 +14,17 @@ import pandas as pd
 
 from .pipeline import CODING, OUTPUT, REGISTRIES
 
-COLUMNS = ["answer", "flag", "raw_institution", "country", "learners", "institution_id", "coded_name", "why_check"]
+COLUMNS = [
+    "gid",
+    "answer",
+    "flag",
+    "raw_institution",
+    "country",
+    "learners",
+    "institution_id",
+    "coded_name",
+    "why_check",
+]
 OWNER_WORDS = re.compile(
     r"\b(catholic|anglican|lutheran|adventist|methodist|baptist|presbyterian|pentecostal|evangelical|mission|missionary"
     r"|diocese|diocesan|church|ccap|elct|christian|islamic|muslim|red cross|red crescent|ngo)\b",
@@ -115,12 +125,14 @@ def draft(m, home, international, local_parent_rows, judged):
         ):
             if why:
                 rows.append(
-                    ["", flag, r.raw_institution, r.country, r.learners, r.institution_id, r.canonical_name, why]
+                    [0, "", flag, r.raw_institution, r.country, r.learners, r.institution_id, r.canonical_name, why]
                 )
                 break
     d = pd.DataFrame(rows, columns=COLUMNS)
     d["n"] = pd.to_numeric(d.learners, errors="coerce").fillna(0)
-    return d.sort_values(["flag", "n"], ascending=[True, False]).drop(columns="n")
+    d = d.sort_values(["flag", "n"], ascending=[True, False]).drop(columns="n")
+    d["gid"] = range(1, len(d) + 1)  # row numbers, for tools/add_decisions.py
+    return d
 
 
 def run(out_dir, every_row=False):

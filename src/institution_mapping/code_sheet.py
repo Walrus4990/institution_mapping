@@ -263,14 +263,20 @@ def outcome(r):
     return r.status, r.institution_id, no_id_type
 
 
-def published_mapping():
-    """The mapping sheet of the workbook in output/ (as text), and its file name."""
-    files = sorted(OUTPUT.glob("institution_mapping_*.xlsx"))
-    if not files:
-        raise Stop(
-            "the published mapping (output/institution_mapping_*.xlsx) is missing: download the repository again"
-        )
-    return pd.read_excel(files[-1], sheet_name="mapping", dtype=str, keep_default_na=False), files[-1].name
+def published_mapping(workbook=None):
+    """The mapping sheet (as text) and the file name of a mapping workbook: by default the published one in output/;
+    a client session gives its own run's workbook (rule 11.3)."""
+    if workbook is None:
+        files = sorted(OUTPUT.glob("institution_mapping_*.xlsx"))
+        if not files:
+            raise Stop(
+                "the published mapping (output/institution_mapping_*.xlsx) is missing: download the repository again"
+            )
+        workbook = files[-1]
+    workbook = Path(workbook)
+    if not workbook.exists():
+        raise Stop(f"the mapping workbook {workbook} does not exist: run the mapping first")
+    return pd.read_excel(workbook, sheet_name="mapping", dtype=str, keep_default_na=False), workbook.name
 
 
 @dataclass
@@ -455,8 +461,9 @@ def close_log(log):
         log.removeHandler(h)
 
 
-def run(file, column, country_column=None, sheet=None, header_row=1, out_dir=None, check_only=False):
-    """Check the file and, unless check_only, code it. Returns 0, or 1 if a check stopped it (see the log)."""
+def run(file, column, country_column=None, sheet=None, header_row=1, out_dir=None, check_only=False, mapping=None):
+    """Check the file and, unless check_only, code it with the published mapping (or the mapping workbook
+    `mapping`). Returns 0, or 1 if a check stopped it (see the log)."""
     path = Path(file).resolve()
     out = Path(out_dir).resolve() if out_dir else path.parent
     out.mkdir(parents=True, exist_ok=True)
@@ -465,8 +472,8 @@ def run(file, column, country_column=None, sheet=None, header_row=1, out_dir=Non
     status = 0
     try:
         log.info("file: %s | %s", path, "checks only" if check_only else "checks and coding")
-        m, name = published_mapping()
-        log.info("published mapping: %s (%d answers)", name, len(m))
+        m, name = published_mapping(mapping)
+        log.info("%s mapping: %s (%d answers)", "session" if mapping else "published", name, len(m))
         job = check(path, column, country_column, sheet, header_row, set(m.country), log)
         if not check_only:
             codes, missing = code(job, Mapping(m))
