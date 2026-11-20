@@ -6,7 +6,7 @@ repository turns every such answer, per learner country, into one coded row: a *
 a coded name and an org_type. Answers that name no organisation get NOT_APPLICABLE or NOT_SPECIFIED. An answer that
 cannot be identified safely stays "not identified", with the reason recorded.
 
-The result is the workbook `output/institution_mapping_YYYY-MM-DD.xlsx`; the data pipeline reads its `mapping` sheet.
+The result is the workbook `output/institution_mapping_YYYY-MM-DD.xlsx`; the M&E pipeline reads its `mapping` sheet.
 The rules are in [`coding/RULEBOOK.md`](coding/RULEBOOK.md), what changed between versions in [`CHANGELOG.md`](CHANGELOG.md).
 For the person who looks after the mapping without running code: [`HIL.md`](HIL.md) (human in the loop).
 Current version: v26 (26 Oct 2026): 11,163 answers, 22,086 learners.
@@ -106,15 +106,15 @@ list in `input/` for the next run (rulebook 1.4).
 > The first time, the assistant asks for a small key file that lets it send the list to us. We send it to you
 > separately. Please keep it to yourself.
 >
-> For the AI assistant: follow `AGENTS.md` in the public repository https://github.com/Walrus4990/institution_mapping.
+> For the AI assistant: follow `AGENTS.md` in the public repository https://github.com/Walrus4990/institutions_mapping_public.
 > It tells you how to download the latest version, check and code the file, and send the list. The person does not
 > need to know anything about the repository.
 
 ## Quick start
 
 ```
-make install                  # pip install -e ".[dev]": the package, pandas, openpyxl, pytest, ruff, radon
-make run OUT=/tmp/im/out      # build the input, unzip ROR, run all stages (about 30 minutes)
+make install                  # pip install -e ".[dev]": the package, pandas, openpyxl, pytest, ruff, radon, interrogate
+make run OUT=/tmp/im/out      # build the input, unzip ROR, run all stages (about 25 minutes)
 make test OUT=/tmp/im/out     # unit tests, and the run compared with tests/reference/
 ```
 
@@ -135,9 +135,10 @@ files always give the same output.
 ## Repository map
 
 ```
-input/                        what people bring (HIL.md, step 1)
-  unmapped_institutions_YYYY-MM-DD.xlsx   the M&E pipeline's newest batch, at the root
-  historical_exports/         the Moodle exports (future ones may include other sources)
+input/                        new answers (HIL.md, step 1)
+  unmapped_institutions_*.xlsx  the newest batch, at the root: from the M&E pipeline, or a client's list
+  historical_exports/         optional: exports of every answer (rule 1.4); without them, the published mapping
+                              carries every earlier answer
 coding/                       what the code codes with
   RULEBOOK.md                 the rules, each with the code that applies it
   coding_rules.json           the rule parameters: word lists, thresholds, international bodies, step 0 patterns
@@ -151,12 +152,17 @@ output/                       the published mapping: one workbook, replaced at e
 docs/                         for people only, never read by the code: TODO, code quality, reference material,
                               the current release's changed rows (releases/), trial_data.xlsx (made-up answers
                               with the flaws of a real export, for trying the client path)
-archive/                      the previous version (v24); older versions are in the git history
+archive/                      the previous version's release files (archive/README.md)
 src/institution_mapping/      the code (a Python package)
   pipeline.py                 the list of stages, in order, and where each reads and writes
-  __main__.py                 command line: run, build-input, release, code-sheet
+  __main__.py                 command line: run, build-input, release, worklist, judgement-calls (the operator);
+                              code-sheet, submit, save-key (the client path)
   code_sheet.py               the client path: a spreadsheet coded from the published mapping (rulebook 11)
   submit.py                   the client path: the list of new answers sent as a pull request (11.7)
+  worklist.py                 after a run: what became of each list's answers, and what is left to search
+  search.py                   the search's preparation: decided before?, ROR candidates, groups (used by worklist)
+  judgement_calls.py          the draft list of judgement calls (rule 9.5)
+  changes.py                  the release's changes log and version check
   build_input.py              the input of a run, from input/ and the published mapping (rule 1.4)
   core/                       shared building blocks
     text.py                   text keys: cleaning (step 1), pipeline key (3.6), word lists
@@ -171,8 +177,14 @@ src/institution_mapping/      the code (a Python package)
   stages/                     one module per stage, run in the order of pipeline.STAGES
     replay/                   the recorded decision passes of 16-17 Oct 2026, replayed with their conventions
 tests/                        pytest tests; reference/ holds the workbook the code must reproduce
-tools/                        helpers for the web search of new answers (not part of a run)
+tools/                        command-line helpers, not part of a run: the web search (check_against_ledger,
+                              ror_candidates, group_uncoded, find_ror, add_decisions), comparing workbooks, and
+                              upkeep (reduce_ror_dump: a new ROR snapshot; make_networks; purge_personal)
+README.md, LICENSE           this file; the code's licence (data: see "Licence")
+HIL.md                        the guide for the person in the loop
 AGENTS.md                     the client path's instructions for an AI assistant
+CLAUDE.md                     the operator AI's notes and procedures
+CHANGELOG.md                  what changed in each version
 ```
 
 ## How a run works
@@ -193,14 +205,13 @@ AGENTS.md                     the client path's instructions for an AI assistant
 
 The run stops, and lists the rows, if the output breaks a consistency rule or holds personal data (rulebook step 8).
 `python -m institution_mapping run OUT_DIR --from-stage apply_decisions` re-runs the last stages on an earlier
-run's `OUT/work`, which is quicker when only decisions changed.
+run's `OUT_DIR/work`, which is quicker when only decisions changed.
 
 ## Coding new answers
 
-1. Put the new pipeline batch at the root of `input/` (a client's list arrives there when you merge its pull
-   request; a new export goes in `input/historical_exports/`) and run. Old
-   answers come out as before: the published mapping carries every earlier answer, the decisions and the register
-   every earlier decision and ID.
+1. New answers arrive at the root of `input/`: a batch from the M&E pipeline (HIL.md step 1), or a client's list
+   when you merge its pull request. Run the mapping. Earlier answers come out as before: the published mapping
+   carries every earlier answer, the decisions and the register every earlier decision and ID.
 2. See what became of the new answers, and prepare the search for what is left:
    ```
    python -m institution_mapping worklist OUT_DIR
@@ -209,8 +220,9 @@ run's `OUT/work`, which is quicker when only decisions changed.
    or are left to search, and writes `OUT_DIR/worklist.csv`: the answers to search, with ROR candidates in the
    learner's country, similar answers grouped so that one search decides them all (`cluster`), whether a decision
    exists for a learner in another country (`ledger_status` `other_country`: read it first), and a row number `gid`.
-   It chains `tools/check_against_ledger.py`, `tools/ror_candidates.py` and `tools/group_uncoded.py`, which still
-   work on their own; `tools/find_ror.py` looks up ROR records by words during the search.
+   Its three steps are in `search.py`; the scripts `tools/check_against_ledger.py`, `tools/ror_candidates.py` and
+   `tools/group_uncoded.py` run each step on its own. During the search, `tools/find_ror.py` looks up ROR records by
+   words.
 3. Search the web for each group: "learner's country + answer".
 4. Record each result as a row of `coding/decisions.csv` with `batch` = `decisions` (by hand, or from a short
    worksheet with `tools/add_decisions.py`):
@@ -262,3 +274,12 @@ applier on 12 made-up decisions. `make lint` runs ruff; `make quality` prints th
 [`docs/qa/code_quality.md`](docs/qa/code_quality.md) (complexity, maintainability, docstring coverage).
 
 Personal data in stored files (step 0 clean-up): `python tools/purge_personal.py coding/coding_rules.json FOLDER...`.
+
+## Licence
+
+- The code (`src/`, `tools/`, `tests/`) is under the MIT licence: [`LICENSE`](LICENSE).
+- The mapping data (`output/`, `coding/`, `docs/`) is under the Creative Commons Attribution 4.0 International
+  licence ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): use it freely, naming this repository as the
+  source.
+- ROR IDs and the ROR snapshot in `coding/registries/ror/` come from the [Research Organization
+  Registry](https://ror.org), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

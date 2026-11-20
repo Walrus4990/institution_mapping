@@ -21,13 +21,13 @@ COLUMNS = [
     "rule",
     "rule_description",
     "evidence",
-    "norhed_partner",
     "ror_parent_ids",
 ]
 SET_SHEETS = ["local IDs", "retired local IDs", "organisations"]
 
 
 def load(path):
+    """{sheet name: table as text}: every sheet of a workbook, or {'mapping': ...} for a mapping CSV."""
     if str(path).endswith(".csv"):
         return {"mapping": pd.read_csv(path, keep_default_na=False, dtype=str)}
     return pd.read_excel(path, sheet_name=None, keep_default_na=False, dtype=str)
@@ -101,6 +101,11 @@ def compare(candidate, reference, allowed_csv=None, verbose=False):
     return ok
 
 
+def main(argv):
+    """Compare the files named on the command line; exit code 0 if identical apart from allowed differences."""
+    args = [a for a in argv if a != "-v"]
+    return 0 if compare(*args[:3], verbose="-v" in argv) else 1
+
+
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "-v"]
-    sys.exit(0 if compare(*args[:3], verbose="-v" in sys.argv) else 1)
+    sys.exit(main(sys.argv[1:]))

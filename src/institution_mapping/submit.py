@@ -22,7 +22,7 @@ from . import code_sheet as cs
 from .core.personal_data import personal_data
 from .pipeline import CODING
 
-GITHUB_REPO = "Walrus4990/institution_mapping"
+GITHUB_REPO = "Walrus4990/institutions_mapping_public"
 API = "https://api.github.com"
 KEY_FILE = Path.home() / ".institution_mapping" / "github_key.txt"
 LIST_NAME = re.compile(r"unmapped_institutions_(\d{4}-\d{2}-\d{2})_([A-Za-z0-9_-]+)\.xlsx")

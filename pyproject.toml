@@ -7,6 +7,7 @@ name = "institution_mapping"
 version = "26"
 description = "Maps the institution names learners typed to ROR IDs, LOCAL IDs and an org_type"
 requires-python = ">=3.10"
+license = {text = "MIT (code); CC BY 4.0 (the mapping data); see README.md, Licence"}
 dependencies = ["pandas>=2.0", "openpyxl>=3.1"]
 
 [project.optional-dependencies]

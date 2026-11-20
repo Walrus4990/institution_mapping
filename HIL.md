@@ -41,7 +41,11 @@ folder of the repository, directly in the folder (not in a subfolder):
   published mapping, which keeps every answer ever coded. Answers already seen are recognised and not counted
   twice.
 
-New Moodle exports go in `input/historical_exports/`, replacing the old file of the same name.
+Lists from clients who code their own spreadsheets arrive in the same folder on their own: the client's AI
+assistant sends them, and the operator adds them. You do nothing for those.
+
+Complete exports of every answer (for example from Moodle) are optional; if you have them, they go in
+`input/historical_exports/`, replacing the old file of the same name.
 
 On GitHub: open the folder, choose **Add file → Upload files**, drag the file in, and choose **Commit changes**.
 
@@ -49,7 +53,7 @@ Then tell the operator that new answers have arrived.
 
 ### 2. The operator runs the mapping
 
-You do not need to do anything here. The run takes about half an hour and:
+You do not need to do anything here. The run takes about 25 minutes and:
 
 1. removes answers that are personal data (an e-mail address, a phone or ID number) before anything is saved;
 2. compares every answer with ROR: exact names, names inside the answer, acronyms, typos, the same words in
@@ -109,7 +113,7 @@ Share this file with the M&E pipeline. The pipeline reads its **`mapping`** shee
 columns, or edit the file by hand. Corrections go through step 4, so they are kept for the next run.
 
 The **read me** sheet explains every column and code. The version number is its first line (e.g. "Institution
-mapping – v25"). A new version number means that at least one answer was added or coded differently. What changed
+mapping – v26"). A new version number means that at least one answer was added or coded differently. What changed
 is in `CHANGELOG.md`, and the changed rows are listed in `docs/releases/changes_log_vNN.csv`.
 
 ## Where everything is
@@ -117,7 +121,7 @@ is in `CHANGELOG.md`, and the changed rows are listed in `docs/releases/changes_
 | What | Where |
 |---|---|
 | New answers from the M&E pipeline (you put them here) | `input/` |
-| New Moodle exports (you put them here) | `input/historical_exports/` |
+| Complete exports of every answer, if any (you put them here) | `input/historical_exports/` |
 | Judgement calls for you to answer | in the chat with the operator, or `docs/qa/codes_to_check_vNN.csv` |
 | The final mapping to share with the M&E pipeline | `output/institution_mapping_YYYY-MM-DD.xlsx` |
 | What changed in each version | `CHANGELOG.md`, `docs/releases/changes_log_vNN.csv` |

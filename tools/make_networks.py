@@ -8,11 +8,9 @@ Usage: python tools/make_networks.py ROR_DIR coding/registries/international_net
 """
 
 import sys
+
 import pandas as pd
 
-ROR, OUT = sys.argv[1:3]
-o = pd.read_csv(f"{ROR}/ror_orgs.csv", dtype=str, keep_default_na=False)
-o = o[o.status == "active"].set_index("ror_id")
 # network, international ROR record, name pattern of member records (matched on display_name), why this record
 NET = [
     ("Médecins Sans Frontières", "032mwd808", r"^Médecins Sans Frontières$", "MSF International, Geneva (msf.org)"),
@@ -113,27 +111,42 @@ NET = [
     ("GSK", "01xsqw823", r"^GlaxoSmithKline", "company headquarters, United Kingdom"),
     ("UNICEF", "02dg0pv02", r"^United Nations Children's Fund$", "headquarters, New York"),
 ]
-rows = []
-for net, hq, pat, why in NET:
-    assert hq in o.index, (net, hq)
-    mem = set(
-        o.index[
-            o.display_name.str.replace("‎", "")
-            .str.strip()
-            .str.contains(pat.replace("(", "(?:").replace("(?:?:", "(?:"), regex=True)
-        ]
-    )
-    for i in sorted(mem - {hq}):
-        rows.append(
-            dict(
-                network=net,
-                international_ror_id=hq,
-                international_name=o.at[hq, "display_name"],
-                member_ror_id=i,
-                member_name=o.at[i, "display_name"],
-                member_country=o.at[i, "country_code"],
-                why=why,
+
+
+def members(orgs, pattern):
+    """The active ROR records whose display name matches a pattern of NET (its groups made non-capturing)."""
+    names = orgs.display_name.str.replace("\u200e", "").str.strip()
+    return set(orgs.index[names.str.contains(pattern.replace("(", "(?:").replace("(?:?:", "(?:"), regex=True)])
+
+
+def networks(orgs):
+    """One row per member record of each network in NET, with the record that stands for the whole network."""
+    rows = []
+    for net, hq, pattern, why in NET:
+        assert hq in orgs.index, (net, hq)
+        for i in sorted(members(orgs, pattern) - {hq}):
+            rows.append(
+                dict(
+                    network=net,
+                    international_ror_id=hq,
+                    international_name=orgs.at[hq, "display_name"],
+                    member_ror_id=i,
+                    member_name=orgs.at[i, "display_name"],
+                    member_country=orgs.at[i, "country_code"],
+                    why=why,
+                )
             )
-        )
-pd.DataFrame(rows).to_csv(OUT, index=False)
-print(pd.DataFrame(rows).groupby("network").size().to_string())
+    return pd.DataFrame(rows)
+
+
+def main(argv):
+    """Write the registry and print the number of members per network."""
+    ror_dir, out = argv[:2]
+    orgs = pd.read_csv(f"{ror_dir}/ror_orgs.csv", dtype=str, keep_default_na=False)
+    d = networks(orgs[orgs.status == "active"].set_index("ror_id"))
+    d.to_csv(out, index=False)
+    print(d.groupby("network").size().to_string())
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

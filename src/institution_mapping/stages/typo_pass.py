@@ -1,4 +1,4 @@
-"""Stage 9: typos and close spellings, in the learner's country only (rulebook 3.5, rule code ROR-TYPO).
+"""Stage 8: typos and close spellings, in the learner's country only (rulebook step 5 A and D, rule code ROR-TYPO).
 
 Works on rows still uncoded or suggested; decided rows are left alone. In this order:
   A  exact     the answer, after punctuation removal and typo correction, equals a ROR name (display, label, alias,

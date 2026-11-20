@@ -39,8 +39,22 @@ def _read(name):
     return pd.read_csv(INPUT / "historical_exports" / name, dtype=str, keep_default_na=False, encoding="utf-8-sig")
 
 
+EXPORTS = [
+    "moodle_questionnaire_institution.csv",
+    "moodle_custom_field_norhed.csv",
+    "moodle_builtin_field_institution.csv",
+]
+
+
 def client_exports(ror_dir):
-    """The three exports as tables with columns source, raw institution, country, learners."""
+    """The three exports as tables with columns source, raw institution, country, learners. The exports are
+    optional (rulebook 1.4): without them, every earlier answer comes from the published mapping, with its learners."""
+    present = [n for n in EXPORTS if (INPUT / "historical_exports" / n).exists()]
+    if not present:
+        print("no exports in input/historical_exports/: the answers come from the published mapping and the batches")
+        return []
+    missing = sorted(set(EXPORTS) - set(present))
+    assert not missing, f"input/historical_exports/ lacks {missing}: give all three exports, or none"
     q = _read("moodle_questionnaire_institution.csv")
     c = _read("moodle_custom_field_norhed.csv")
     b = _read("moodle_builtin_field_institution.csv")
