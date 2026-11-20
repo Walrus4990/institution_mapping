@@ -686,9 +686,8 @@ IF the session issued LOCAL IDs AND the published register has changed since the
 nothing is sent: the IDs could clash, and the session runs again on a fresh copy. Two pull requests that add LOCAL IDs
 to the same published register cannot both be merged: the second one conflicts, and its session runs again. A branch
 `client-list/<list name>` (numbered IF it exists) gets the files, and the pull request is opened; its description
-holds counts only, no answer text. The key is a GitHub access key of the maintainer's, limited to this repository
-(README, "Setting up the submit key"). It is saved once on the person's computer, in their own user folder, never in
-the repository folder, and it is never printed or written to the log. `--check-only` checks everything and sends
+holds counts only, no answer text. The key is a GitHub access key of the maintainer's, limited to this repository.
+It is saved once on the person's computer, in their own user folder, never in the repository folder, and it is never printed or written to the log. `--check-only` checks everything and sends
 nothing. Code: `submit.py` (`check_list`, `check_decisions`, `new_local_ids`, `published_register`, `send`,
 `save_key`).
 

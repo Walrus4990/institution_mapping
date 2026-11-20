@@ -3,7 +3,7 @@ pull request: the list of answers that were not in the mapping (11.6) and the se
 input/, and the LOCAL IDs the session's run issued, added to coding/registries/local_ids.csv. The maintainer merges
 it. The client needs no GitHub account.
 
-The key is a GitHub access key of the maintainer's, limited to this repository (README, "Setting up the submit key").
+The key is a GitHub access key of the maintainer's, limited to this repository.
 It is kept in a file in the person's own user folder, outside the repository folder, and is never printed or written
 to the log.
 """

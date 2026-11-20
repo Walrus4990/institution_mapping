@@ -21,7 +21,7 @@ Added
 - `AGENTS.md`: the client path's instructions for an AI assistant, written for a client who knows nothing about
   the repository (the assistant downloads, installs and runs everything, and is brief with returning clients);
   `README.md`: the person's guide ("Two ways of working", "Coding your own spreadsheet"), and for the maintainer the
-  submit key's setup and the email to a client.
+  email to a client.
 - Rule 11.7: `submit` sends the list of new answers as a pull request that adds it to `input/`, with a key of the
   maintainer's limited to this repository; `save-key` saves the key once in the person's user folder. The client
   needs no GitHub account.
