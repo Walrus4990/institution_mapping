@@ -8,6 +8,19 @@ Version numbers: every release in which a row of the mapping is added or changes
 number (v24, v25, …). `output/` holds only the latest workbook, named with the date of its run; earlier versions are
 in the git history.
 
+## Unreleased
+
+The published mapping is unchanged.
+
+Added
+- The client path (rulebook section 11): `python -m institution_mapping code-sheet FILE --column ...` checks a
+  spreadsheet, then adds `canonical_name`, `institution_id`, `norhed` and `coding_status` to a copy of it from the
+  published mapping, and lists the answers the mapping does not know in the format of the pipeline's batches, to go
+  into `input/`. It makes no new code. A log beside the outputs tells the AI assistant what the checks found.
+- Rule 11.5: NORHED is `yes` when the ID is on the NORHED partner list (`core/norhed.py`).
+- `AGENTS.md`: the client path's instructions for an AI assistant; `README.md`: the person's guide ("Two ways of
+  working", "Coding your own spreadsheet").
+
 ## v26 – ROR and LOCAL used together; folders by role (26 Oct 2026)
 
 6 rows differ from v25 (`docs/releases/changes_log_v26.csv`): 4 change their code, 2 only their rule code or

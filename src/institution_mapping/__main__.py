@@ -1,4 +1,4 @@
-"""Command line: python -m institution_mapping {build-input, run, release} (see README.md, "Running")."""
+"""Command line: python -m institution_mapping {build-input, run, release, code-sheet} (see README.md)."""
 
 import argparse
 import datetime
@@ -6,7 +6,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from . import build_input, pipeline
+from . import build_input, code_sheet, pipeline
 
 
 def release(out_dir, date):
@@ -49,6 +49,18 @@ def main(argv=None):
     s = sub.add_parser("release", help="copy a run's register, workbook and reference into the repository")
     s.add_argument("out_dir")
     s.add_argument("--date", default=datetime.date.today().isoformat())
+    c = sub.add_parser(
+        "code-sheet",
+        help="client path (rulebook 11): check a spreadsheet and add canonical_name, institution_id, norhed and "
+        "coding_status from the published mapping; the log beside the outputs says what was found",
+    )
+    c.add_argument("file", help="the client's .xlsx or .csv file")
+    c.add_argument("--column", required=True, help="header of the column with the institution as typed")
+    c.add_argument("--country-column", help="header of the column with the country (two-letter code or name)")
+    c.add_argument("--sheet", help="sheet name (default: the first sheet)")
+    c.add_argument("--header-row", type=int, default=1, help="row that holds the headers (default 1)")
+    c.add_argument("--out-dir", help="folder for the outputs and the log (default: the file's folder)")
+    c.add_argument("--check-only", action="store_true", help="only check the file and write the log")
     a = p.parse_args(argv)
     if a.command == "build-input":
         with tempfile.TemporaryDirectory() as tmp:
@@ -59,6 +71,12 @@ def main(argv=None):
     elif a.command == "run":
         stages = pipeline.STAGES[pipeline.STAGES.index(a.from_stage) :] if a.from_stage else None
         pipeline.run(a.out_dir, in_dir=a.input, ror_dir=a.ror, stages=stages)
+    elif a.command == "code-sheet":
+        raise SystemExit(
+            code_sheet.run(
+                a.file, a.column, a.country_column, a.sheet, a.header_row, a.out_dir, check_only=a.check_only
+            )
+        )
     else:
         release(a.out_dir, a.date)
 

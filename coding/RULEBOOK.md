@@ -21,8 +21,9 @@ with the reason in `evidence`.
 
 1.4 **The published mapping is the record of every answer coded so far.** The input of a run is: the exports in
 `input/historical_exports/`; every answer of the published mapping in `output/` that is not in them (with its
-learners), so that no answer drops out when an export no longer holds it; and the M&E pipeline's batches at the
-root of `input/`, of which only the answers new under the pipeline key (3.6) are added. An answer leaves the mapping
+learners), so that no answer drops out when an export no longer holds it; and the batches at the root of `input/`
+(the M&E pipeline's, and the lists of the client path, 11.6), of which only the answers new under the pipeline key
+(3.6) are added. An answer leaves the mapping
 only by a recorded decision with target `REMOVE` (9.2). Code: `build_input.py`.
 
 ## 2. Terms
@@ -573,3 +574,63 @@ answers.
 Other decisions about named organisations are ledger decisions (section 9), listed in the workbook's research log.
 
 Code: `stages/rules_engine.py`, `stages/typo_pass.py`, `stages/apply_decisions.py`.
+
+## 11. Coding a sheet (client path)
+
+11.1 **Two ways of working.** On the pipeline path (sections 1-10) the M&E pipeline matches its answers to the
+published mapping itself and sends the answers it did not find as a batch to `input/`; a run codes them and a release
+publishes the new mapping. On the client path (this section) anyone with a copy of the repository codes the
+institution column of their own spreadsheet from the published mapping, with one command, on their own computer. The
+client path makes no code: an answer that is not in the mapping is listed (11.6) and stays uncoded in the sheet until
+a release has coded it and the sheet is coded again. The AI assistant that runs the command follows `AGENTS.md`; the
+person's guide is `README.md`. Code: `code_sheet.py`, `__main__.py`.
+
+11.2 **Checks first.** The file is checked before anything is coded. The command stops, and writes only the log, IF
+the file does not exist; OR it is not `.xlsx` or `.csv` (an `.xls` file is saved as `.xlsx` first); OR it cannot be
+opened (open in another program, password, damaged); OR the named sheet does not exist; OR the institution column, or
+the country column when one is named, is not in the header row (IF it is in another of the first 20 rows, the
+message names that row); OR the institution column has no answers. Problems that affect only some rows are warnings:
+several sheets (the first is used), no country column, country values not recognised, rows without a country,
+personal data (step 0), and the columns of 11.3 already in the sheet (they are overwritten in the copy). Every
+finding is one line of the log `<file>_coding_log.txt` beside the outputs (`ERROR`, `WARNING` or `INFO`), written for
+the AI assistant; the log holds no answer text. `--check-only` runs the checks alone. Code: `code_sheet.py`
+(`check`, `open_sheet`, `resolve_countries`).
+
+11.3 **Lookup.** A copy of the sheet, `<file>_coded.xlsx` (or `.csv`), gets four columns: `canonical_name`,
+`institution_id`, `norhed` and `coding_status`. The client's own cells are not changed. An answer is found IF the
+mapping has the same answer (3.6: the same pipeline key or the same cleaned text) in the same country (11.4); it
+takes that row's outcome. The mapping has one outcome per answer and country (3.6), so the row chosen does not matter.
+
+| `coding_status` | When | Added values |
+| --- | --- | --- |
+| `coded` | the mapping row is coding complete, with an ID | coded name, ID, norhed |
+| `no organisation (NOT_APPLICABLE)` | the mapping row is NOT_APPLICABLE | none |
+| `organisation not named (NOT_SPECIFIED)` | the mapping row is NOT_SPECIFIED | none |
+| `type only (<org_type>)` | the mapping row is coding complete without an ID | none |
+| `not identified` | the mapping row is not identified | none |
+| `not in mapping` | no mapping row: the answer is listed (11.6) | none |
+| `country needed` | no country, and the answer has different outcomes in different countries (11.4) | none |
+| `personal data, not coded` | the answer is personal data (step 0) | none |
+| `no answer` | the cell is empty | none |
+
+Code: `code_sheet.py` (`Mapping`, `code`).
+
+11.4 **Country.** The country is a two-letter code, or a country name as ROR writes it or as listed in
+`code_sheet.py` (`COUNTRY_ALIASES`) and `build_input.py` (`COUNTRY_SPELLINGS`), in any capitals. A row with no
+country, or with a country that is not recognised, takes the mapping's row for the answer without a country; IF
+there is none, the outcome the answer has in every country of the mapping; IF its outcomes differ between countries
+THEN `country needed`. When the row's country is known, an answer coded only in other countries is `not in mapping`
+(5.1). Code: `code_sheet.py` (`country_codes`, `Mapping.lookup`).
+
+11.5 **NORHED.** `norhed` is `yes` IF the row's ID is on the NORHED partner list (`core/norhed.py`), `no` for any
+other ID, and empty for a row without an ID. Only the ID counts: an organisation coded to its own ROR record is not
+NORHED because its ROR parent is a partner. The pipeline path does not set NORHED (3.2). Code: `code_sheet.py`
+(`Mapping.norhed`).
+
+11.6 **The list of answers not in the mapping.** `unmapped_institutions_<date>_<file>.xlsx`, beside the outputs, in
+the format of the pipeline's batches (columns `raw institution`, `country`, `learners`), so that it goes into
+`input/` as it is (1.4). One row per pipeline key and country, with the most frequent spelling; `learners` is the
+number of rows of the sheet; a row without a recognised country has an empty country. Not listed: personal data,
+`country needed` rows, and answers already in the mapping (not identified ones included). Step 0 removes e-mail
+addresses and numbers only: the person looks the list over for people's names before sending it. Code:
+`code_sheet.py` (`unmapped_table`, `write_outputs`).

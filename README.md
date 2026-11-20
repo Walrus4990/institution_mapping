@@ -11,6 +11,61 @@ The rules are in [`coding/RULEBOOK.md`](coding/RULEBOOK.md), what changed betwee
 For the person who looks after the mapping without running code: [`HIL.md`](HIL.md) (human in the loop).
 Current version: v26 (26 Oct 2026): 11,163 answers, 22,086 learners.
 
+## Two ways of working
+
+- **Pipeline path.** The M&E pipeline looks up its learners' answers in the published mapping itself, and sends the
+  answers it did not find to `input/`. An operator codes them and publishes a new version of the mapping. The person
+  in the loop's guide is [`HIL.md`](HIL.md); the operator's steps are below, from "Quick start".
+- **Client path.** You code the institution column of your own spreadsheet with the published mapping, with an AI
+  assistant on your computer. Your file stays on your computer. Answers the mapping does not know yet are listed in a
+  separate file, which you send to the maintainer of the mapping; they are coded in its next version.
+
+## Coding your own spreadsheet
+
+**What you need**
+- This repository on your computer: on its GitHub page choose **Code → Download ZIP**, and unzip it. You do not need
+  a GitHub account.
+- Python 3.10 or later, and an AI assistant that can run commands on your computer. The assistant's instructions
+  are in [`AGENTS.md`](AGENTS.md).
+
+**Your file**
+- An Excel workbook (`.xlsx`) or a CSV file. An old `.xls` file: open it in Excel and save it as "Excel Workbook".
+- One row per answer (for example, one per learner), with the column headers in one row, normally the first.
+- A column with the institution exactly as people typed it. Do not tidy it up first.
+- Best also a column with the learner's country, as a two-letter code (`KE`) or a name (`Kenya`). Without a country,
+  an answer is coded only when it means the same organisation in every country.
+- Close the file in Excel before you start.
+
+**What to ask the assistant**, for example: "Open this folder, read AGENTS.md, and code the institution column of
+my file C:\data\survey.xlsx. The institution is in the column Institution, the country in the column Country."
+The assistant checks the file first and tells you if anything needs fixing.
+
+**What you get back**, beside your file (your file itself is not changed):
+- `<file>_coded.xlsx`: a copy with four columns added: `canonical_name` (the organisation's name), `institution_id`
+  (a ROR ID such as `02y9nww90`, which you can look up at `https://ror.org/02y9nww90`, or a LOCAL ID such as
+  `LOCAL-0494` for an organisation that is not in ROR), `norhed` (`yes` if the organisation is a NORHED partner) and
+  `coding_status`.
+- `unmapped_institutions_<date>_<file>.xlsx`, only if some answers are new to the mapping. Look it over and remove any
+  row that is a person's name, then send it to the maintainer of the mapping. When the next version of the mapping is
+  published, download the repository again and code your file again.
+- `<file>_coding_log.txt`: what the checks found, for the assistant.
+
+**What `coding_status` means**
+
+| coding_status | Meaning |
+| --- | --- |
+| `coded` | The organisation is identified: name, ID and NORHED are filled in. |
+| `no organisation (NOT_APPLICABLE)` | The person has no organisation ("retired", "self-employed"). |
+| `organisation not named (NOT_SPECIFIED)` | The answer names no organisation ("student", "university"). |
+| `type only (...)` | Only the kind of organisation is known, for example `type only (HOSPITAL)`. |
+| `not identified` | The mapping knows this answer but could not identify it safely. |
+| `not in mapping` | The answer is new to the mapping: it is on the list to send back. |
+| `country needed` | The answer means different organisations in different countries: add the country. |
+| `personal data, not coded` | The answer is an e-mail address or an ID or phone number. |
+| `no answer` | The cell is empty. |
+
+The rules of the client path are section 11 of [`coding/RULEBOOK.md`](coding/RULEBOOK.md).
+
 ## Quick start
 
 ```
@@ -54,7 +109,8 @@ docs/                         for people only, never read by the code: TODO, cod
 archive/                      the previous version (v24); older versions are in the git history
 src/institution_mapping/      the code (a Python package)
   pipeline.py                 the list of stages, in order, and where each reads and writes
-  __main__.py                 command line: run, build-input, release
+  __main__.py                 command line: run, build-input, release, code-sheet
+  code_sheet.py               the client path: a spreadsheet coded from the published mapping (rulebook 11)
   build_input.py              the input of a run, from input/ and the published mapping (rule 1.4)
   core/                       shared building blocks
     text.py                   text keys: cleaning (step 1), pipeline key (3.6), word lists
@@ -70,6 +126,7 @@ src/institution_mapping/      the code (a Python package)
     replay/                   the recorded decision passes of 16-17 Oct 2026, replayed with their conventions
 tests/                        pytest tests; reference/ holds the workbook the code must reproduce
 tools/                        helpers for the web search of new answers (not part of a run)
+AGENTS.md                     the client path's instructions for an AI assistant
 ```
 
 ## How a run works

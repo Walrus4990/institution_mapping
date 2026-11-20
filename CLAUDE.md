@@ -1,7 +1,8 @@
 # Notes for a coding session
 
 Start with `README.md` (repository map, how a run works), `coding/RULEBOOK.md` (the rules, each naming its code),
-`HIL.md` (what the person in the loop does) and `docs/TODO.md` (the next steps).
+`HIL.md` (what the person in the loop does) and `docs/TODO.md` (the next steps). To code a client's spreadsheet
+(the client path, rulebook section 11), follow `AGENTS.md` instead.
 
 ## Running
 - `pip install -e ".[dev]"`, then `python -m institution_mapping run OUT_DIR`. A full run takes about 25 minutes:
